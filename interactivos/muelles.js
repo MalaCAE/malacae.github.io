@@ -281,10 +281,10 @@
   const W = { ensamble, resuelve };
   function arranca() {
     document.querySelectorAll(".mef-int[data-widget]").forEach(el => {
-      if (el.dataset.listo) return;
-      el.dataset.listo = 1;
       const f = W[el.dataset.widget];
-      if (f) f(el);
+      if (!f || el.dataset.listo) return;   // solo los suyos: los demás widgets los arranca su script
+      el.dataset.listo = 1;
+      f(el);
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca);
