@@ -109,7 +109,7 @@
     "href": "videos/material-e-y-nu.html",
     "title": "¿Qué usa el cálculo del material?",
     "section": "",
-    "text": "La idea. En un estático lineal de un material isótropo, sin peso propio ni temperatura, solo cuentan E y ν; un error en E va a los desplazamientos si impongo fuerzas y a las tensiones si impongo desplazamientos.\n\nBloque: El modelo · Nivel: G\nEn los apuntes: F2 · Materiales: qué necesita el modelo\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. En un estático lineal de un material isótropo, sin peso propio ni temperatura, solo cuentan E y ν; un error en E va a los desplazamientos si impongo fuerzas y a las tensiones si impongo desplazamientos.\n\nBloque: El modelo · Nivel: G\nEn los apuntes: F2 · Materiales: qué necesita el modelo\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. Equivócate en E y mira adónde va el error: a los desplazamientos si impones la fuerza, a la fuerza y a las tensiones si impones el desplazamiento."
   },
   {
     "objectID": "videos/malla-en-dos-fases.html",
