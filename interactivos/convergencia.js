@@ -56,12 +56,14 @@
 
   function convergencia(cont) {
     cont.innerHTML = '<div class="cargando">Cargando las mallas…</div>';
-    const arranca = () => carga().then(D => monta(cont, D)).catch(e => { cont.innerHTML = '<div class="cargando">No se pudieron cargar los datos.</div>'; console.error(e); });
+    let hecho = false;
+    const arranca = () => { if (hecho) return; hecho = true; carga().then(D => monta(cont, D)).catch(e => { cont.innerHTML = '<div class="cargando">No se pudieron cargar los datos.</div>'; console.error(e); }) };
     // solo descarga los datos cuando la figura se acerca a la pantalla
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); arranca(); } }, { rootMargin: "400px" });
       io.observe(cont);
-    } else arranca();
+    }
+    setTimeout(arranca, 2500); // por si el observador no avisa (pestañas en segundo plano, etc.)
   }
 
   function monta(cont, D) {
