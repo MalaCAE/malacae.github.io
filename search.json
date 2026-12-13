@@ -60,7 +60,7 @@
     "href": "videos/simetria.html",
     "title": "Calcular la mitad",
     "section": "",
-    "text": "La idea. En un estático, si geometría, material, apoyos y cargas son simétricos basta medio modelo, con el plano de corte sin desplazamiento normal; las fuerzas son las de la mitad.\n\nBloque: Simplificar · Nivel: G\nEn los apuntes: F3 · Condiciones de contorno y cargas, F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica 11 (placas atornilladas)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. En un estático, si geometría, material, apoyos y cargas son simétricos basta medio modelo, con el plano de corte sin desplazamiento normal; las fuerzas son las de la mitad.\n\nBloque: Simplificar · Nivel: G\nEn los apuntes: F3 · Condiciones de contorno y cargas, F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica 11 (placas atornilladas)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. Una viga simétrica calculada en tu navegador, entera o por la mitad. Cambia la condición del corte (simetría, empotrado, libre) y compara con el modelo completo (línea discontinua). Después descentra la carga: la mitad con simetría deja de valer, salvo que la descompongas en parte simétrica y antisimétrica."
   },
   {
     "objectID": "videos/rigidez-geometrica.html",
@@ -172,7 +172,7 @@
     "href": "videos/deformacion-plana.html",
     "title": "La otra hipótesis 2D: lo que la tensión no delata",
     "section": "",
-    "text": "La idea. Un cuerpo largo no puede deformarse a lo ancho y es más rígido (cuánto, depende de su ν); confundirlo con tensión plana cambia la fuerza y apenas cambia von Mises.\n\nBloque: Simplificar · Nivel: M\nEn los apuntes: F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica M2 del máster (pinza y fuelle)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Un cuerpo largo no puede deformarse a lo ancho y es más rígido (cuánto, depende de su ν); confundirlo con tensión plana cambia la fuerza y apenas cambia von Mises.\n\nBloque: Simplificar · Nivel: M\nEn los apuntes: F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica M2 del máster (pinza y fuelle)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. El mismo contorno, con distinto ancho y distintas caras. Mira cuándo la pieza real se comporta como deformación plana, cuánto más rígida es según ν y la σz que aparece."
   },
   {
     "objectID": "videos/de-desplazamientos-a-tensiones.html",
@@ -690,7 +690,7 @@
     "href": "videos/tension-plana.html",
     "title": "¿Hace falta un modelo 3D?",
     "section": "",
-    "text": "La idea. Una pieza que trabaja en su plano, con las caras libres, se calcula en 2D con un coste mucho menor.\n\nBloque: Simplificar · Nivel: G→M\nEn los apuntes: F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica 12 (célula de carga)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Una pieza que trabaja en su plano, con las caras libres, se calcula en 2D con un coste mucho menor.\n\nBloque: Simplificar · Nivel: G→M\nEn los apuntes: F9 · Simplificar el modelo: 2D, simetría y coste de cálculo\nSe estrena en: práctica 12 (célula de carga)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. Un voladizo cargado en su plano, calculado en 3D y en 2D. Cambia el ancho y ν: con las caras libres y poco ancho, la tensión plana acierta; mira qué pasa al ensanchar la pieza o al sujetar sus caras."
   },
   {
     "objectID": "videos/una-dimension-menos.html",
