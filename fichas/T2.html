@@ -636,6 +636,9 @@ Figura&nbsp;4: Un elemento sometido a flexión pura. El lineal solo puede deform
 <section id="sec-T2-isoparametrico" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Formulación isoparamétrica y jacobiano</h1>
 <p>El programa define las funciones de forma una sola vez, sobre un <strong>elemento ideal</strong>, y lo «deforma» hasta convertirlo en cada elemento real, con las mismas funciones de forma que interpolan los desplazamientos: es la formulación <strong>isoparamétrica</strong>, y por eso en el cuadrático las aristas curvas salen gratis. Cuánto se deforma el elemento ideal lo mide el <strong>jacobiano</strong>. Si el elemento se distorsiona mucho, su matriz queda mal condicionada y sus deformaciones empeoran; si el jacobiano cambia de signo, el elemento se ha «dado la vuelta» y sus resultados no valen nada. Es lo que comprueba el <strong>cociente jacobiano</strong> de SolidWorks, que vale 1 en un tetraedro de aristas rectas. Los errores de un elemento distorsionado se concentran en su entorno; por eso la calidad de la malla se exige sobre todo en la zona de interés (práctica 7). Cómo se mide y qué umbrales usa la asignatura: <em>ficha F6 · Calidad de malla</em>.</p>
+<p><strong>Pruébalo.</strong> A la izquierda, el elemento ideal; a la derecha, el real, coloreado con det J (cuánto se estira o se encoge cada punto al pasar del uno al otro). Arrastra los nodos: curva una arista, pliega el elemento hasta que aparezca det J &lt; 0 y compara el cociente jacobiano con el de aspecto en la «Aguja».</p>
+<div class="mef-int" data-widget="jacobiano"></div>
+<script src="../interactivos/jacobiano.js" defer=""></script>
 </section>
 <section id="sec-T2-hp" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Métodos h y p: dos maneras de mejorar la solución</h1>

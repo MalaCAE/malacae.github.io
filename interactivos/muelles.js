@@ -98,7 +98,7 @@
     return { inp, pon };
   }
   function vigilaTema(redibuja) {
-    new MutationObserver(redibuja).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => { redibuja(); setTimeout(redibuja, 300); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", redibuja);
   }
 

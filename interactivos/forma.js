@@ -167,7 +167,7 @@
     const suelta = () => { arrastra = -1; todo(); };
     cU.addEventListener("pointerup", suelta); cU.addEventListener("pointercancel", suelta);
     window.addEventListener("resize", todo);
-    new MutationObserver(todo).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => { todo(); setTimeout(todo, 300); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     todo();
   }
 

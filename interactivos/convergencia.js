@@ -176,7 +176,7 @@
     }
     function todo() { dibujaMalla(); dibujaCurva(); textos(); }
     window.addEventListener("resize", todo);
-    new MutationObserver(todo).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => { todo(); setTimeout(todo, 300); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     todo();
   }
 

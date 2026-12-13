@@ -137,7 +137,7 @@
     "href": "videos/jacobiano-y-aspecto.html",
     "title": "¿Cómo se mide la forma de un elemento?",
     "section": "",
-    "text": "La idea. Cada elemento es uno ideal deformado: el cociente de aspecto mide lo estirado y el cociente jacobiano cuánto se aparta del ideal (en un tetraedro de segundo orden, por la curvatura de sus aristas). No dicen lo mismo, y son las dos medidas del programa de estos ejemplos: otros dan más.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento, F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Cada elemento es uno ideal deformado: el cociente de aspecto mide lo estirado y el cociente jacobiano cuánto se aparta del ideal (en un tetraedro de segundo orden, por la curvatura de sus aristas). No dicen lo mismo, y son las dos medidas del programa de estos ejemplos: otros dan más.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento, F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. El triángulo del vídeo: arrastra el nodo intermedio de una arista para curvarla y mira cómo cambian det J y el cociente jacobiano, hasta que el elemento se pliega. Prueba también la «Aguja» y el cuadrilátero."
   },
   {
     "objectID": "videos/historia-de-carga.html",
