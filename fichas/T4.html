@@ -497,7 +497,7 @@ Figura&nbsp;1: Curvas carga–desplazamiento. En un estático lineal la respuest
 </figcaption>
 </figure>
 </div>
-<p>Si <span class="math inline">\([K]\)</span> depende de los desplazamientos, el sistema ya no se puede resolver de una vez. El programa aplica la carga <strong>por pasos</strong> (el 10&nbsp; el 20&nbsp; solución, actualiza la rigidez con ella y repite hasta que las fuerzas internas equilibran las externas. Esto tiene un precio: el cálculo es mucho más largo, puede no converger, el resultado depende de la historia de carga y la superposición ya no vale. Lo verás en el estudio no lineal opcional de la práctica 11.</p>
+<p>Si <span class="math inline">\([K]\)</span> depende de los desplazamientos, el sistema ya no se puede resolver de una vez. El programa aplica la carga <strong>por pasos</strong> (el 10&nbsp;%, el 20&nbsp;%…) y, en cada paso, <strong>itera</strong>: calcula una solución, actualiza la rigidez con ella y repite hasta que las fuerzas internas equilibran las externas. Esto tiene un precio: el cálculo es mucho más largo, puede no converger, el resultado depende de la historia de carga y la superposición ya no vale. Lo verás en el estudio no lineal opcional de la práctica 11.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
