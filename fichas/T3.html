@@ -523,6 +523,9 @@ Figura&nbsp;1: Un mismo campo de desplazamientos aproximado con 5 nodos de dos m
 <li><p>La <strong>deformación unitaria</strong>, y con ella la tensión, es <strong>discontinua</strong>: en cada nodo, cada elemento da su propio valor, y entre un elemento y el siguiente hay un salto. Con la solución exacta no habría saltos, así que <strong>el tamaño del salto es un síntoma del error</strong>.</p></li>
 <li><p>El error de la derivada es mayor que el del desplazamiento. Por eso las tensiones necesitan mallas más finas que los desplazamientos (<em>ficha F4 · Convergencia de malla</em>).</p></li>
 </ul>
+<p><strong>Pruébalo.</strong> La barra de la figura, con elementos lineales o cuadráticos. Mira cómo el desplazamiento casi coincide con la curva exacta mientras su derivada va a saltos, y sube el número de elementos: a la derecha, los dos errores bajan, pero el de la deformación siempre va muy por encima.</p>
+<div class="mef-int" data-widget="derivar"></div>
+<script src="../interactivos/derivar.js" defer=""></script>
 </section>
 <section id="sec-T3-hooke" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> De las deformaciones unitarias a las tensiones: la ley de Hooke</h1>
@@ -710,6 +713,9 @@ Tabla&nbsp;2: Componentes de tensión más usadas en los trazados de SolidWorks.
 <p>La tensión de von Mises es siempre positiva: no distingue la tracción de la compresión. En una viga a flexión, la fibra traccionada y la comprimida dan el mismo valor. Para comparar con la teoría de barras y vigas (prácticas 2 y 3) hay que representar la <strong>componente</strong> adecuada (<span class="math inline">\(\sigma_x\)</span> en la dirección de la barra), con el sistema de referencia adecuado (cilíndrico en un eje, práctica 5). Para materiales frágiles y fatiga importan las principales y su signo.</p>
 </div>
 </div>
+<p><strong>Pruébalo.</strong> Un punto en tensión plana con sus dos tensiones principales. Arrastra el punto por el plano o usa los deslizadores: dentro de la elipse el material es elástico. Compara las dos caras de la barra a flexión, el cortante puro y, si quieres, el criterio de Tresca (INT).</p>
+<div class="mef-int" data-widget="vonmises"></div>
+<script src="../interactivos/vonmises.js" defer=""></script>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
