@@ -285,7 +285,7 @@
     "href": "fichas/T1.html#paso-2-ensamblar",
     "title": "Ficha T1 · Del sólido continuo al sistema \\(K\\,u=F\\)",
     "section": "4.2 Paso 2: ensamblar",
-    "text": "4.2 Paso 2: ensamblar\nEn cada nodo, la fuerza exterior debe equilibrar la suma de las fuerzas de los elementos que llegan a él. El nodo 2 pertenece a los dos elementos, así que sus términos se suman; los nodos 1 y 3 no comparten ningún elemento y su término cruzado es cero:\n\\[\n\\begin{bmatrix} k_1 & -k_1 & 0\\\\ -k_1 & k_1+k_2 & -k_2\\\\ 0 & -k_2 & k_2\\end{bmatrix}\n  \\begin{Bmatrix} u_1\\\\ u_2\\\\ u_3\\end{Bmatrix}=\n  \\begin{Bmatrix} R_1\\\\ 0\\\\ F\\end{Bmatrix}.\n\\tag{3}\\]\nEn el nodo 1 la fuerza es la reacción \\(R_1\\), que no conocemos; en el nodo 2 no hay carga exterior.",
+    "text": "4.2 Paso 2: ensamblar\nEn cada nodo, la fuerza exterior debe equilibrar la suma de las fuerzas de los elementos que llegan a él. El nodo 2 pertenece a los dos elementos, así que sus términos se suman; los nodos 1 y 3 no comparten ningún elemento y su término cruzado es cero:\n\\[\n\\begin{bmatrix} k_1 & -k_1 & 0\\\\ -k_1 & k_1+k_2 & -k_2\\\\ 0 & -k_2 & k_2\\end{bmatrix}\n  \\begin{Bmatrix} u_1\\\\ u_2\\\\ u_3\\end{Bmatrix}=\n  \\begin{Bmatrix} R_1\\\\ 0\\\\ F\\end{Bmatrix}.\n\\tag{3}\\]\nEn el nodo 1 la fuerza es la reacción \\(R_1\\), que no conocemos; en el nodo 2 no hay carga exterior.\nPruébalo. Elige cuántos muelles hay y ensámblalos uno a uno. Pasa el ratón por un muelle para ver a qué casillas de la matriz va su matriz de 2×2.",
     "crumbs": [
       "Fichas · El método",
       "Ficha T1 · Del sólido continuo al sistema $K\\,u=F$"
@@ -296,7 +296,7 @@
     "href": "fichas/T1.html#paso-3-imponer-la-sujeción-y-resolver",
     "title": "Ficha T1 · Del sólido continuo al sistema \\(K\\,u=F\\)",
     "section": "4.3 Paso 3: imponer la sujeción y resolver",
-    "text": "4.3 Paso 3: imponer la sujeción y resolver\nSabemos que \\(u_1=0\\), pero no conocemos \\(R_1\\). Se aparta la primera ecuación y, en las otras dos, \\(u_1\\) se sustituye por cero:\n\\[\n\\begin{bmatrix} k_1+k_2 & -k_2\\\\ -k_2 & k_2\\end{bmatrix}\n  \\begin{Bmatrix} u_2\\\\ u_3\\end{Bmatrix}=\n  \\begin{Bmatrix} 0\\\\ F\\end{Bmatrix}\n  \\quad\\Longrightarrow\\quad\n  u_2=\\frac{F}{k_1},\\qquad u_3=\\frac{F}{k_1}+\\frac{F}{k_2}.\n\\]\nEs el resultado de dos muelles en serie de toda la vida. Con los desplazamientos ya conocidos, la ecuación que habíamos apartado da la reacción: \\(R_1=k_1u_1-k_1u_2=-F\\). El conjunto está en equilibrio.",
+    "text": "4.3 Paso 3: imponer la sujeción y resolver\nSabemos que \\(u_1=0\\), pero no conocemos \\(R_1\\). Se aparta la primera ecuación y, en las otras dos, \\(u_1\\) se sustituye por cero:\n\\[\n\\begin{bmatrix} k_1+k_2 & -k_2\\\\ -k_2 & k_2\\end{bmatrix}\n  \\begin{Bmatrix} u_2\\\\ u_3\\end{Bmatrix}=\n  \\begin{Bmatrix} 0\\\\ F\\end{Bmatrix}\n  \\quad\\Longrightarrow\\quad\n  u_2=\\frac{F}{k_1},\\qquad u_3=\\frac{F}{k_1}+\\frac{F}{k_2}.\n\\]\nEs el resultado de dos muelles en serie de toda la vida. Con los desplazamientos ya conocidos, la ecuación que habíamos apartado da la reacción: \\(R_1=k_1u_1-k_1u_2=-F\\). El conjunto está en equilibrio.\nPruébalo. Cambia las rigideces y la fuerza y mira cómo se reparte el alargamiento. Después pulsa u1, u2 o u3: verás qué significa cada columna de la matriz (es lo que se explica en el paso 4).",
     "crumbs": [
       "Fichas · El método",
       "Ficha T1 · Del sólido continuo al sistema $K\\,u=F$"

@@ -545,6 +545,9 @@ Figura&nbsp;2: Dos muelles en serie, el modelo de EF más sencillo posible. Abaj
   \begin{Bmatrix} R_1\\ 0\\ F\end{Bmatrix}.
 \tag{3}\]</span></span></p>
 <p>En el nodo 1 la fuerza es la reacción <span class="math inline">\(R_1\)</span>, que no conocemos; en el nodo 2 no hay carga exterior.</p>
+<p><strong>Pruébalo.</strong> Elige cuántos muelles hay y ensámblalos uno a uno. Pasa el ratón por un muelle para ver a qué casillas de la matriz va su matriz de 2×2.</p>
+<div class="mef-int" data-widget="ensamble"></div>
+<script src="../interactivos/muelles.js" defer=""></script>
 </section>
 <section id="paso-3-imponer-la-sujeción-y-resolver" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="paso-3-imponer-la-sujeción-y-resolver"><span class="header-section-number">4.3</span> Paso 3: imponer la sujeción y resolver</h2>
@@ -557,6 +560,8 @@ Figura&nbsp;2: Dos muelles en serie, el modelo de EF más sencillo posible. Abaj
   u_2=\frac{F}{k_1},\qquad u_3=\frac{F}{k_1}+\frac{F}{k_2}.
 \]</span></p>
 <p>Es el resultado de dos muelles en serie de toda la vida. Con los desplazamientos ya conocidos, la ecuación que habíamos apartado da la reacción: <span class="math inline">\(R_1=k_1u_1-k_1u_2=-F\)</span>. El conjunto está en equilibrio.</p>
+<p><strong>Pruébalo.</strong> Cambia las rigideces y la fuerza y mira cómo se reparte el alargamiento. Después pulsa <em>u1</em>, <em>u2</em> o <em>u3</em>: verás qué significa cada columna de la matriz (es lo que se explica en el paso 4).</p>
+<div class="mef-int" data-widget="resuelve"></div>
 </section>
 <section id="paso-4-lo-mismo-a-lo-grande" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="paso-4-lo-mismo-a-lo-grande"><span class="header-section-number">4.4</span> Paso 4: lo mismo, a lo grande</h2>
