@@ -652,6 +652,9 @@ Figura&nbsp;5: Los dos métodos sobre una tira de elementos: el h divide los ele
 </figure>
 </div>
 <p>Cuando la solución es suave, el método p converge más deprisa: pocos elementos de orden alto representan muy bien una tensión que varía suavemente. A cambio, cada elemento es más caro, y donde la geometría o la solución tienen cambios bruscos el método h funciona mejor. En la asignatura se trabaja con tetraedros cuadráticos y método h, que es la práctica habitual en cálculo mecánico. Ninguno de los dos arregla una <em>singularidad</em>: allí la tensión exacta es infinita y ningún refinado la hace converger (<em>ficha F5 · Tensiones: concentradores, singularidades y error estimado</em>).</p>
+<p><strong>Pruébalo.</strong> La misma pletina con cambio de sección, con redondeo y con arista viva. Sube la malla (método h: cada nivel divide el tamaño de los elementos entre 2) y compara cómo evoluciona la tensión máxima en los dos casos.</p>
+<div class="mef-int" data-widget="convergencia"></div>
+<script src="../interactivos/convergencia.js" defer=""></script>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

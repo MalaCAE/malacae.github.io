@@ -214,7 +214,7 @@
     "href": "videos/concentrador-o-singularidad.html",
     "title": "La tensión que no converge",
     "section": "",
-    "text": "La idea. Un concentrador es real y converge; una singularidad nace de la idealización (arista viva, carga o apoyo sin área, borde de una unión) y crece sin límite al refinar.\n\nBloque: Tensiones · Nivel: G→M\nEn los apuntes: F5 · Tensiones: concentradores, singularidades y error estimado, F12 · Láminas: piezas delgadas calculadas por su superficie media\nSe estrena en: práctica 5 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Un concentrador es real y converge; una singularidad nace de la idealización (arista viva, carga o apoyo sin área, borde de una unión) y crece sin límite al refinar.\n\nBloque: Tensiones · Nivel: G→M\nEn los apuntes: F5 · Tensiones: concentradores, singularidades y error estimado, F12 · Láminas: piezas delgadas calculadas por su superficie media\nSe estrena en: práctica 5 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. La misma pieza del vídeo. Sube la malla con la arista viva y con el redondeo, y compara las dos curvas."
   },
   {
     "objectID": "videos/cargas-seguidoras.html",
@@ -393,7 +393,7 @@
     "href": "videos/convergencia-de-malla.html",
     "title": "¿Cuántas mallas necesito para creérmelo?",
     "section": "",
-    "text": "La idea. Un resultado vale cuando deja de cambiar al refinar; nuestro criterio: tres mallas, un error menor del 3 % y que baja.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: F4 · Convergencia de malla\nSe estrena en: práctica 4 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Un resultado vale cuando deja de cambiar al refinar; nuestro criterio: tres mallas, un error menor del 3 % y que baja.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: F4 · Convergencia de malla\nSe estrena en: práctica 4 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. Sube la malla y mira cómo se estabiliza la tensión máxima en el redondeo. Después cambia a la arista viva."
   },
   {
     "objectID": "videos/coste-de-calculo.html",
