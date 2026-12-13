@@ -606,7 +606,7 @@
     "href": "videos/lineal-o-cuadratico.html",
     "title": "Si la malla copia la pieza, ¿por qué no da la solución exacta?",
     "section": "",
-    "text": "La idea. El elemento también aproxima el desplazamiento: el tetraedro de primer orden es demasiado rígido en flexión (bloqueo por cortante) y el de segundo orden la reproduce.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento\nSe estrena en: práctica 3 (barra a flexión)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. El elemento también aproxima el desplazamiento: el tetraedro de primer orden es demasiado rígido en flexión (bloqueo por cortante) y el de segundo orden la reproduce.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento\nSe estrena en: práctica 3 (barra a flexión)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. Arrastra los nodos de un elemento lineal y de uno cuadrático y mira su derivada (la deformación): constante en el lineal, lineal en el cuadrático."
   },
   {
     "objectID": "videos/mallado-adaptativo.html",
