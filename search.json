@@ -119,53 +119,207 @@
     "text": "La idea. Tamaño global por desplazamientos y refinado local, con transición gradual, solo donde interesa la tensión.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: F4 · Convergencia de malla, F5 · Tensiones: concentradores, singularidades y error estimado\nSe estrena en: práctica 5 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/laminas.html",
-    "href": "videos/laminas.html",
-    "title": "Una pieza delgada, por su superficie media",
+    "objectID": "videos/las-ecuaciones-estaban.html",
+    "href": "videos/las-ecuaciones-estaban.html",
+    "title": "Historia del MEF: las ecuaciones estaban",
     "section": "",
-    "text": "La idea. Una lámina supone normales rectas y tensión normal a la lámina nula: ahorra los elementos del espesor, pero hay que decirle dónde está ese espesor.\n\nBloque: Idealizar · Nivel: M\nEn los apuntes: F12 · Láminas: piezas delgadas calculadas por su superficie media\nSe estrena en: práctica M3 del máster (ala)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Las ecuaciones de la elasticidad están completas desde el siglo XIX, pero solo se resuelven a mano en formas sencillas. Ritz y Galerkin enseñaron a aproximarlas con pocas funciones y un sistema de ecuaciones; Courant, a hacerlo con triángulos. Faltaba la máquina.\n\nBloque: Historia del método · Nivel: todos\nEn los apuntes: T0 · Historia: de las ecuaciones de la elasticidad al ordenador\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/la-distorsion-es-local.html",
-    "href": "videos/la-distorsion-es-local.html",
-    "title": "Un elemento malo, ¿estropea toda la malla?",
+    "objectID": "videos/la-malla-no-es-la-pieza.html",
+    "href": "videos/la-malla-no-es-la-pieza.html",
+    "title": "La pieza que se calcula es la malla",
     "section": "",
-    "text": "La idea. En un estático lineal, el error por mala forma se queda en el elemento y sus vecinos: la calidad se exige donde se mira, y no sustituye a la convergencia.\n\nBloque: La malla · Nivel: G\nEn los apuntes: F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. El elemento aproxima la geometría: con aristas rectas un círculo es un polígono, y cambian el área y la tensión.\n\nBloque: La malla · Nivel: G\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento\nSe estrena en: práctica 2 (barra a tracción)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/jacobiano-y-aspecto.html",
-    "href": "videos/jacobiano-y-aspecto.html",
-    "title": "¿Cómo se mide la forma de un elemento?",
+    "objectID": "videos/la-deformada.html",
+    "href": "videos/la-deformada.html",
+    "title": "Lo primero, la deformada",
     "section": "",
-    "text": "La idea. Cada elemento es uno ideal deformado: el cociente de aspecto mide lo estirado y el cociente jacobiano cuánto se aparta del ideal (en un tetraedro de segundo orden, por la curvatura de sus aristas). No dicen lo mismo, y son las dos medidas del programa de estos ejemplos: otros dan más.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento, F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. El triángulo del vídeo: arrastra el nodo intermedio de una arista para curvarla y mira cómo cambian det J y el cociente jacobiano, hasta que el elemento se pliega. Prueba también la «Aguja» y el cuadrilátero."
+    "text": "La idea. Exagerada sirve para ver si el modelo se mueve como debe, no para medir; y desplazarse no es deformarse.\n\nBloque: Comprobar · Nivel: G\nEn los apuntes: T3 · De los desplazamientos a las tensiones, F7 · Verificación y validación de resultados\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/historia-de-carga.html",
-    "href": "videos/historia-de-carga.html",
-    "title": "En un no lineal, el orden importa",
+    "objectID": "videos/index.html",
+    "href": "videos/index.html",
+    "title": "Vídeos del curso",
     "section": "",
-    "text": "La idea. El «tiempo» de un estático no lineal es solo un orden: cada tramo parte del estado que dejó el anterior, así que las cargas ya no se suman ni se cambian de orden.\n\nBloque: No lineal · Nivel: M\nEn los apuntes: F16 · Análisis no lineal: cómo se resuelve y cómo se comprueba\nSe estrena en: práctica M6 del máster (fleje, brida y botón)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "Cada vídeo tiene aquí su página con una dirección que no cambia aunque el vídeo se rehaga: es la que enlazan los apuntes.",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
   },
   {
-    "objectID": "videos/grados-de-libertad.html",
-    "href": "videos/grados-de-libertad.html",
-    "title": "Un nodo de un sólido no sabe girar",
-    "section": "",
-    "text": "La idea. En un elemento sólido cada nodo tiene tres traslaciones y ningún giro: un momento solo entra como un par de fuerzas. La bisagra que eso deja al coser una lámina o una viga se nombra, y se cuenta en union-solido-lamina.\n\nBloque: El método · Nivel: G→M\nEn los apuntes: T1 · Del sólido continuo al sistema \\(K\\,u=F\\), F12 · Láminas: piezas delgadas calculadas por su superficie media, F14 · Vigas y mallas mixtas: sólidos, láminas y vigas en el mismo modelo\nSe estrena en: práctica 3 (barra a flexión)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "objectID": "videos/index.html#historia-del-método",
+    "href": "videos/index.html#historia-del-método",
+    "title": "Vídeos del curso",
+    "section": "1 Historia del método",
+    "text": "1 Historia del método\n\nHistoria del MEF: las ecuaciones estaban\nHistoria del MEF: el ordenador lo cambia todo",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
   },
   {
-    "objectID": "videos/estudio-de-diseno.html",
-    "href": "videos/estudio-de-diseno.html",
-    "title": "Variables, restricciones y objetivo",
-    "section": "",
-    "text": "La idea. Un diseño se plantea como un problema: qué se mueve, qué no se puede pasar y qué se busca; primero se explora y después se optimiza.\n\nBloque: Diseño · Nivel: G\nEn los apuntes: F11 · Diseño y optimización con un modelo de EF\nSe estrena en: práctica 10 (escuadra)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "objectID": "videos/index.html#el-método",
+    "href": "videos/index.html#el-método",
+    "title": "Vídeos del curso",
+    "section": "2 El método",
+    "text": "2 El método\n\n¿Qué calcula de verdad el programa? · 3:44\nUn nodo de un sólido no sabe girar · 3:49\n¿Por qué las tensiones salen peor que los desplazamientos? · 3:48\nLo que el programa da por cierto · 3:58\nUna matriz, muchos casos de carga · 3:48",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
   },
   {
-    "objectID": "videos/error-estimado.html",
-    "href": "videos/error-estimado.html",
-    "title": "¿Puede el programa decirme cuánto se equivoca?",
+    "objectID": "videos/index.html#planificar",
+    "href": "videos/index.html#planificar",
+    "title": "Vídeos del curso",
+    "section": "3 Planificar",
+    "text": "3 Planificar\n\nDe la pieza real al resultado: qué se pierde en cada salto · 3:39\n¿Qué pregunta responde este modelo? · 3:54\n¿Qué detalles del CAD quito? · 3:57\n¿Para qué afinar la malla si la carga baila mucho más? · 3:56",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#el-modelo",
+    "href": "videos/index.html#el-modelo",
+    "title": "Vídeos del curso",
+    "section": "4 El modelo",
+    "text": "4 El modelo\n\n¿Qué usa el cálculo del material? · 3:33\nToda sujeción rigidiza · 3:51\nCargas en equilibrio, y la pieza se va\nLa forma de meter la carga solo importa cerca\nCarga remota: ¿rígida o distribuida?\nSi no sé cómo es el apoyo, calculo los dos extremos · 3:52\nEl peso también es una carga · 3:35",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#la-malla",
+    "href": "videos/index.html#la-malla",
+    "title": "Vídeos del curso",
+    "section": "5 La malla",
+    "text": "5 La malla\n\nLa pieza que se calcula es la malla · 3:47\nSi la malla copia la pieza, ¿por qué no da la solución exacta? · 3:45\n¿Cuántas mallas necesito para creérmelo? · 3:51\nPrimero la rigidez, después las tensiones · 3:39\n¿Cuánto cuesta dividir el tamaño entre dos? · 3:20\n¿Cómo se mide la forma de un elemento? · 3:52\nUn elemento malo, ¿estropea toda la malla? · 3:22\n¿Puede el programa decidir solo dónde refinar? · 3:36",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#tensiones",
+    "href": "videos/index.html#tensiones",
+    "title": "Vídeos del curso",
+    "section": "6 Tensiones",
+    "text": "6 Tensiones\n\nUn mapa suave no es un mapa fiable · 3:43\n¿Puede el programa decirme cuánto se equivoca? · 3:34\nLa tensión que no converge · 3:38\nEl máximo de la leyenda casi nunca es tu resultado · 3:27\n¿Qué tensión leo: una componente, una principal o von Mises? · 3:38\nVon Mises no es «la tensión» · 3:27\nUn coeficiente de seguridad solo vale donde la tensión vale",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#comprobar",
+    "href": "videos/index.html#comprobar",
+    "title": "Vídeos del curso",
+    "section": "7 Comprobar",
+    "text": "7 Comprobar\n\nLo primero, la deformada · 3:48\nAntes que los colores, las reacciones · 3:37\nUn número a mano, lejos de los detalles · 3:31\n¿Cuánto depende el resultado de lo que no sé? · 3:51\nValidar es medir · 3:51",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#simplificar",
+    "href": "videos/index.html#simplificar",
+    "title": "Vídeos del curso",
+    "section": "8 Simplificar",
+    "text": "8 Simplificar\n\nCalcular la mitad · 3:41\n¿Hace falta un modelo 3D? · 3:45\nLa otra hipótesis 2D: lo que la tensión no delata · 3:45\nUna pieza de revolución cabe en un plano · 3:44",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#conjuntos-y-uniones",
+    "href": "videos/index.html#conjuntos-y-uniones",
+    "title": "Vídeos del curso",
+    "section": "9 Conjuntos y uniones",
+    "text": "9 Conjuntos y uniones\n\nLas relaciones de posición no transmiten fuerzas · 4:00\nEl contacto empuja, pero nunca tira · 3:53\nUn perno sin mallarlo · 3:46\n¿Por dónde pasa el cortante en una unión atornillada? · 3:29\n¿Dependen las fuerzas del modelo? · 3:54\nQué te da un conector de pasador, y qué no · 3:32\nUn pasador empuja medio agujero · 3:40",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#diseño",
+    "href": "videos/index.html#diseño",
+    "title": "Vídeos del curso",
+    "section": "10 Diseño",
+    "text": "10 Diseño\n\nVariables, restricciones y objetivo · 3:47\n¿Qué optimiza de verdad el optimizador? · 3:45",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#idealizar",
+    "href": "videos/index.html#idealizar",
+    "title": "Vídeos del curso",
+    "section": "11 Idealizar",
+    "text": "11 Idealizar\n\nCada dimensión que quito es una hipótesis que añado · 3:59\nUna pieza delgada, por su superficie media · 3:53\nDos caras, dos tensiones · 3:48\nLa bisagra que no ves · 3:47\nUna línea con sección · 3:44\nNudos rígidos o articulados",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#no-lineal",
+    "href": "videos/index.html#no-lineal",
+    "title": "Vídeos del curso",
+    "section": "12 No lineal",
+    "text": "12 No lineal\n\nLa barra que se convierte en cuerda · 3:37\nUna fuerza que gira con la pieza · 3:40\nQué hace el solver no lineal por dentro · 3:52\nPunto límite y chasquido · 3:45\nLa pieza que no vuelve · 3:40\nEn un no lineal, el orden importa · 3:38\nLa goma no tiene un módulo · 3:34\nQue termine sin errores no lo verifica · 3:45",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/index.html#global-y-detalle",
+    "href": "videos/index.html#global-y-detalle",
+    "title": "Vídeos del curso",
+    "section": "13 Global y detalle",
+    "text": "13 Global y detalle\n\nLo que pasa por un corte · 3:49\nSujetar una pieza que solo recibe fuerzas · 3:56\n¿Fuerzas o desplazamientos? · 3:47\nDel modelo global al de detalle · 3:43",
+    "crumbs": [
+      "Vídeos",
+      "Vídeos del curso"
+    ]
+  },
+  {
+    "objectID": "videos/hiperelasticidad.html",
+    "href": "videos/hiperelasticidad.html",
+    "title": "La goma no tiene un módulo",
     "section": "",
-    "text": "La idea. El salto que tapa el promedio mide el error de malla, elemento a elemento; del error del modelo no dice nada.\n\nBloque: Tensiones · Nivel: G→M\nEn los apuntes: T3 · De los desplazamientos a las tensiones, F5 · Tensiones: concentradores, singularidades y error estimado\nSe estrena en: práctica 5 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. La diferencia entre el promedio nodal σ* y el valor de cada elemento σh, convertida en el ERR de cada elemento. Refina y mira cuántos quedan por encima del 3 %."
+    "text": "La idea. Una goma se describe con una curva ajustada a ensayos y es casi incompresible; el ajuste solo vale en los tipos de deformación y en el rango ensayados.\n\nBloque: No lineal · Nivel: M\nEn los apuntes: F16 · Análisis no lineal: cómo se resuelve y cómo se comprueba\nSe estrena en: práctica M6 del máster (fleje, brida y botón)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+  },
+  {
+    "objectID": "videos/fuerzas-o-desplazamientos.html",
+    "href": "videos/fuerzas-o-desplazamientos.html",
+    "title": "¿Fuerzas o desplazamientos?",
+    "section": "",
+    "text": "La idea. Fuerzas si el detalle tiene otra rigidez que el global; desplazamientos si tiene la misma.\n\nBloque: Global y detalle · Nivel: M\nEn los apuntes: F17 · Del modelo global al de detalle: transferir cargas y submodelos\nSe estrena en: práctica M8 del máster (nudo soldado)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+  },
+  {
+    "objectID": "videos/esfuerzos-en-un-corte.html",
+    "href": "videos/esfuerzos-en-un-corte.html",
+    "title": "Lo que pasa por un corte",
+    "section": "",
+    "text": "La idea. De un modelo a otro pasan los esfuerzos de la sección, con su signo, sus ejes, su punto y sus unidades; se comprueba con el equilibrio.\n\nBloque: Global y detalle · Nivel: M\nEn los apuntes: F17 · Del modelo global al de detalle: transferir cargas y submodelos\nSe estrena en: práctica M8 del máster (nudo soldado)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+  },
+  {
+    "objectID": "videos/equilibrio-y-reacciones.html",
+    "href": "videos/equilibrio-y-reacciones.html",
+    "title": "Antes que los colores, las reacciones",
+    "section": "",
+    "text": "La idea. En un estático, si las reacciones no suman la carga que creías haber puesto, el modelo no es el que creías.\n\nBloque: Comprobar · Nivel: G→M\nEn los apuntes: F1 · El proceso FEA: planificar el modelo y conocer sus errores, F7 · Verificación y validación de resultados\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
     "objectID": "videos/deformacion-plana.html",
@@ -511,7 +665,7 @@
     "href": "fichas/T0.html",
     "title": "Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador",
     "section": "",
-    "text": "Cuando un programa calcula una pieza, resuelve unas ecuaciones que no son nuevas. El equilibrio de cada trocito de material, la relación entre desplazamientos y deformaciones y la ley de Hooke estaban escritas, completas y en la forma en que hoy las usamos, hacia 1830. Lo que no había era manera de resolverlas para una pieza real. Durante más de un siglo, los ingenieros calcularon con fórmulas de vigas y ejes, con tablas de coeficientes de concentración de tensiones, con ensayos y con mucha experiencia; y los matemáticos buscaron maneras de aproximar la solución cuando no se podía encontrar la exacta.\nEl método de los elementos finitos (MEF) nace de juntar tres hilos que estuvieron mucho tiempo separados: la teoría de la elasticidad, los métodos de aproximación de los matemáticos y el cálculo matricial de estructuras de la industria aeronáutica. Los tres se encontraron en los años cincuenta, justo cuando aparecieron los primeros ordenadores capaces de resolver decenas y luego cientos de ecuaciones. Desde entonces, el método no ha cambiado tanto: lo que ha cambiado, de forma espectacular, es el tamaño de los problemas que se pueden resolver.\nEsta ficha cuenta esa historia. No hace falta para manejar el programa, pero ayuda a entender por qué el programa hace lo que hace (T1–T4) y por qué sus resultados, por muy bonitos que sean, siguen siendo los de un modelo. La figura 5, al final, resume las fechas.",
+    "text": "TipVídeos de esta ficha\n\n\n\n\nHistoria del MEF: las ecuaciones estaban\nHistoria del MEF: el ordenador lo cambia todo",
     "crumbs": [
       "Fichas · El método",
       "Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador"
@@ -841,189 +995,60 @@
     "text": "La idea. En un cálculo de tensiones, cambia la pieza por muelles unidos en nodos y resuelve K u = F: lo que sale son desplazamientos; todo lo demás se deriva.\n\nBloque: El método · Nivel: G→M\nEn los apuntes: T1 · Del sólido continuo al sistema \\(K\\,u=F\\)\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/equilibrio-y-reacciones.html",
-    "href": "videos/equilibrio-y-reacciones.html",
-    "title": "Antes que los colores, las reacciones",
+    "objectID": "videos/el-ordenador-lo-cambia-todo.html",
+    "href": "videos/el-ordenador-lo-cambia-todo.html",
+    "title": "Historia del MEF: el ordenador lo cambia todo",
     "section": "",
-    "text": "La idea. En un estático, si las reacciones no suman la carga que creías haber puesto, el modelo no es el que creías.\n\nBloque: Comprobar · Nivel: G→M\nEn los apuntes: F1 · El proceso FEA: planificar el modelo y conocer sus errores, F7 · Verificación y validación de resultados\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. El método directo de la rigidez nace en Boeing para calcular la rigidez de las alas delgadas y cortas de los aviones a reacción; Clough lo bautiza, se descubre que es el método de Ritz y se extiende a toda la física. El ordenador lo convierte en una herramienta universal: hoy el límite no es resolver el sistema, sino plantear bien el modelo.\n\nBloque: Historia del método · Nivel: todos\nEn los apuntes: T0 · Historia: de las ecuaciones de la elasticidad al ordenador\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/esfuerzos-en-un-corte.html",
-    "href": "videos/esfuerzos-en-un-corte.html",
-    "title": "Lo que pasa por un corte",
+    "objectID": "videos/error-estimado.html",
+    "href": "videos/error-estimado.html",
+    "title": "¿Puede el programa decirme cuánto se equivoca?",
     "section": "",
-    "text": "La idea. De un modelo a otro pasan los esfuerzos de la sección, con su signo, sus ejes, su punto y sus unidades; se comprueba con el equilibrio.\n\nBloque: Global y detalle · Nivel: M\nEn los apuntes: F17 · Del modelo global al de detalle: transferir cargas y submodelos\nSe estrena en: práctica M8 del máster (nudo soldado)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. El salto que tapa el promedio mide el error de malla, elemento a elemento; del error del modelo no dice nada.\n\nBloque: Tensiones · Nivel: G→M\nEn los apuntes: T3 · De los desplazamientos a las tensiones, F5 · Tensiones: concentradores, singularidades y error estimado\nSe estrena en: práctica 5 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. La diferencia entre el promedio nodal σ* y el valor de cada elemento σh, convertida en el ERR de cada elemento. Refina y mira cuántos quedan por encima del 3 %."
   },
   {
-    "objectID": "videos/fuerzas-o-desplazamientos.html",
-    "href": "videos/fuerzas-o-desplazamientos.html",
-    "title": "¿Fuerzas o desplazamientos?",
+    "objectID": "videos/estudio-de-diseno.html",
+    "href": "videos/estudio-de-diseno.html",
+    "title": "Variables, restricciones y objetivo",
     "section": "",
-    "text": "La idea. Fuerzas si el detalle tiene otra rigidez que el global; desplazamientos si tiene la misma.\n\nBloque: Global y detalle · Nivel: M\nEn los apuntes: F17 · Del modelo global al de detalle: transferir cargas y submodelos\nSe estrena en: práctica M8 del máster (nudo soldado)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Un diseño se plantea como un problema: qué se mueve, qué no se puede pasar y qué se busca; primero se explora y después se optimiza.\n\nBloque: Diseño · Nivel: G\nEn los apuntes: F11 · Diseño y optimización con un modelo de EF\nSe estrena en: práctica 10 (escuadra)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/hiperelasticidad.html",
-    "href": "videos/hiperelasticidad.html",
-    "title": "La goma no tiene un módulo",
+    "objectID": "videos/grados-de-libertad.html",
+    "href": "videos/grados-de-libertad.html",
+    "title": "Un nodo de un sólido no sabe girar",
     "section": "",
-    "text": "La idea. Una goma se describe con una curva ajustada a ensayos y es casi incompresible; el ajuste solo vale en los tipos de deformación y en el rango ensayados.\n\nBloque: No lineal · Nivel: M\nEn los apuntes: F16 · Análisis no lineal: cómo se resuelve y cómo se comprueba\nSe estrena en: práctica M6 del máster (fleje, brida y botón)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. En un elemento sólido cada nodo tiene tres traslaciones y ningún giro: un momento solo entra como un par de fuerzas. La bisagra que eso deja al coser una lámina o una viga se nombra, y se cuenta en union-solido-lamina.\n\nBloque: El método · Nivel: G→M\nEn los apuntes: T1 · Del sólido continuo al sistema \\(K\\,u=F\\), F12 · Láminas: piezas delgadas calculadas por su superficie media, F14 · Vigas y mallas mixtas: sólidos, láminas y vigas en el mismo modelo\nSe estrena en: práctica 3 (barra a flexión)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/index.html",
-    "href": "videos/index.html",
-    "title": "Vídeos del curso",
+    "objectID": "videos/historia-de-carga.html",
+    "href": "videos/historia-de-carga.html",
+    "title": "En un no lineal, el orden importa",
     "section": "",
-    "text": "Cada vídeo tiene aquí su página con una dirección que no cambia aunque el vídeo se rehaga: es la que enlazan los apuntes.",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
+    "text": "La idea. El «tiempo» de un estático no lineal es solo un orden: cada tramo parte del estado que dejó el anterior, así que las cargas ya no se suman ni se cambian de orden.\n\nBloque: No lineal · Nivel: M\nEn los apuntes: F16 · Análisis no lineal: cómo se resuelve y cómo se comprueba\nSe estrena en: práctica M6 del máster (fleje, brida y botón)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
-    "objectID": "videos/index.html#el-método",
-    "href": "videos/index.html#el-método",
-    "title": "Vídeos del curso",
-    "section": "1 El método",
-    "text": "1 El método\n\n¿Qué calcula de verdad el programa? · 3:44\nUn nodo de un sólido no sabe girar · 3:49\n¿Por qué las tensiones salen peor que los desplazamientos? · 3:48\nLo que el programa da por cierto · 3:58\nUna matriz, muchos casos de carga · 3:48",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#planificar",
-    "href": "videos/index.html#planificar",
-    "title": "Vídeos del curso",
-    "section": "2 Planificar",
-    "text": "2 Planificar\n\nDe la pieza real al resultado: qué se pierde en cada salto · 3:39\n¿Qué pregunta responde este modelo? · 3:54\n¿Qué detalles del CAD quito? · 3:57\n¿Para qué afinar la malla si la carga baila mucho más? · 3:56",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#el-modelo",
-    "href": "videos/index.html#el-modelo",
-    "title": "Vídeos del curso",
-    "section": "3 El modelo",
-    "text": "3 El modelo\n\n¿Qué usa el cálculo del material? · 3:33\nToda sujeción rigidiza · 3:51\nCargas en equilibrio, y la pieza se va\nLa forma de meter la carga solo importa cerca\nCarga remota: ¿rígida o distribuida?\nSi no sé cómo es el apoyo, calculo los dos extremos · 3:52\nEl peso también es una carga · 3:35",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#la-malla",
-    "href": "videos/index.html#la-malla",
-    "title": "Vídeos del curso",
-    "section": "4 La malla",
-    "text": "4 La malla\n\nLa pieza que se calcula es la malla · 3:47\nSi la malla copia la pieza, ¿por qué no da la solución exacta? · 3:45\n¿Cuántas mallas necesito para creérmelo? · 3:51\nPrimero la rigidez, después las tensiones · 3:39\n¿Cuánto cuesta dividir el tamaño entre dos? · 3:20\n¿Cómo se mide la forma de un elemento? · 3:52\nUn elemento malo, ¿estropea toda la malla? · 3:22\n¿Puede el programa decidir solo dónde refinar? · 3:36",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#tensiones",
-    "href": "videos/index.html#tensiones",
-    "title": "Vídeos del curso",
-    "section": "5 Tensiones",
-    "text": "5 Tensiones\n\nUn mapa suave no es un mapa fiable · 3:43\n¿Puede el programa decirme cuánto se equivoca? · 3:34\nLa tensión que no converge · 3:38\nEl máximo de la leyenda casi nunca es tu resultado · 3:27\n¿Qué tensión leo: una componente, una principal o von Mises? · 3:38\nVon Mises no es «la tensión» · 3:27\nUn coeficiente de seguridad solo vale donde la tensión vale",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#comprobar",
-    "href": "videos/index.html#comprobar",
-    "title": "Vídeos del curso",
-    "section": "6 Comprobar",
-    "text": "6 Comprobar\n\nLo primero, la deformada · 3:48\nAntes que los colores, las reacciones · 3:37\nUn número a mano, lejos de los detalles · 3:31\n¿Cuánto depende el resultado de lo que no sé? · 3:51\nValidar es medir · 3:51",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#simplificar",
-    "href": "videos/index.html#simplificar",
-    "title": "Vídeos del curso",
-    "section": "7 Simplificar",
-    "text": "7 Simplificar\n\nCalcular la mitad · 3:41\n¿Hace falta un modelo 3D? · 3:45\nLa otra hipótesis 2D: lo que la tensión no delata · 3:45\nUna pieza de revolución cabe en un plano · 3:44",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#conjuntos-y-uniones",
-    "href": "videos/index.html#conjuntos-y-uniones",
-    "title": "Vídeos del curso",
-    "section": "8 Conjuntos y uniones",
-    "text": "8 Conjuntos y uniones\n\nLas relaciones de posición no transmiten fuerzas · 4:00\nEl contacto empuja, pero nunca tira · 3:53\nUn perno sin mallarlo · 3:46\n¿Por dónde pasa el cortante en una unión atornillada? · 3:29\n¿Dependen las fuerzas del modelo? · 3:54\nQué te da un conector de pasador, y qué no · 3:32\nUn pasador empuja medio agujero · 3:40",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#diseño",
-    "href": "videos/index.html#diseño",
-    "title": "Vídeos del curso",
-    "section": "9 Diseño",
-    "text": "9 Diseño\n\nVariables, restricciones y objetivo · 3:47\n¿Qué optimiza de verdad el optimizador? · 3:45",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#idealizar",
-    "href": "videos/index.html#idealizar",
-    "title": "Vídeos del curso",
-    "section": "10 Idealizar",
-    "text": "10 Idealizar\n\nCada dimensión que quito es una hipótesis que añado · 3:59\nUna pieza delgada, por su superficie media · 3:53\nDos caras, dos tensiones · 3:48\nLa bisagra que no ves · 3:47\nUna línea con sección · 3:44\nNudos rígidos o articulados",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#no-lineal",
-    "href": "videos/index.html#no-lineal",
-    "title": "Vídeos del curso",
-    "section": "11 No lineal",
-    "text": "11 No lineal\n\nLa barra que se convierte en cuerda · 3:37\nUna fuerza que gira con la pieza · 3:40\nQué hace el solver no lineal por dentro · 3:52\nPunto límite y chasquido · 3:45\nLa pieza que no vuelve · 3:40\nEn un no lineal, el orden importa · 3:38\nLa goma no tiene un módulo · 3:34\nQue termine sin errores no lo verifica · 3:45",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/index.html#global-y-detalle",
-    "href": "videos/index.html#global-y-detalle",
-    "title": "Vídeos del curso",
-    "section": "12 Global y detalle",
-    "text": "12 Global y detalle\n\nLo que pasa por un corte · 3:49\nSujetar una pieza que solo recibe fuerzas · 3:56\n¿Fuerzas o desplazamientos? · 3:47\nDel modelo global al de detalle · 3:43",
-    "crumbs": [
-      "Vídeos",
-      "Vídeos del curso"
-    ]
-  },
-  {
-    "objectID": "videos/la-deformada.html",
-    "href": "videos/la-deformada.html",
-    "title": "Lo primero, la deformada",
+    "objectID": "videos/jacobiano-y-aspecto.html",
+    "href": "videos/jacobiano-y-aspecto.html",
+    "title": "¿Cómo se mide la forma de un elemento?",
     "section": "",
-    "text": "La idea. Exagerada sirve para ver si el modelo se mueve como debe, no para medir; y desplazarse no es deformarse.\n\nBloque: Comprobar · Nivel: G\nEn los apuntes: T3 · De los desplazamientos a las tensiones, F7 · Verificación y validación de resultados\nSe estrena en: práctica 1 (soporte)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. Cada elemento es uno ideal deformado: el cociente de aspecto mide lo estirado y el cociente jacobiano cuánto se aparta del ideal (en un tetraedro de segundo orden, por la curvatura de sus aristas). No dicen lo mismo, y son las dos medidas del programa de estos ejemplos: otros dan más.\n\nBloque: La malla · Nivel: G→M\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento, F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor).\nPruébalo. El triángulo del vídeo: arrastra el nodo intermedio de una arista para curvarla y mira cómo cambian det J y el cociente jacobiano, hasta que el elemento se pliega. Prueba también la «Aguja» y el cuadrilátero."
   },
   {
-    "objectID": "videos/la-malla-no-es-la-pieza.html",
-    "href": "videos/la-malla-no-es-la-pieza.html",
-    "title": "La pieza que se calcula es la malla",
+    "objectID": "videos/la-distorsion-es-local.html",
+    "href": "videos/la-distorsion-es-local.html",
+    "title": "Un elemento malo, ¿estropea toda la malla?",
     "section": "",
-    "text": "La idea. El elemento aproxima la geometría: con aristas rectas un círculo es un polígono, y cambian el área y la tensión.\n\nBloque: La malla · Nivel: G\nEn los apuntes: T2 · Elementos, funciones de forma y orden del elemento\nSe estrena en: práctica 2 (barra a tracción)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+    "text": "La idea. En un estático lineal, el error por mala forma se queda en el elemento y sus vecinos: la calidad se exige donde se mira, y no sustituye a la convergencia.\n\nBloque: La malla · Nivel: G\nEn los apuntes: F6 · Calidad de malla\nSe estrena en: práctica 7 (eje)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
+  },
+  {
+    "objectID": "videos/laminas.html",
+    "href": "videos/laminas.html",
+    "title": "Una pieza delgada, por su superficie media",
+    "section": "",
+    "text": "La idea. Una lámina supone normales rectas y tensión normal a la lámina nula: ahorra los elementos del espesor, pero hay que decirle dónde está ese espesor.\n\nBloque: Idealizar · Nivel: M\nEn los apuntes: F12 · Láminas: piezas delgadas calculadas por su superficie media\nSe estrena en: práctica M3 del máster (ala)\n\nEl vídeo tiene pista de audio en inglés y subtítulos en español e inglés (rueda de ajustes del reproductor)."
   },
   {
     "objectID": "videos/lineal-o-cuadratico.html",
