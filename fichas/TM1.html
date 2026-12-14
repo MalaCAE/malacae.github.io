@@ -500,7 +500,7 @@ window.Quarto = {
 <li><p>las <strong>deformaciones unitarias</strong> <span class="math inline">\(\varepsilon_x\)</span>, <span class="math inline">\(\varepsilon_y\)</span>, <span class="math inline">\(\varepsilon_z\)</span>, <span class="math inline">\(\gamma_{xy}\)</span>, <span class="math inline">\(\gamma_{yz}\)</span>, <span class="math inline">\(\gamma_{zx}\)</span> (seis);</p></li>
 <li><p>las <strong>tensiones</strong> <span class="math inline">\(\sigma_x\)</span>, <span class="math inline">\(\sigma_y\)</span>, <span class="math inline">\(\sigma_z\)</span>, <span class="math inline">\(\tau_{xy}\)</span>, <span class="math inline">\(\tau_{yz}\)</span>, <span class="math inline">\(\tau_{zx}\)</span> (seis).</p></li>
 </ul>
-<p>Son quince funciones incógnita, y hay quince ecuaciones que las ligan, agrupadas en tres familias (<a href="#fig-TM1-ecuaciones" class="quarto-xref">figura&nbsp;1</a>): las de <strong>equilibrio</strong> unen las tensiones con las fuerzas; las de <strong>compatibilidad</strong>, las deformaciones con los desplazamientos; y las de <strong>comportamiento</strong>, las tensiones con las deformaciones <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.1)</span>. Las dos primeras familias son geometría y estática: valen para cualquier material. La tercera es la que dice de qué está hecha la pieza.</p>
+<p>Son quince funciones incógnita, y hay quince ecuaciones que las ligan, agrupadas en tres familias (<a href="#fig-TM1-ecuaciones" class="quarto-xref">figura&nbsp;1</a>): las de <strong>equilibrio</strong> unen las tensiones con las fuerzas; las de <strong>compatibilidad</strong>, las deformaciones con los desplazamientos; y las de <strong>comportamiento</strong>, las tensiones con las deformaciones <span class="citation" data-cites="abasolo2017guia zienkiewicz2013finite fish2007first">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.1; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;2.2, pp.&nbsp;21–39; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;9.1, pp.&nbsp;215–223)</span>. Las dos primeras familias son geometría y estática: valen para cualquier material. La tercera es la que dice de qué está hecha la pieza.</p>
 <div id="fig-TM1-ecuaciones" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-TM1-ecuaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -584,7 +584,7 @@ Figura&nbsp;1: Las tres familias de ecuaciones de la elasticidad. Las fuerzas y 
 T}\mathbf{D}\,\boldsymbol{\partial}\,\mathbf{u}+\mathbf{b}=\mathbf{0}\)</span>: tres ecuaciones en derivadas parciales de segundo orden con los tres desplazamientos como únicas incógnitas.</p>
 <p>En los problemas planos (<em>ficha F9 · Simplificar el modelo: 2D, simetría y coste de cálculo</em>) los vectores se quedan en tres componentes, <span class="math inline">\(\boldsymbol{\sigma}=[\sigma_x\ \sigma_y\ \tau_{xy}]^{\mathsf
 T}\)</span> y <span class="math inline">\(\boldsymbol{\varepsilon}=[\varepsilon_x\ \varepsilon_y\
-\gamma_{xy}]^{\mathsf T}\)</span>, y la matriz elástica de <strong>tensión plana</strong> es <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.2)</span></p>
+\gamma_{xy}]^{\mathsf T}\)</span>, y la matriz elástica de <strong>tensión plana</strong> es <span class="citation" data-cites="kim2009introduction onate2009structural logan2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.2; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdo.&nbsp;4.2.4, pp.&nbsp;121–125; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;6.1, pp.&nbsp;305–309)</span></p>
 <p><span id="eq-TM1-D-plana"><span class="math display">\[
 \mathbf{D}=\frac{E}{1-\nu^2}
 \begin{bmatrix}1 &amp; \nu &amp; 0\\ \nu &amp; 1 &amp; 0\\ 0 &amp; 0 &amp; \tfrac{1-\nu}{2}\end{bmatrix}.
@@ -606,7 +606,7 @@ T}\boldsymbol{\varepsilon}\)</span> de los dos vectores de Voigt da exactamente 
 </section>
 <section id="sec-TM1-contorno" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Las condiciones de contorno</h1>
-<p>Las ecuaciones anteriores valen dentro de la pieza. En su superficie hace falta decir qué pasa, y en cada punto y en cada dirección solo se puede decir una de dos cosas <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.1)</span>:</p>
+<p>Las ecuaciones anteriores valen dentro de la pieza. En su superficie hace falta decir qué pasa, y en cada punto y en cada dirección solo se puede decir una de dos cosas <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.1; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;2.2.5, pp.&nbsp;27–30)</span>:</p>
 <ul>
 <li><p><strong>Desplazamiento impuesto</strong>, <span class="math inline">\(\mathbf{u}=\bar{\mathbf{u}}\)</span>: es lo que el programa llama <em>sujeción</em> (<em>ficha F3 · Condiciones de contorno y cargas</em>). Se llama condición <strong>esencial</strong>.</p></li>
 <li><p><strong>Fuerza impuesta</strong> por unidad de superficie (tracción), <span class="math inline">\(\mathbf{t}=\bar{\mathbf{t}}\)</span>: es una <em>carga</em> repartida, como una presión. Se llama condición <strong>natural</strong>.</p></li>
@@ -615,7 +615,7 @@ T}\boldsymbol{\varepsilon}\)</span> de los dos vectores de Voigt da exactamente 
 </section>
 <section id="sec-TM1-fuerte" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> La forma fuerte, en una barra</h1>
-<p>Todo lo que interesa de este bloque se ve ya en una barra recta que solo se estira: una dimensión, una incógnita, <span class="math inline">\(u(x)\)</span>. Corta una rebanada de longitud <span class="math inline">\(\mathrm{d}x\)</span> (<a href="#fig-TM1-barra" class="quarto-xref">figura&nbsp;2</a>). El esfuerzo axil <span class="math inline">\(N\)</span> cambia de una cara a otra lo que haga falta para equilibrar la carga repartida <span class="math inline">\(b(x)\)</span> (fuerza por unidad de longitud): <span class="math inline">\(\mathrm{d}N/\mathrm{d}x+b=0\)</span>. Con la compatibilidad, <span class="math inline">\(\varepsilon=\mathrm{d}u/\mathrm{d}x\)</span>, y el comportamiento, <span class="math inline">\(N=EA\,\varepsilon\)</span>, queda una sola ecuación con sus dos condiciones de contorno:</p>
+<p>Todo lo que interesa de este bloque se ve ya en una barra recta que solo se estira: una dimensión, una incógnita, <span class="math inline">\(u(x)\)</span>. Es también el ejemplo con el que empiezan los libros más didácticos <span class="citation" data-cites="fish2007first onate2009structural">(<a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;3.1, pp.&nbsp;42–47; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdo.&nbsp;2.2, pp.&nbsp;43–45)</span>. Corta una rebanada de longitud <span class="math inline">\(\mathrm{d}x\)</span> (<a href="#fig-TM1-barra" class="quarto-xref">figura&nbsp;2</a>). El esfuerzo axil <span class="math inline">\(N\)</span> cambia de una cara a otra lo que haga falta para equilibrar la carga repartida <span class="math inline">\(b(x)\)</span> (fuerza por unidad de longitud): <span class="math inline">\(\mathrm{d}N/\mathrm{d}x+b=0\)</span>. Con la compatibilidad, <span class="math inline">\(\varepsilon=\mathrm{d}u/\mathrm{d}x\)</span>, y el comportamiento, <span class="math inline">\(N=EA\,\varepsilon\)</span>, queda una sola ecuación con sus dos condiciones de contorno:</p>
 <p><span id="eq-TM1-fuerte"><span class="math display">\[
 \frac{\mathrm{d}}{\mathrm{d}x}\!\left(EA\,\frac{\mathrm{d}u}{\mathrm{d}x}\right)+b(x)=0
 \quad\text{en }0&lt;x&lt;L,
@@ -649,7 +649,7 @@ u(0)=0\)</span>), se multiplica por ella la ecuación <a href="#eq-TM1-fuerte" c
 =\underbrace{\int_0^L b\,\delta u\,\mathrm{d}x+F\,\delta u(L)}_{\text{trabajo externo virtual}}
 \qquad\text{para toda }\delta u\text{ con }\delta u(0)=0.
 \tag{10}\]</span></span></p>
-<p>Si se lee <span class="math inline">\(\delta u\)</span> como un desplazamiento <em>virtual</em> (imaginado, pequeño, compatible con la sujeción), la ecuación dice algo conocido: el trabajo de las fuerzas exteriores en ese desplazamiento es igual al trabajo de las tensiones en las deformaciones que provoca. Es el <strong>principio de los trabajos virtuales</strong>, que es justo el punto de partida que eligen <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdo.&nbsp;3.2)</span> para deducir la matriz de rigidez. Se llama <strong>forma débil</strong> porque exige menos que la fuerte, y lo que se gana es exactamente lo que el MEF necesita:</p>
+<p>Si se lee <span class="math inline">\(\delta u\)</span> como un desplazamiento <em>virtual</em> (imaginado, pequeño, compatible con la sujeción), la ecuación dice algo conocido: el trabajo de las fuerzas exteriores en ese desplazamiento es igual al trabajo de las tensiones en las deformaciones que provoca. Es el <strong>principio de los trabajos virtuales</strong>, que es justo el punto de partida que eligen <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdo.&nbsp;3.2)</span> para deducir la matriz de rigidez; también parten de él <span class="citation" data-cites="bathe2014finite">Bathe (<a href="#ref-bathe2014finite" role="doc-biblioref">2014</a>, apdo.&nbsp;4.2.1, p.&nbsp;153)</span> y <span class="citation" data-cites="zienkiewicz2013finite">Zienkiewicz et&nbsp;al. (<a href="#ref-zienkiewicz2013finite" role="doc-biblioref">2013</a>, apdos.&nbsp;3.2.1 y&nbsp;7.2, pp.&nbsp;49 y&nbsp;211)</span>, y, en una dimensión y con todos los pasos, <span class="citation" data-cites="fish2007first">Fish y Belytschko (<a href="#ref-fish2007first" role="doc-biblioref">2007</a>, apdos.&nbsp;3.2–3.4, pp.&nbsp;47–57)</span>. Se llama <strong>forma débil</strong> porque exige menos que la fuerte, y lo que se gana es exactamente lo que el MEF necesita:</p>
 <ul>
 <li><p><strong>Una derivada menos.</strong> Solo aparecen derivadas primeras de <span class="math inline">\(u\)</span> y de <span class="math inline">\(\delta u\)</span>. Valen funciones con «picos», como las rectas a trozos de los elementos de primer orden, cuya segunda derivada no existe en los nodos.</p></li>
 <li><p><strong>La condición de fuerza no hay que imponerla.</strong> Ha entrado en la ecuación, en el término <span class="math inline">\(F\,\delta u(L)\)</span>. Solo hay que imponer <span class="math inline">\(u(0)=0\)</span>. Por eso, en el programa, las sujeciones se imponen sobre los desplazamientos de los nodos y las cargas se convierten en fuerzas nodales, y una superficie libre no necesita nada (<a href="#sec-TM1-contorno" class="quarto-xref">apartado&nbsp;3</a>).</p></li>
@@ -683,7 +683,7 @@ u\big]_0^L-\int_0^L EAu'\,\delta u'\,\mathrm{d}x\)</span>. El corchete vale <spa
 </section>
 <section id="sec-TM1-energia" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> La energía potencial total y su mínimo</h1>
-<p>Hay una tercera manera de escribir el mismo problema, con una sola cantidad. La <strong>energía potencial total</strong> <span class="math inline">\(\Pi\)</span> de una configuración deformada es la energía de deformación que almacena la pieza, <span class="math inline">\(U\)</span>, menos el trabajo que harían las cargas, <span class="math inline">\(W\)</span>, si se mantuvieran constantes durante todo el desplazamiento <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.6.4)</span>:</p>
+<p>Hay una tercera manera de escribir el mismo problema, con una sola cantidad. La <strong>energía potencial total</strong> <span class="math inline">\(\Pi\)</span> de una configuración deformada es la energía de deformación que almacena la pieza, <span class="math inline">\(U\)</span>, menos el trabajo que harían las cargas, <span class="math inline">\(W\)</span>, si se mantuvieran constantes durante todo el desplazamiento <span class="citation" data-cites="kim2009introduction cook2002concepts logan2007first fish2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.6.4; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdos.&nbsp;4.2–4.4, pp.&nbsp;137–145; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;3.10, p.&nbsp;109; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;10.4, p.&nbsp;261)</span>:</p>
 <p><span id="eq-TM1-Pi"><span class="math display">\[
 \Pi=U-W=\frac12\int_V\boldsymbol{\varepsilon}^{\mathsf T}\mathbf{D}\,\boldsymbol{\varepsilon}\,\mathrm{d}V
 -\int_V\mathbf{u}^{\mathsf T}\mathbf{b}\,\mathrm{d}V
@@ -730,7 +730,7 @@ Figura&nbsp;3: La energía potencial total de un muelle con una fuerza constante
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Lo que se ha llamado «toda <span class="math inline">\(\delta u\)</span>» y «todas las funciones que cumplen las sujeciones» tiene un nombre preciso: funciones con energía de deformación finita (en los libros de análisis numérico, un espacio de Sobolev). Que el MEF converja y a qué ritmo se demuestra ahí, con las normas de energía. El tratamiento completo, con los métodos variacionales y de residuos ponderados en paralelo, está en <span class="citation" data-cites="rao2018finite">Rao (<a href="#ref-rao2018finite" role="doc-biblioref">2018, cap. 5</a>)</span>.</p>
+<p>Lo que se ha llamado «toda <span class="math inline">\(\delta u\)</span>» y «todas las funciones que cumplen las sujeciones» tiene un nombre preciso: funciones con energía de deformación finita (en los libros de análisis numérico, un espacio de Sobolev). Que el MEF converja y a qué ritmo se demuestra ahí, con las normas de energía. El tratamiento completo, con los métodos variacionales y de residuos ponderados en paralelo, está en <span class="citation" data-cites="rao2018finite">Rao (<a href="#ref-rao2018finite" role="doc-biblioref">2018, cap. 5</a>)</span> y, con más detalle sobre la convergencia, en <span class="citation" data-cites="bathe2014finite">Bathe (<a href="#ref-bathe2014finite" role="doc-biblioref">2014</a>, apdo.&nbsp;4.3, pp.&nbsp;225–259)</span>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -761,7 +761,7 @@ Figura&nbsp;3: La energía potencial total de un muelle con una fuerza constante
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdo.&nbsp;3.1)</span>, tensiones, deformaciones y la matriz <span class="math inline">\(D\)</span>; <span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;3.1 y&nbsp;6.2)</span>, la forma fuerte y la tensión plana.</p>
+<p><span class="citation" data-cites="fish2007first">Fish y Belytschko (<a href="#ref-fish2007first" role="doc-biblioref">2007</a>, apdos.&nbsp;3.1–3.4 y&nbsp;3.9, pp.&nbsp;41–57 y&nbsp;67)</span>, forma fuerte, forma débil y mínima energía en la barra, paso a paso; <span class="citation" data-cites="zienkiewicz2013finite">Zienkiewicz et&nbsp;al. (<a href="#ref-zienkiewicz2013finite" role="doc-biblioref">2013, cap. 2</a> y apdos.&nbsp;3.1–3.2, pp.&nbsp;21–51)</span>, las ecuaciones de la elasticidad y su forma débil; <span class="citation" data-cites="bathe2014finite">Bathe (<a href="#ref-bathe2014finite" role="doc-biblioref">2014</a>, apdo.&nbsp;4.2.1, p.&nbsp;153)</span>, los trabajos virtuales como punto de partida; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdo.&nbsp;3.1)</span>, en castellano.</p>
 <p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-TM1">bibliografía comentada</a>.</p>
 </div>
 </div>
@@ -774,11 +774,29 @@ Figura&nbsp;3: La energía potencial total de un muelle con una fuerza constante
 <div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
 Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Guía pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
 </div>
+<div id="ref-bathe2014finite" class="csl-entry" role="listitem">
+Bathe, Klaus-Jürgen. 2014. <em>Finite Element Procedures</em>. 2.ª ed. K. J. Bathe.
+</div>
+<div id="ref-cook2002concepts" class="csl-entry" role="listitem">
+Cook, Robert D., David S. Malkus, Michael E. Plesha, y Robert J. Witt. 2002. <em>Concepts and Applications of Finite Element Analysis</em>. 4.ª ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-fish2007first" class="csl-entry" role="listitem">
+Fish, Jacob, y Ted Belytschko. 2007. <em>A First Course in Finite Elements</em>. John Wiley &amp; Sons.
+</div>
 <div id="ref-kim2009introduction" class="csl-entry" role="listitem">
 Kim, Nam-Ho, y Bhavani V. Sankar. 2009. <em>Introduction to Finite Element Analysis and Design</em>. John Wiley &amp; Sons.
 </div>
+<div id="ref-logan2007first" class="csl-entry" role="listitem">
+Logan, Daryl L. 2007. <em>A First Course in the Finite Element Method</em>. 4.ª ed. Nelson (Thomson).
+</div>
+<div id="ref-onate2009structural" class="csl-entry" role="listitem">
+Oñate, Eugenio. 2009. <em>Structural Analysis with the Finite Element Method. Linear Statics</em>. 1: Basis and Solids. Springer y CIMNE.
+</div>
 <div id="ref-rao2018finite" class="csl-entry" role="listitem">
 Rao, Singiresu S. 2018. <em>The Finite Element Method in Engineering</em>. 6.ª ed. Butterworth-Heinemann.
+</div>
+<div id="ref-zienkiewicz2013finite" class="csl-entry" role="listitem">
+Zienkiewicz, Olgierd C., Robert L. Taylor, y J. Z. Zhu. 2013. <em>The Finite Element Method: Its Basis and Fundamentals</em>. 7.ª ed. Butterworth-Heinemann.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

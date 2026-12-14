@@ -484,7 +484,7 @@ window.Quarto = {
 \mathbf{B}\,\mathrm{d}V\)</span> es una integral sobre el elemento real, que puede ser un cuadrilátero torcido o un tetraedro de lados curvos. Las dos cosas se resuelven con la misma idea: describir también la <em>geometría</em> con las funciones de forma y hacer todas las cuentas en el patrón.</p>
 <section id="sec-TM4-iso" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> La transformación isoparamétrica</h1>
-<p>Cada punto del patrón se lleva a la pieza real interpolando las coordenadas de los nodos con las mismas funciones que los desplazamientos <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.6.1)</span>:</p>
+<p>Cada punto del patrón se lleva a la pieza real interpolando las coordenadas de los nodos con las mismas funciones que los desplazamientos <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite logan2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.6.1; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;6.5, pp.&nbsp;170–172; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;10.1, p.&nbsp;444)</span>:</p>
 <p><span id="eq-TM4-iso"><span class="math display">\[
 x(\xi,\eta)=\sum_i N_i(\xi,\eta)\,x_i,
 \quad
@@ -519,7 +519,7 @@ Figura&nbsp;1: La transformación isoparamétrica de un cuadrilátero de 4 nodos
 =\mathbf{J}^{-1}
 \begin{bmatrix}\partial N_i/\partial\xi\\ \partial N_i/\partial\eta\end{bmatrix}.
 \tag{2}\]</span></span></p>
-<p>La matriz <span class="math inline">\(\mathbf{J}\)</span> es el <strong>jacobiano</strong> de la transformación <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.6.2)</span>. Sus términos se calculan con la <a href="#eq-TM4-iso" class="quarto-xref">ecuación&nbsp;1</a>: por ejemplo, <span class="math inline">\(\partial x/\partial\xi=\sum_i(\partial
+<p>La matriz <span class="math inline">\(\mathbf{J}\)</span> es el <strong>jacobiano</strong> de la transformación <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite fish2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.6.2; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;6.7, pp.&nbsp;175–177; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;7.4.2, pp.&nbsp;176–177)</span>. Sus términos se calculan con la <a href="#eq-TM4-iso" class="quarto-xref">ecuación&nbsp;1</a>: por ejemplo, <span class="math inline">\(\partial x/\partial\xi=\sum_i(\partial
 N_i/\partial\xi)\,x_i\)</span>. Su determinante dice cuánto se estira el área al pasar del patrón al elemento real: <span class="math inline">\(\mathrm{d}x\,\mathrm{d}y=\det\mathbf{J}\;
 \mathrm{d}\xi\,\mathrm{d}\eta\)</span>. Con eso, cualquier integral del elemento se convierte en una integral sobre el patrón:</p>
 <p><span id="eq-TM4-ke-patron"><span class="math display">\[
@@ -538,12 +538,12 @@ N_i/\partial\xi)\,x_i\)</span>. Su determinante dice cuánto se estira el área 
 </section>
 <section id="sec-TM4-detJ" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Cuando el jacobiano falla</h1>
-<p>La transformación solo tiene sentido si <span class="math inline">\(\det\mathbf{J}&gt;0\)</span> en todo el elemento: cada punto del patrón debe ir a un punto distinto de la pieza, sin dar la vuelta. Si se mete el nodo 3 del ejemplo hacia dentro, hasta <span class="math inline">\((0{,}4;\,0{,}3)\)</span>, el elemento se pliega sobre sí mismo (<a href="#fig-TM4-iso" class="quarto-xref">figura&nbsp;1</a>, derecha). Los determinantes en las esquinas pasan a ser 0,5, 0,1, 0,1 y <span class="math inline">\(-0{,}2\)</span>: negativo en el nodo 3. Con <span class="math inline">\(\det\mathbf{J}\)</span> negativo, el elemento aporta un área y una energía negativas, y el programa se niega a calcular. Mucho antes de llegar a ese extremo, un <span class="math inline">\(\det\mathbf{J}\)</span> que cambia mucho dentro del elemento indica que la transformación está muy distorsionada y que los resultados de ese elemento empeoran.</p>
+<p>La transformación solo tiene sentido si <span class="math inline">\(\det\mathbf{J}&gt;0\)</span> en todo el elemento: cada punto del patrón debe ir a un punto distinto de la pieza, sin dar la vuelta <span class="citation" data-cites="cook2002concepts zienkiewicz2013finite">(<a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;6.11, pp.&nbsp;234–236; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;6.5, p.&nbsp;171)</span>. Si se mete el nodo 3 del ejemplo hacia dentro, hasta <span class="math inline">\((0{,}4;\,0{,}3)\)</span>, el elemento se pliega sobre sí mismo (<a href="#fig-TM4-iso" class="quarto-xref">figura&nbsp;1</a>, derecha). Los determinantes en las esquinas pasan a ser 0,5, 0,1, 0,1 y <span class="math inline">\(-0{,}2\)</span>: negativo en el nodo 3. Con <span class="math inline">\(\det\mathbf{J}\)</span> negativo, el elemento aporta un área y una energía negativas, y el programa se niega a calcular. Mucho antes de llegar a ese extremo, un <span class="math inline">\(\det\mathbf{J}\)</span> que cambia mucho dentro del elemento indica que la transformación está muy distorsionada y que los resultados de ese elemento empeoran.</p>
 <p>Esto es lo que vigila el <strong>cociente jacobiano</strong> que comprueban los programas en la calidad de malla: compara los valores de <span class="math inline">\(\det\mathbf{J}\)</span> en distintos puntos del elemento, y vale 1 en un elemento sin distorsionar (<em>ficha F6 · Calidad de malla</em>). En los tetraedros de 10 nodos el problema típico es un nodo intermedio desplazado para seguir una superficie curva muy cerrada.</p>
 </section>
 <section id="sec-TM4-gauss" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Integración de Gauss</h1>
-<p>Salvo en el triángulo y el tetraedro de primer orden, el integrando de la <a href="#eq-TM4-ke-patron" class="quarto-xref">ecuación&nbsp;3</a> no es constante, y en un elemento distorsionado ni siquiera es un polinomio (aparece <span class="math inline">\(\mathbf{J}^{-1}\)</span>). Las integrales no se hacen a mano: se aproximan sumando el integrando en unos pocos puntos, multiplicado por unos pesos <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.7)</span>. En una dimensión,</p>
+<p>Salvo en el triángulo y el tetraedro de primer orden, el integrando de la <a href="#eq-TM4-ke-patron" class="quarto-xref">ecuación&nbsp;3</a> no es constante, y en un elemento distorsionado ni siquiera es un polinomio (aparece <span class="math inline">\(\mathbf{J}^{-1}\)</span>). Las integrales no se hacen a mano: se aproximan sumando el integrando en unos pocos puntos, multiplicado por unos pesos <span class="citation" data-cites="kim2009introduction bathe2014finite fish2007first logan2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.7; <a href="#ref-bathe2014finite" role="doc-biblioref">Bathe 2014</a> apdo.&nbsp;5.5.3, p.&nbsp;461; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;4.6, p.&nbsp;85; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;10.4, p.&nbsp;463)</span>. En una dimensión,</p>
 <p><span id="eq-TM4-gauss"><span class="math display">\[
 \int_{-1}^{1}f(\xi)\,\mathrm{d}\xi\;\approx\;\sum_{i=1}^{n}w_i\,f(\xi_i).
 \tag{4}\]</span></span></p>
@@ -600,7 +600,7 @@ Figura&nbsp;2: Integración de Gauss de <span class="math inline">\((1+\xi)^4\)<
 </section>
 <section id="sec-TM4-puntos" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> En 2D y 3D: cuántos puntos tiene cada elemento</h1>
-<p>En el cuadrado y en el cubo, la regla se aplica en cada dirección: <span class="math inline">\(2\times2\)</span> puntos en el plano, <span class="math inline">\(2\times2\times2\)</span> en el espacio. La matriz de rigidez queda como una suma de unos pocos términos, uno por punto de integración <span class="math inline">\(g\)</span>:</p>
+<p>En el cuadrado y en el cubo, la regla se aplica en cada dirección: <span class="math inline">\(2\times2\)</span> puntos en el plano, <span class="math inline">\(2\times2\times2\)</span> en el espacio <span class="citation" data-cites="zienkiewicz2013finite onate2009structural">(<a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdos.&nbsp;6.8.1–6.8.4, pp.&nbsp;178–180; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdo.&nbsp;6.4, pp.&nbsp;197–199)</span>. La matriz de rigidez queda como una suma de unos pocos términos, uno por punto de integración <span class="math inline">\(g\)</span>:</p>
 <p><span id="eq-TM4-ke-suma"><span class="math display">\[
 \mathbf{k}_e\;\approx\;\sum_{g}w_g\;\mathbf{B}_g^{\mathsf T}\mathbf{D}\,
 \mathbf{B}_g\;t\,\det\mathbf{J}_g .
@@ -620,7 +620,7 @@ Figura&nbsp;3: Puntos de integración (en rojo) de los elementos planos más com
 </section>
 <section id="sec-TM4-reducida" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Integración completa y reducida</h1>
-<p>Usar menos puntos de los necesarios —<strong>integración reducida</strong>— es más barato y, además, compensa en parte la excesiva rigidez de los elementos sencillos que se vio en la <a href="../fichas/TM3.html">TM3</a>: el elemento deja de «ver» las deformaciones parásitas que lo bloqueaban a flexión. Pero tiene un precio. Con un solo punto en el centro, un cuadrilátero de 4 nodos puede deformarse de maneras que en ese punto no producen ninguna deformación unitaria: no cuestan energía y la matriz de rigidez no las frena. Son los <strong>modos de energía nula</strong>, o de <strong>reloj de arena</strong> por la forma que dan a la malla (<a href="#fig-TM4-reloj" class="quarto-xref">figura&nbsp;4</a>) <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.7)</span>.</p>
+<p>Usar menos puntos de los necesarios —<strong>integración reducida</strong>— es más barato y, además, compensa en parte la excesiva rigidez de los elementos sencillos que se vio en la <a href="../fichas/TM3.html">TM3</a>: el elemento deja de «ver» las deformaciones parásitas que lo bloqueaban a flexión. Pero tiene un precio. Con un solo punto en el centro, un cuadrilátero de 4 nodos puede deformarse de maneras que en ese punto no producen ninguna deformación unitaria: no cuestan energía y la matriz de rigidez no las frena. Son los <strong>modos de energía nula</strong>, o de <strong>reloj de arena</strong> por la forma que dan a la malla (<a href="#fig-TM4-reloj" class="quarto-xref">figura&nbsp;4</a>) <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite cook2002concepts bathe2014finite">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.7; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;6.8.6, p.&nbsp;183; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;6.8, pp.&nbsp;223–226; <a href="#ref-bathe2014finite" role="doc-biblioref">Bathe 2014</a> apdo.&nbsp;5.5.6, p.&nbsp;476)</span>.</p>
 <p>La cuenta se ve en el rango de <span class="math inline">\(\mathbf{k}_e\)</span>. El cuadrilátero tiene 8 grados de libertad y 3 movimientos de sólido rígido, así que su matriz debería tener rango 5. Con <span class="math inline">\(2\times2\)</span> puntos lo tiene; con un punto, cada punto solo aporta tres deformaciones y el rango baja a 3: aparecen dos modos de energía nula además de los de sólido rígido. En una malla, esos modos se encadenan de un elemento a otro y el resultado es un dibujo en zigzag sin sentido físico.</p>
 <div id="fig-TM4-reloj" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -649,7 +649,7 @@ Figura&nbsp;4: El modo de reloj de arena en una malla de cuadriláteros de 4 nod
 </section>
 <section id="sec-TM4-tensiones" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> De vuelta a las tensiones</h1>
-<p>Los puntos de integración tienen una propiedad más, y es la que se aprovecha en el postproceso: las deformaciones, y por tanto las tensiones, calculadas en ellos son más precisas que en cualquier otro punto del elemento, en particular que en los nodos. Por eso el programa calcula <span class="math inline">\(\boldsymbol{\sigma}=\mathbf{D}\,\mathbf{B}_g\,\mathbf{d}_e\)</span> en cada punto de integración y después las extrapola a los nodos para dibujar los mapas de colores. Lo que sigue —valores elementales y nodales, promedios entre elementos vecinos, estimación del error— está en la <a href="../fichas/T3.html">T3</a>, apartado «Dónde se calculan las tensiones».</p>
+<p>Los puntos de integración tienen una propiedad más, y es la que se aprovecha en el postproceso: las deformaciones, y por tanto las tensiones, calculadas en ellos son más precisas que en cualquier otro punto del elemento, en particular que en los nodos <span class="citation" data-cites="cook2002concepts bathe2014finite">(<a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;6.10, pp.&nbsp;230–233; <a href="#ref-bathe2014finite" role="doc-biblioref">Bathe 2014</a> apdo.&nbsp;4.3.6, p.&nbsp;254)</span>. Por eso el programa calcula <span class="math inline">\(\boldsymbol{\sigma}=\mathbf{D}\,\mathbf{B}_g\,\mathbf{d}_e\)</span> en cada punto de integración y después las extrapola a los nodos para dibujar los mapas de colores. Lo que sigue —valores elementales y nodales, promedios entre elementos vecinos, estimación del error— está en la <a href="../fichas/T3.html">T3</a>, apartado «Dónde se calculan las tensiones».</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -678,7 +678,7 @@ Figura&nbsp;4: El modo de reloj de arena en una malla de cuadriláteros de 4 nod
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;6.6 y&nbsp;6.7)</span>, isoparamétrico, jacobiano e integración numérica; <span class="citation" data-cites="rao2018finite">Rao (<a href="#ref-rao2018finite" role="doc-biblioref">2018, cap. 4</a>)</span>, para seguir.</p>
+<p><span class="citation" data-cites="logan2007first">Logan (<a href="#ref-logan2007first" role="doc-biblioref">2007</a>, apdos.&nbsp;10.1–10.5, pp.&nbsp;443–474)</span> y <span class="citation" data-cites="fish2007first">Fish y Belytschko (<a href="#ref-fish2007first" role="doc-biblioref">2007, cap. 7</a>, pp.&nbsp;159–189)</span>, isoparamétricos y Gauss con ejemplos resueltos; <span class="citation" data-cites="cook2002concepts">Cook et&nbsp;al. (<a href="#ref-cook2002concepts" role="doc-biblioref">2002, cap. 6</a>, pp.&nbsp;202–238)</span>, con la integración reducida y la geometría de los elementos; <span class="citation" data-cites="bathe2014finite">Bathe (<a href="#ref-bathe2014finite" role="doc-biblioref">2014</a>, apdo.&nbsp;5.5, pp.&nbsp;455–479)</span>, la integración numérica a fondo; <span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;6.6–6.7)</span>.</p>
 <p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-TM4">bibliografía comentada</a>.</p>
 </div>
 </div>
@@ -688,11 +688,29 @@ Figura&nbsp;4: El modo de reloj de arena en una malla de cuadriláteros de 4 nod
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bathe2014finite" class="csl-entry" role="listitem">
+Bathe, Klaus-Jürgen. 2014. <em>Finite Element Procedures</em>. 2.ª ed. K. J. Bathe.
+</div>
+<div id="ref-cook2002concepts" class="csl-entry" role="listitem">
+Cook, Robert D., David S. Malkus, Michael E. Plesha, y Robert J. Witt. 2002. <em>Concepts and Applications of Finite Element Analysis</em>. 4.ª ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-fish2007first" class="csl-entry" role="listitem">
+Fish, Jacob, y Ted Belytschko. 2007. <em>A First Course in Finite Elements</em>. John Wiley &amp; Sons.
+</div>
 <div id="ref-kim2009introduction" class="csl-entry" role="listitem">
 Kim, Nam-Ho, y Bhavani V. Sankar. 2009. <em>Introduction to Finite Element Analysis and Design</em>. John Wiley &amp; Sons.
 </div>
+<div id="ref-logan2007first" class="csl-entry" role="listitem">
+Logan, Daryl L. 2007. <em>A First Course in the Finite Element Method</em>. 4.ª ed. Nelson (Thomson).
+</div>
+<div id="ref-onate2009structural" class="csl-entry" role="listitem">
+Oñate, Eugenio. 2009. <em>Structural Analysis with the Finite Element Method. Linear Statics</em>. 1: Basis and Solids. Springer y CIMNE.
+</div>
 <div id="ref-rao2018finite" class="csl-entry" role="listitem">
 Rao, Singiresu S. 2018. <em>The Finite Element Method in Engineering</em>. 6.ª ed. Butterworth-Heinemann.
+</div>
+<div id="ref-zienkiewicz2013finite" class="csl-entry" role="listitem">
+Zienkiewicz, Olgierd C., Robert L. Taylor, y J. Z. Zhu. 2013. <em>The Finite Element Method: Its Basis and Fundamentals</em>. 7.ª ed. Butterworth-Heinemann.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

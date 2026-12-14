@@ -483,7 +483,7 @@ window.Quarto = {
 \mathbf{u}=\mathbf{F}\)</span>. Todo se ve en la barra de la <a href="../fichas/TM1.html">TM1</a>: empotrada, de longitud <span class="math inline">\(L\)</span> y rigidez <span class="math inline">\(EA\)</span>, con la carga triangular <span class="math inline">\(b=b_0\,x/L\)</span> y la punta libre, cuya solución exacta <a href="../fichas/TM1.html">ficha TM1</a> conocemos.</p>
 <section id="sec-TM2-ritz" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Rayleigh-Ritz: aproximar con unas pocas funciones</h1>
-<p>El método de Rayleigh-Ritz renuncia a buscar el mínimo de <span class="math inline">\(\Pi\)</span> entre todas las funciones y lo busca solo entre las de una familia sencilla <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.6.6)</span>. Se eligen unas <strong>funciones de prueba</strong> <span class="math inline">\(\varphi_1(x),\dots,\varphi_n(x)\)</span> que cumplan la sujeción (<span class="math inline">\(\varphi_i(0)=0\)</span>) y se aproxima el desplazamiento como una combinación de ellas, con unos coeficientes <span class="math inline">\(c_i\)</span> desconocidos:</p>
+<p>El método de Rayleigh-Ritz renuncia a buscar el mínimo de <span class="math inline">\(\Pi\)</span> entre todas las funciones y lo busca solo entre las de una familia sencilla <span class="citation" data-cites="kim2009introduction cook2002concepts bathe2014finite">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.6.6; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdos.&nbsp;4.5–4.6, pp.&nbsp;146–150; <a href="#ref-bathe2014finite" role="doc-biblioref">Bathe 2014</a> apdo.&nbsp;3.3.3, p.&nbsp;116)</span>. Se eligen unas <strong>funciones de prueba</strong> <span class="math inline">\(\varphi_1(x),\dots,\varphi_n(x)\)</span> que cumplan la sujeción (<span class="math inline">\(\varphi_i(0)=0\)</span>) y se aproxima el desplazamiento como una combinación de ellas, con unos coeficientes <span class="math inline">\(c_i\)</span> desconocidos:</p>
 <p><span id="eq-TM2-ritz"><span class="math display">\[
 u(x)\approx\tilde u(x)=c_1\varphi_1(x)+c_2\varphi_2(x)+\dots+c_n\varphi_n(x).
 \tag{1}\]</span></span></p>
@@ -605,7 +605,7 @@ R(x)=\frac{\mathrm{d}}{\mathrm{d}x}\!\left(EA\,\frac{\mathrm{d}\tilde u}{\mathrm
 <p><span id="eq-TM2-ponderados"><span class="math display">\[
 \int_0^L w_j(x)\,R(x)\,\mathrm{d}x=0,\qquad j=1,\dots,n .
 \tag{5}\]</span></span></p>
-<p>Son los <strong>métodos de residuos ponderados</strong> <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdos.&nbsp;3.1–3.2)</span>, y se distinguen por los pesos: si son deltas en <span class="math inline">\(n\)</span> puntos, el residuo se anula en esos puntos (colocación); si son las derivadas del residuo, se minimiza su cuadrado (mínimos cuadrados). El más usado con diferencia es el de <strong>Galerkin</strong>: los pesos son las mismas funciones de la aproximación, <span class="math inline">\(w_j=\varphi_j\)</span>.</p>
+<p>Son los <strong>métodos de residuos ponderados</strong> <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite cook2002concepts logan2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdos.&nbsp;3.1–3.2; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdo.&nbsp;3.3, pp.&nbsp;51–55; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdos.&nbsp;5.1–5.2, pp.&nbsp;179–185; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;3.12, p.&nbsp;124)</span>, y se distinguen por los pesos: si son deltas en <span class="math inline">\(n\)</span> puntos, el residuo se anula en esos puntos (colocación); si son las derivadas del residuo, se minimiza su cuadrado (mínimos cuadrados). El más usado con diferencia es el de <strong>Galerkin</strong>: los pesos son las mismas funciones de la aproximación, <span class="math inline">\(w_j=\varphi_j\)</span>.</p>
 <p>Si en <a href="#eq-TM2-ponderados" class="quarto-xref">ecuación&nbsp;5</a> con <span class="math inline">\(w_j=\varphi_j\)</span> se integra por partes como en la <a href="../fichas/TM1.html">TM1</a>, sale exactamente la forma débil <a href="../fichas/TM1.html">ficha TM1</a> con <span class="math inline">\(\delta u=\varphi_j\)</span>. Es decir: Galerkin pide los trabajos virtuales, no para todo desplazamiento virtual, sino solo para los <span class="math inline">\(n\)</span> de la familia. Y el sistema que resulta es <em>el mismo</em> <span class="math inline">\(\mathbf{K}\,\mathbf{c}=\mathbf{F}\)</span> de Ritz, con la misma matriz <a href="#eq-TM2-Pic" class="quarto-xref">ecuación&nbsp;2</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -623,7 +623,7 @@ R(x)=\frac{\mathrm{d}}{\mathrm{d}x}\!\left(EA\,\frac{\mathrm{d}\tilde u}{\mathrm
 </section>
 <section id="sec-TM2-trozos" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> El MEF es un Ritz por trozos</h1>
-<p>El método de los elementos finitos es un método de Ritz (o de Galerkin) con una elección muy concreta de las funciones de prueba <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.4)</span>: se divide la barra en elementos y a cada nodo <span class="math inline">\(i\)</span> se le asocia una función «tienda», <span class="math inline">\(N_i(x)\)</span>, que vale 1 en su nodo, 0 en todos los demás, y varía linealmente en los dos elementos que tocan el nodo (<a href="#fig-TM2-tiendas" class="quarto-xref">figura&nbsp;2</a>). Son las funciones de forma de la <a href="../fichas/T2.html">T2</a>, vistas desde toda la barra. La aproximación</p>
+<p>El método de los elementos finitos es un método de Ritz (o de Galerkin) con una elección muy concreta de las funciones de prueba <span class="citation" data-cites="kim2009introduction cook2002concepts fish2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.4; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;5.3, pp.&nbsp;186–190; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;5.1, pp.&nbsp;93–99)</span>: se divide la barra en elementos y a cada nodo <span class="math inline">\(i\)</span> se le asocia una función «tienda», <span class="math inline">\(N_i(x)\)</span>, que vale 1 en su nodo, 0 en todos los demás, y varía linealmente en los dos elementos que tocan el nodo (<a href="#fig-TM2-tiendas" class="quarto-xref">figura&nbsp;2</a>). Son las funciones de forma de la <a href="../fichas/T2.html">T2</a>, vistas desde toda la barra. La aproximación</p>
 <p><span id="eq-TM2-mef"><span class="math display">\[
 \tilde u(x)=\sum_i N_i(x)\,u_i
 \tag{6}\]</span></span></p>
@@ -654,7 +654,7 @@ Figura&nbsp;2: Las funciones de forma de cuatro elementos de primer orden, vista
 \qquad
 \frac{\mathrm{d}\xi}{\mathrm{d}x}=\frac{2}{L_e},
 \tag{7}\]</span></span></p>
-<p>con las funciones de forma <span class="math inline">\(N_1=(1-\xi)/2\)</span> y <span class="math inline">\(N_2=(1+\xi)/2\)</span> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.3.1)</span>. En forma matricial, el desplazamiento dentro del elemento y la deformación, derivando con la regla de la cadena, son</p>
+<p>con las funciones de forma <span class="math inline">\(N_1=(1-\xi)/2\)</span> y <span class="math inline">\(N_2=(1+\xi)/2\)</span> <span class="citation" data-cites="abasolo2017guia fish2007first logan2007first">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.3.1; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdos.&nbsp;4.1 y&nbsp;5.2, pp.&nbsp;79–81 y&nbsp;97–99; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;3.1, pp.&nbsp;65–72)</span>. En forma matricial, el desplazamiento dentro del elemento y la deformación, derivando con la regla de la cadena, son</p>
 <p><span id="eq-TM2-NB-lineal"><span class="math display">\[
 u=\underbrace{\begin{bmatrix}N_1 &amp; N_2\end{bmatrix}}_{\mathbf{N}}\begin{bmatrix}u_1\\u_2\end{bmatrix},
 \qquad
@@ -678,7 +678,7 @@ T}\big(\int\mathbf{B}^{\mathsf T}EA\,\mathbf{B}\,\mathrm{d}x\big)\,\mathbf{u}_e\
 </section>
 <section id="sec-TM2-cuadratico" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> El elemento de barra cuadrático</h1>
-<p>El elemento de segundo orden añade un nodo en el centro. Con la numeración de la <a href="../fichas/T2.html">T2</a> (nodos 1, 2 y 3 de izquierda a derecha, el 2 en el centro), las funciones de forma son <span class="math inline">\(N_1=\xi(\xi-1)/2\)</span>, <span class="math inline">\(N_2=1-\xi^2\)</span> y <span class="math inline">\(N_3=\xi(\xi+1)/2\)</span>, y al derivar,</p>
+<p>El elemento de segundo orden añade un nodo en el centro <span class="citation" data-cites="fish2007first bathe2014finite">(<a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;4.2, pp.&nbsp;81–82; <a href="#ref-bathe2014finite" role="doc-biblioref">Bathe 2014</a> apdo.&nbsp;5.2, p.&nbsp;339)</span>. Con la numeración de la <a href="../fichas/T2.html">T2</a> (nodos 1, 2 y 3 de izquierda a derecha, el 2 en el centro), las funciones de forma son <span class="math inline">\(N_1=\xi(\xi-1)/2\)</span>, <span class="math inline">\(N_2=1-\xi^2\)</span> y <span class="math inline">\(N_3=\xi(\xi+1)/2\)</span>, y al derivar,</p>
 <p><span id="eq-TM2-B-cuad"><span class="math display">\[
 \mathbf{B}=\frac{2}{L_e}\,\frac{\mathrm{d}\mathbf{N}}{\mathrm{d}\xi}
 =\frac{1}{L_e}\begin{bmatrix}2\xi-1 &amp; -4\xi &amp; 2\xi+1\end{bmatrix}.
@@ -711,14 +711,14 @@ T}\big(\int\mathbf{B}^{\mathsf T}EA\,\mathbf{B}\,\mathrm{d}x\big)\,\mathbf{u}_e\
 </section>
 <section id="sec-TM2-ensamblar" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Ensamblar, sujetar y resolver la barra</h1>
-<p>Con la matriz de cada elemento, la de la barra entera se construye como en la <a href="../fichas/T1.html">T1</a>: cada <span class="math inline">\(\mathbf{k}_e\)</span> se <strong>expande</strong> al tamaño de la matriz global, colocando sus términos en las filas y columnas de los grados de libertad de sus nodos y ceros en el resto, y las matrices expandidas se <strong>suman</strong> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.4)</span>:</p>
+<p>Con la matriz de cada elemento, la de la barra entera se construye como en la <a href="../fichas/T1.html">T1</a>: cada <span class="math inline">\(\mathbf{k}_e\)</span> se <strong>expande</strong> al tamaño de la matriz global, colocando sus términos en las filas y columnas de los grados de libertad de sus nodos y ceros en el resto, y las matrices expandidas se <strong>suman</strong> <span class="citation" data-cites="abasolo2017guia cook2002concepts">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.4; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;2.5, pp.&nbsp;32–35)</span>:</p>
 <p><span id="eq-TM2-ensamblaje"><span class="math display">\[
 \mathbf{K}=\sum_e\mathbf{k}_e^{\text{exp}},
 \qquad
 \mathbf{F}=\sum_e\mathbf{f}_e^{\text{exp}}+\mathbf{P}.
 \tag{13}\]</span></span></p>
 <p>Los programas no expanden nada (sería desperdiciar memoria en ceros): suman cada término directamente en su casilla, con la tabla de conectividad que dice qué nodos tiene cada elemento. El resultado es el mismo.</p>
-<p>Después se separan los grados de libertad <strong>libres</strong> (subíndice <span class="math inline">\(l\)</span>) de los <strong>sujetos</strong> (<span class="math inline">\(s\)</span>), donde el desplazamiento es dato y la fuerza es la reacción <span class="math inline">\(\mathbf{R}\)</span>, desconocida <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.5)</span>:</p>
+<p>Después se separan los grados de libertad <strong>libres</strong> (subíndice <span class="math inline">\(l\)</span>) de los <strong>sujetos</strong> (<span class="math inline">\(s\)</span>), donde el desplazamiento es dato y la fuerza es la reacción <span class="math inline">\(\mathbf{R}\)</span>, desconocida <span class="citation" data-cites="abasolo2017guia onate2009structural">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.5; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdo.&nbsp;1.10, pp.&nbsp;34–35)</span>:</p>
 <p><span id="eq-TM2-particion"><span class="math display">\[
 \begin{bmatrix}\mathbf{K}_{ll} &amp; \mathbf{K}_{ls}\\ \mathbf{K}_{sl} &amp; \mathbf{K}_{ss}\end{bmatrix}
 \begin{bmatrix}\mathbf{u}_l\\ \mathbf{u}_s\end{bmatrix}
@@ -805,7 +805,7 @@ T}\)</span> y salen los mismos desplazamientos nodales, <span class="math inline
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;3.2, 3.4 y&nbsp;3.6)</span>, Galerkin, aproximación por elementos y Rayleigh-Ritz con la barra; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdos.&nbsp;3.2 y&nbsp;3.3)</span>.</p>
+<p><span class="citation" data-cites="logan2007first">Logan (<a href="#ref-logan2007first" role="doc-biblioref">2007</a>, apdos.&nbsp;3.10–3.12, pp.&nbsp;109–126)</span>, energía potencial y Galerkin con el elemento de barra; <span class="citation" data-cites="cook2002concepts">Cook et&nbsp;al. (<a href="#ref-cook2002concepts" role="doc-biblioref">2002</a>, caps.&nbsp;4 y&nbsp;5, pp.&nbsp;136–198)</span>, Rayleigh-Ritz y residuos ponderados con ejemplos; <span class="citation" data-cites="bathe2014finite">Bathe (<a href="#ref-bathe2014finite" role="doc-biblioref">2014</a>, apdos.&nbsp;3.3.2–3.3.3, pp.&nbsp;110–124)</span>; <span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;3.4–3.6)</span> y <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdos.&nbsp;3.3–3.5)</span>, la barra y el ensamblaje.</p>
 <p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-TM2">bibliografía comentada</a>.</p>
 </div>
 </div>
@@ -819,8 +819,26 @@ T}\)</span> y salen los mismos desplazamientos nodales, <span class="math inline
 <div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
 Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Guía pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
 </div>
+<div id="ref-bathe2014finite" class="csl-entry" role="listitem">
+Bathe, Klaus-Jürgen. 2014. <em>Finite Element Procedures</em>. 2.ª ed. K. J. Bathe.
+</div>
+<div id="ref-cook2002concepts" class="csl-entry" role="listitem">
+Cook, Robert D., David S. Malkus, Michael E. Plesha, y Robert J. Witt. 2002. <em>Concepts and Applications of Finite Element Analysis</em>. 4.ª ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-fish2007first" class="csl-entry" role="listitem">
+Fish, Jacob, y Ted Belytschko. 2007. <em>A First Course in Finite Elements</em>. John Wiley &amp; Sons.
+</div>
 <div id="ref-kim2009introduction" class="csl-entry" role="listitem">
 Kim, Nam-Ho, y Bhavani V. Sankar. 2009. <em>Introduction to Finite Element Analysis and Design</em>. John Wiley &amp; Sons.
+</div>
+<div id="ref-logan2007first" class="csl-entry" role="listitem">
+Logan, Daryl L. 2007. <em>A First Course in the Finite Element Method</em>. 4.ª ed. Nelson (Thomson).
+</div>
+<div id="ref-onate2009structural" class="csl-entry" role="listitem">
+Oñate, Eugenio. 2009. <em>Structural Analysis with the Finite Element Method. Linear Statics</em>. 1: Basis and Solids. Springer y CIMNE.
+</div>
+<div id="ref-zienkiewicz2013finite" class="csl-entry" role="listitem">
+Zienkiewicz, Olgierd C., Robert L. Taylor, y J. Z. Zhu. 2013. <em>The Finite Element Method: Its Basis and Fundamentals</em>. 7.ª ed. Butterworth-Heinemann.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

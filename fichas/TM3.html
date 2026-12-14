@@ -483,7 +483,7 @@ window.Quarto = {
 <p>En la <a href="../fichas/TM2.html">ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</a> todo se hizo en una barra: una sola coordenada, dos o tres nodos por elemento y unas integrales que se hacen a mano. Esta ficha lleva las mismas ideas al plano y al espacio. El camino es idéntico —funciones de forma, matriz <span class="math inline">\(\mathbf{B}\)</span>, rigidez como integral de la energía de deformación—, pero aparece una herramienta nueva que lo ordena todo: el <strong>elemento patrón</strong>, dibujado en unas coordenadas propias. La <a href="../fichas/T2.html">T2</a> cuenta qué elementos hay y qué significa su orden; aquí se ve cómo se construyen por dentro.</p>
 <section id="sec-TM3-patron" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> El elemento patrón y las coordenadas naturales</h1>
-<p>Cada elemento de una malla tiene su tamaño, su forma y su posición. Escribir sus funciones de forma en coordenadas <span class="math inline">\(x,y,z\)</span> obligaría a deducirlas de nuevo para cada uno. El MEF las escribe una sola vez, en un elemento de referencia llamado <strong>elemento patrón</strong>, con unas <strong>coordenadas naturales</strong> propias, y luego lleva cada elemento real a ese patrón <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;2.2)</span>. Los patrones de uso común son cuatro (<a href="#fig-TM3-patrones" class="quarto-xref">figura&nbsp;1</a>):</p>
+<p>Cada elemento de una malla tiene su tamaño, su forma y su posición. Escribir sus funciones de forma en coordenadas <span class="math inline">\(x,y,z\)</span> obligaría a deducirlas de nuevo para cada uno. El MEF las escribe una sola vez, en un elemento de referencia llamado <strong>elemento patrón</strong>, con unas <strong>coordenadas naturales</strong> propias, y luego lleva cada elemento real a ese patrón <span class="citation" data-cites="abasolo2017guia onate2009structural fish2007first">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;2.2; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdo.&nbsp;5.5.1, pp.&nbsp;173–175; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdo.&nbsp;7.6, pp.&nbsp;178–179)</span>. Los patrones de uso común son cuatro (<a href="#fig-TM3-patrones" class="quarto-xref">figura&nbsp;1</a>):</p>
 <ul>
 <li><p>el <strong>segmento</strong> <span class="math inline">\(-1\le\xi\le1\)</span>, que ya apareció en la barra de la <a href="../fichas/TM2.html">TM2</a>;</p></li>
 <li><p>el <strong>triángulo</strong> rectángulo de vértices <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,0)\)</span> y <span class="math inline">\((0,1)\)</span> en el plano <span class="math inline">\((\xi,\eta)\)</span>;</p></li>
@@ -526,7 +526,7 @@ Figura&nbsp;2: El ejemplo de la chapa de <span class="citation" data-cites="abas
 </section>
 <section id="sec-TM3-funciones" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Funciones de forma del triángulo, del cuadrilátero y del tetraedro</h1>
-<p>Las funciones de forma cumplen en el patrón las mismas dos reglas que en la barra: <span class="math inline">\(N_i\)</span> vale 1 en su nodo y 0 en los demás, y todas juntas suman 1 en cualquier punto (así el elemento puede moverse como un sólido rígido sin deformarse). Con esas reglas se escriben casi sin cálculo <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdos.&nbsp;6.4–6.6)</span>.</p>
+<p>Las funciones de forma cumplen en el patrón las mismas dos reglas que en la barra: <span class="math inline">\(N_i\)</span> vale 1 en su nodo y 0 en los demás, y todas juntas suman 1 en cualquier punto (así el elemento puede moverse como un sólido rígido sin deformarse). Con esas reglas se escriben casi sin cálculo <span class="citation" data-cites="kim2009introduction zienkiewicz2013finite onate2009structural">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdos.&nbsp;6.4–6.6; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013</a> apdos.&nbsp;6.2–6.3, pp.&nbsp;152–165; <a href="#ref-onate2009structural" role="doc-biblioref">Oñate 2009</a> apdos.&nbsp;5.4–5.5, pp.&nbsp;167–178)</span>.</p>
 <section id="elementos-de-primer-orden." class="level4 unnumbered unlisted">
 <h4 class="unnumbered unlisted anchored" data-anchor-id="elementos-de-primer-orden.">Elementos de primer orden.</h4>
 <p>En el triángulo de 3 nodos y en el tetraedro de 4, las funciones de forma son las propias coordenadas de área o de volumen:</p>
@@ -586,7 +586,7 @@ v_3]^{\mathsf T}\)</span> y el campo dentro del elemento es</p>
 \tag{5}\]</span></span></p>
 <p>Las deformaciones salen al aplicar el operador de derivadas de la <a href="../fichas/TM1.html">TM1</a>, <span class="math inline">\(\boldsymbol{\varepsilon}=\boldsymbol{\partial}\,\mathbf{u}\)</span>, a ese campo: <span class="math inline">\(\boldsymbol{\varepsilon}=\boldsymbol{\partial}\,\mathbf{N}\,\mathbf{d}_e=
 \mathbf{B}\,\mathbf{d}_e\)</span>. La matriz <span class="math inline">\(\mathbf{B}=\boldsymbol{\partial}\,
-\mathbf{N}\)</span> contiene las derivadas de las funciones de forma respecto a <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.1)</span>. En el triángulo de primer orden, con <span class="math inline">\(x_{ij}=x_i-x_j\)</span> e <span class="math inline">\(y_{ij}=y_i-y_j\)</span>, las funciones de forma escritas en <span class="math inline">\(x,y\)</span> son lineales y sus derivadas, constantes:</p>
+\mathbf{N}\)</span> contiene las derivadas de las funciones de forma respecto a <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> <span class="citation" data-cites="abasolo2017guia fish2007first">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.1; <a href="#ref-fish2007first" role="doc-biblioref">Fish y Belytschko 2007</a> apdos.&nbsp;9.3–9.4, pp.&nbsp;225–229)</span>. En el triángulo de primer orden, con <span class="math inline">\(x_{ij}=x_i-x_j\)</span> e <span class="math inline">\(y_{ij}=y_i-y_j\)</span>, las funciones de forma escritas en <span class="math inline">\(x,y\)</span> son lineales y sus derivadas, constantes:</p>
 <p><span id="eq-TM3-B-CST"><span class="math display">\[
 \mathbf{B}=\frac{1}{2A}
 \begin{bmatrix}
@@ -610,7 +610,7 @@ U_e=\frac12\int_{V_e}\boldsymbol{\varepsilon}^{\mathsf T}\mathbf{D}\,\boldsymbol
 =\frac12\,\mathbf{d}_e^{\mathsf T}\Bigl(\int_{V_e}\mathbf{B}^{\mathsf T}\mathbf{D}\,\mathbf{B}\,\mathrm{d}V\Bigr)\mathbf{d}_e
 =\frac12\,\mathbf{d}_e^{\mathsf T}\,\mathbf{k}_e\,\mathbf{d}_e .
 \tag{7}\]</span></span></p>
-<p>La expresión entre paréntesis es la <strong>matriz de rigidez del elemento</strong> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.2)</span>:</p>
+<p>La expresión entre paréntesis es la <strong>matriz de rigidez del elemento</strong> <span class="citation" data-cites="abasolo2017guia cook2002concepts">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.2; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;3.3, pp.&nbsp;88–90)</span>:</p>
 <p><span id="eq-TM3-ke"><span class="math display">\[
 \boxed{\ \mathbf{k}_e=\int_{V_e}\mathbf{B}^{\mathsf T}\mathbf{D}\,\mathbf{B}\,\mathrm{d}V\ }
 \tag{8}\]</span></span></p>
@@ -654,11 +654,11 @@ Figura&nbsp;4: El triángulo de primer orden con números. El nodo 2 se desplaza
 </section>
 <section id="sec-TM3-constante" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Por qué los elementos de primer orden tienen deformación constante</h1>
-<p>El ejemplo anterior no es casualidad. En el triángulo de 3 nodos y en el tetraedro de 4, las funciones de forma son lineales en <span class="math inline">\(x,y,z\)</span>; los desplazamientos, por tanto, también, y sus derivadas —las deformaciones— son constantes en todo el elemento. De ahí el nombre clásico de <strong>triángulo de deformación constante</strong> <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.4.2)</span>. Tres consecuencias prácticas:</p>
+<p>El ejemplo anterior no es casualidad. En el triángulo de 3 nodos y en el tetraedro de 4, las funciones de forma son lineales en <span class="math inline">\(x,y,z\)</span>; los desplazamientos, por tanto, también, y sus derivadas —las deformaciones— son constantes en todo el elemento. De ahí el nombre clásico de <strong>triángulo de deformación constante</strong> <span class="citation" data-cites="kim2009introduction logan2007first cook2002concepts">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.4.2; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;6.2, pp.&nbsp;310–323; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;3.4, pp.&nbsp;91–94)</span>. Tres consecuencias prácticas:</p>
 <ul>
 <li><p><strong>Las tensiones van a escalones.</strong> Cada elemento da un único valor y el salto entre elementos vecinos solo se reduce afinando la malla. Por eso una malla de triángulos o tetraedros de primer orden necesita elementos muy pequeños donde la tensión cambia deprisa (<em>ficha F4 · Convergencia de malla</em>).</p></li>
 <li><p><strong>Son demasiado rígidos a flexión.</strong> En una viga a flexión la deformación cambia de signo a través del canto; un elemento que solo sabe dar un valor tiene que inventarse deformaciones que no existen para seguir la curvatura, y eso le cuesta energía. El resultado son desplazamientos más pequeños que los reales, a menudo mucho más pequeños si solo hay uno o dos elementos en el canto.</p></li>
-<li><p><strong>El cuadrilátero de 4 nodos no es constante, pero se queda corto.</strong> El término <span class="math inline">\(\xi\eta\)</span> de la <a href="#eq-TM3-Q4" class="quarto-xref">ecuación&nbsp;2</a> hace que, en un rectángulo, <span class="math inline">\(\varepsilon_x\)</span> varíe con <span class="math inline">\(y\)</span> y <span class="math inline">\(\varepsilon_y\)</span> con <span class="math inline">\(x\)</span>. Es una mejora, pero no basta para representar bien la flexión: el elemento acompaña la curvatura con una deformación angular falsa («cortante parásito») y también resulta rígido <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.5)</span>.</p></li>
+<li><p><strong>El cuadrilátero de 4 nodos no es constante, pero se queda corto.</strong> El término <span class="math inline">\(\xi\eta\)</span> de la <a href="#eq-TM3-Q4" class="quarto-xref">ecuación&nbsp;2</a> hace que, en un rectángulo, <span class="math inline">\(\varepsilon_x\)</span> varíe con <span class="math inline">\(y\)</span> y <span class="math inline">\(\varepsilon_y\)</span> con <span class="math inline">\(x\)</span>. Es una mejora, pero no basta para representar bien la flexión: el elemento acompaña la curvatura con una deformación angular falsa («cortante parásito») y también resulta rígido <span class="citation" data-cites="kim2009introduction cook2002concepts">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.5; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;3.6, pp.&nbsp;96–99)</span>.</p></li>
 </ul>
 <p>Los elementos de segundo orden tienen deformaciones lineales dentro de cada elemento y siguen la flexión con muy pocos elementos en el canto. Es la razón de fondo de que SolidWorks malle por defecto con tetraedros de 10 nodos (<a href="../fichas/T2.html">ficha T2 · Elementos, funciones de forma y orden del elemento</a>).</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -671,7 +671,7 @@ Figura&nbsp;4: El triángulo de primer orden con números. El nodo 2 se desplaza
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Que los elementos de primer orden solo sepan dar una deformación constante no es un problema si la saben dar <em>bien</em>: al afinar la malla, cualquier campo suave se parece cada vez más a uno constante dentro de cada elemento. Por eso todo elemento debe reproducir de forma exacta un estado de deformación uniforme, sea cual sea la forma de los elementos que lo rodean. La comprobación se llama <strong>prueba de la parcela</strong> (<em>patch test</em>) y es la condición que garantiza que la solución converge al afinar la malla <span class="citation" data-cites="rao2018finite">(<a href="#ref-rao2018finite" role="doc-biblioref">Rao 2018</a>)</span>.</p>
+<p>Que los elementos de primer orden solo sepan dar una deformación constante no es un problema si la saben dar <em>bien</em>: al afinar la malla, cualquier campo suave se parece cada vez más a uno constante dentro de cada elemento. Por eso todo elemento debe reproducir de forma exacta un estado de deformación uniforme, sea cual sea la forma de los elementos que lo rodean. La comprobación se llama <strong>prueba de la parcela</strong> (<em>patch test</em>) y es la condición que garantiza que la solución converge al afinar la malla <span class="citation" data-cites="rao2018finite zienkiewicz2013finite cook2002concepts">(<a href="#ref-rao2018finite" role="doc-biblioref">Rao 2018</a>; <a href="#ref-zienkiewicz2013finite" role="doc-biblioref">Zienkiewicz et&nbsp;al. 2013, cap. 8</a>, pp.&nbsp;257–279; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;6.13, p.&nbsp;238)</span>.</p>
 </div>
 </div>
 </section>
@@ -684,7 +684,7 @@ T}\mathbf{t}\,\mathrm{d}S\)</span>, y con <span class="math inline">\(\mathbf{u}
 +\int_{S_e}\mathbf{N}^{\mathsf T}\mathbf{t}\,\mathrm{d}S
 +\mathbf{P}_e ,
 \tag{9}\]</span></span></p>
-<p>donde <span class="math inline">\(\mathbf{P}_e\)</span> son las fuerzas puntuales aplicadas directamente en los nodos. Es el <strong>vector de cargas consistente</strong>: las fuerzas nodales que hacen el mismo trabajo que la carga repartida en cualquier desplazamiento que el elemento sea capaz de dar <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.4.5)</span>. No es un reparto «a partes iguales», salvo en los elementos de primer orden con carga uniforme (<a href="#fig-TM3-cargas" class="quarto-xref">figura&nbsp;5</a>):</p>
+<p>donde <span class="math inline">\(\mathbf{P}_e\)</span> son las fuerzas puntuales aplicadas directamente en los nodos. Es el <strong>vector de cargas consistente</strong>: las fuerzas nodales que hacen el mismo trabajo que la carga repartida en cualquier desplazamiento que el elemento sea capaz de dar <span class="citation" data-cites="kim2009introduction cook2002concepts logan2007first">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;6.4.5; <a href="#ref-cook2002concepts" role="doc-biblioref">Cook et&nbsp;al. 2002</a> apdo.&nbsp;3.11, pp.&nbsp;111–114; <a href="#ref-logan2007first" role="doc-biblioref">Logan 2007</a> apdo.&nbsp;6.3, p.&nbsp;324)</span>. No es un reparto «a partes iguales», salvo en los elementos de primer orden con carga uniforme (<a href="#fig-TM3-cargas" class="quarto-xref">figura&nbsp;5</a>):</p>
 <ul>
 <li><p><strong>Lado de 2 nodos</strong>, presión uniforme de resultante <span class="math inline">\(F\)</span>: <span class="math inline">\(F/2\)</span> en cada nodo. Si la presión varía linealmente de <span class="math inline">\(p_1\)</span> a <span class="math inline">\(p_2\)</span> en un lado de longitud <span class="math inline">\(\ell\)</span> y espesor <span class="math inline">\(t\)</span>, las fuerzas son <span class="math inline">\(t\,\ell\,(2p_1+p_2)/6\)</span> y <span class="math inline">\(t\,\ell\,(p_1+2p_2)/6\)</span>.</p></li>
 <li><p><strong>Lado de 3 nodos</strong>: <span class="math inline">\(F/6\)</span> en cada extremo y <span class="math inline">\(2F/3\)</span> en el centro, el mismo reparto que la barra cuadrática de la <a href="../fichas/TM2.html">TM2</a>.</p></li>
@@ -743,7 +743,7 @@ Figura&nbsp;5: Cargas nodales consistentes para una presión uniforme de resulta
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, caps.&nbsp;2 y&nbsp;3)</span>, interpolación, matriz <span class="math inline">\(B\)</span> y rigidez del elemento; <span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;6.4 y&nbsp;6.5)</span>, triángulo y rectángulo.</p>
+<p><span class="citation" data-cites="logan2007first">Logan (<a href="#ref-logan2007first" role="doc-biblioref">2007</a>, apdos.&nbsp;6.1–6.4, pp.&nbsp;305–330)</span>, el triángulo de deformación constante con todas las cuentas; <span class="citation" data-cites="cook2002concepts">Cook et&nbsp;al. (<a href="#ref-cook2002concepts" role="doc-biblioref">2002, cap. 3</a>, pp.&nbsp;78–114)</span>, triángulos y rectángulos de primer y segundo orden y las cargas nodales; <span class="citation" data-cites="zienkiewicz2013finite">Zienkiewicz et&nbsp;al. (<a href="#ref-zienkiewicz2013finite" role="doc-biblioref">2013, cap. 6</a>, pp.&nbsp;151–199)</span> y <span class="citation" data-cites="onate2009structural">Oñate (<a href="#ref-onate2009structural" role="doc-biblioref">2009</a>, apdos.&nbsp;5.4–5.5, pp.&nbsp;167–178)</span>, las familias de funciones de forma; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, caps.&nbsp;2 y&nbsp;3)</span>, en castellano.</p>
 <p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-TM3">bibliografía comentada</a>.</p>
 </div>
 </div>
@@ -757,11 +757,26 @@ Figura&nbsp;5: Cargas nodales consistentes para una presión uniforme de resulta
 <div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
 Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Guía pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
 </div>
+<div id="ref-cook2002concepts" class="csl-entry" role="listitem">
+Cook, Robert D., David S. Malkus, Michael E. Plesha, y Robert J. Witt. 2002. <em>Concepts and Applications of Finite Element Analysis</em>. 4.ª ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-fish2007first" class="csl-entry" role="listitem">
+Fish, Jacob, y Ted Belytschko. 2007. <em>A First Course in Finite Elements</em>. John Wiley &amp; Sons.
+</div>
 <div id="ref-kim2009introduction" class="csl-entry" role="listitem">
 Kim, Nam-Ho, y Bhavani V. Sankar. 2009. <em>Introduction to Finite Element Analysis and Design</em>. John Wiley &amp; Sons.
 </div>
+<div id="ref-logan2007first" class="csl-entry" role="listitem">
+Logan, Daryl L. 2007. <em>A First Course in the Finite Element Method</em>. 4.ª ed. Nelson (Thomson).
+</div>
+<div id="ref-onate2009structural" class="csl-entry" role="listitem">
+Oñate, Eugenio. 2009. <em>Structural Analysis with the Finite Element Method. Linear Statics</em>. 1: Basis and Solids. Springer y CIMNE.
+</div>
 <div id="ref-rao2018finite" class="csl-entry" role="listitem">
 Rao, Singiresu S. 2018. <em>The Finite Element Method in Engineering</em>. 6.ª ed. Butterworth-Heinemann.
+</div>
+<div id="ref-zienkiewicz2013finite" class="csl-entry" role="listitem">
+Zienkiewicz, Olgierd C., Robert L. Taylor, y J. Z. Zhu. 2013. <em>The Finite Element Method: Its Basis and Fundamentals</em>. 7.ª ed. Butterworth-Heinemann.
 </div>
 </div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Notas</h2>
 
