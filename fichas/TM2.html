@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ficha TM2 · De las ecuaciones a K\,u=F: Ritz, Galerkin y la barra – Elementos finitos · apuntes (piloto)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fichas/TM3.html" rel="next">
+<link href="../fichas/TM1.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ffa16ba0cb904e3662b2592ff22ef2c6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/TM1.html">Fundamentos matemáticos · para ampliar</a></li><li class="breadcrumb-item"><a href="../fichas/TM2.html">Ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Elementos finitos · apuntes (piloto)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elementos finitos · apuntes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Fichas · El método</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T2 · Elementos, funciones de forma y orden del elemento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T3 · De los desplazamientos a las tensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T4 · Tipos de análisis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Fundamentos matemáticos · para ampliar</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/TM1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM1 · Las ecuaciones del sólido elástico y sus dos formas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/TM2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/TM3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM3 · Elementos planos y sólidos: funciones de forma, matriz B y rigidez</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/TM4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM4 · Isoparamétrico, jacobiano e integración de Gauss</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Vídeos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../videos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vídeos del curso</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo · Bibliografía comentada</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#sec-TM2-ritz" id="toc-sec-TM2-ritz" class="nav-link active" data-scroll-target="#sec-TM2-ritz"><span class="header-section-number">1</span> Rayleigh-Ritz: aproximar con unas pocas funciones</a></li>
+  <li><a href="#sec-TM2-galerkin" id="toc-sec-TM2-galerkin" class="nav-link" data-scroll-target="#sec-TM2-galerkin"><span class="header-section-number">2</span> Residuos ponderados y el método de Galerkin</a></li>
+  <li><a href="#sec-TM2-trozos" id="toc-sec-TM2-trozos" class="nav-link" data-scroll-target="#sec-TM2-trozos"><span class="header-section-number">3</span> El MEF es un Ritz por trozos</a></li>
+  <li><a href="#sec-TM2-lineal" id="toc-sec-TM2-lineal" class="nav-link" data-scroll-target="#sec-TM2-lineal"><span class="header-section-number">4</span> El elemento de barra de primer orden</a></li>
+  <li><a href="#sec-TM2-cuadratico" id="toc-sec-TM2-cuadratico" class="nav-link" data-scroll-target="#sec-TM2-cuadratico"><span class="header-section-number">5</span> El elemento de barra cuadrático</a></li>
+  <li><a href="#sec-TM2-ensamblar" id="toc-sec-TM2-ensamblar" class="nav-link" data-scroll-target="#sec-TM2-ensamblar"><span class="header-section-number">6</span> Ensamblar, sujetar y resolver la barra</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/TM1.html">Fundamentos matemáticos · para ampliar</a></li><li class="breadcrumb-item"><a href="../fichas/TM2.html">Ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</h1>
+<p class="subtitle lead">¿Cómo se convierte un problema con infinitos puntos en un sistema de ecuaciones?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En la <a href="../fichas/TM1.html">ficha TM1 · Las ecuaciones del sólido elástico y sus dos formas</a> el problema elástico quedó escrito de tres maneras equivalentes: la ecuación diferencial (forma fuerte), los trabajos virtuales (forma débil) y el mínimo de la energía potencial total. Las tres piden encontrar una <em>función</em>, el campo de desplazamientos, entre infinitas posibles. Esta ficha cuenta cómo se cambia esa búsqueda por la de unos pocos <em>números</em>, y por qué el resultado es siempre un sistema <span class="math inline">\(\mathbf{K}\,
+\mathbf{u}=\mathbf{F}\)</span>. Todo se ve en la barra de la <a href="../fichas/TM1.html">TM1</a>: empotrada, de longitud <span class="math inline">\(L\)</span> y rigidez <span class="math inline">\(EA\)</span>, con la carga triangular <span class="math inline">\(b=b_0\,x/L\)</span> y la punta libre, cuya solución exacta <a href="../fichas/TM1.html">ficha TM1</a> conocemos.</p>
+<section id="sec-TM2-ritz" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Rayleigh-Ritz: aproximar con unas pocas funciones</h1>
+<p>El método de Rayleigh-Ritz renuncia a buscar el mínimo de <span class="math inline">\(\Pi\)</span> entre todas las funciones y lo busca solo entre las de una familia sencilla <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.6.6)</span>. Se eligen unas <strong>funciones de prueba</strong> <span class="math inline">\(\varphi_1(x),\dots,\varphi_n(x)\)</span> que cumplan la sujeción (<span class="math inline">\(\varphi_i(0)=0\)</span>) y se aproxima el desplazamiento como una combinación de ellas, con unos coeficientes <span class="math inline">\(c_i\)</span> desconocidos:</p>
+<p><span id="eq-TM2-ritz"><span class="math display">\[
+u(x)\approx\tilde u(x)=c_1\varphi_1(x)+c_2\varphi_2(x)+\dots+c_n\varphi_n(x).
+\tag{1}\]</span></span></p>
+<p>Al sustituir <span class="math inline">\(\tilde u\)</span> en la energía potencial, las integrales se pueden hacer y <span class="math inline">\(\Pi\)</span> deja de depender de una función para depender de <span class="math inline">\(n\)</span> números. Como <span class="math inline">\(U\)</span> es cuadrática en <span class="math inline">\(u\)</span> y <span class="math inline">\(W\)</span> lineal, el resultado es una forma cuadrática en los coeficientes:</p>
+<p><span id="eq-TM2-Pic"><span class="math display">\[
+\begin{gathered}
+\Pi(c_1,\dots,c_n)=\tfrac12\,\mathbf{c}^{\mathsf T}\mathbf{K}\,\mathbf{c}-\mathbf{c}^{\mathsf T}\mathbf{F},
+\\
+K_{ij}=\int_0^L EA\,\varphi_i'\,\varphi_j'\,\mathrm{d}x,
+\qquad
+F_i=\int_0^L b\,\varphi_i\,\mathrm{d}x+F\,\varphi_i(L).
+\end{gathered}
+\tag{2}\]</span></span></p>
+<p>Y el mínimo de una forma cuadrática se encuentra igualando a cero sus derivadas, <span class="math inline">\(\partial\Pi/\partial c_i=0\)</span>:</p>
+<p><span id="eq-TM2-Kc"><span class="math display">\[
+\mathbf{K}\,\mathbf{c}=\mathbf{F}.
+\tag{3}\]</span></span></p>
+<p>Ya tenemos un sistema de ecuaciones lineales, con una matriz simétrica (porque <span class="math inline">\(K_{ij}=K_{ji}\)</span>), y todavía no hay elementos ni nodos. Es la idea entera del método; los elementos finitos solo cambian la manera de elegir las <span class="math inline">\(\varphi_i\)</span>.</p>
+<section id="el-ejemplo-con-uno-dos-y-tres-términos." class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="el-ejemplo-con-uno-dos-y-tres-términos.">El ejemplo, con uno, dos y tres términos.</h4>
+<p>Con polinomios, <span class="math inline">\(\varphi_1=x\)</span>, <span class="math inline">\(\varphi_2=x^2\)</span>, <span class="math inline">\(\varphi_3=x^3\)</span> (todos se anulan en el empotramiento), y la carga triangular. Con dos términos, por ejemplo, y <span class="math inline">\(EA=L=b_0=1\)</span>, las integrales dan</p>
+<p><span class="math display">\[
+\begin{bmatrix}1 &amp; 1\\ 1 &amp; 4/3\end{bmatrix}
+\begin{bmatrix}c_1\\ c_2\end{bmatrix}
+=\begin{bmatrix}1/3\\ 1/4\end{bmatrix}
+\quad\Longrightarrow\quad
+c_1=\tfrac{7}{12},\ c_2=-\tfrac14 .
+\]</span></p>
+<p>La <a href="#tbl-TM2-ritz" class="quarto-xref">tabla&nbsp;1</a> y la <a href="#fig-TM2-ritz" class="quarto-xref">figura&nbsp;1</a> comparan las tres aproximaciones con la exacta. Tres cosas que vale la pena mirar:</p>
+<ul>
+<li><p><strong>El desplazamiento sale mucho mejor que la deformación.</strong> La punta sale exacta ya con un término (no es casualidad; se explica en el <a href="#sec-TM2-ensamblar" class="quarto-xref">apartado&nbsp;6</a>), mientras que la deformación en el empotramiento sale un 33 % baja con uno y un 17 % alta con dos. Es lo mismo que cuenta la <a href="../fichas/T3.html">T3</a>: derivar empeora la precisión.</p></li>
+<li><p><strong>La energía potencial siempre queda por encima de la exacta</strong>, y baja al añadir términos: cada familia contiene a la anterior, así que su mínimo no puede ser peor (<a href="../fichas/TM1.html">TM1</a>).</p></li>
+<li><p><strong>Con tres términos la solución es exacta</strong>, porque la exacta es un polinomio de grado 3 y está dentro de la familia. Si la familia contiene la solución, Ritz la encuentra.</p></li>
+</ul>
+<div id="tbl-TM2-ritz" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-TM2-ritz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Rayleigh-Ritz en la barra con carga triangular. Valores exactos en fracciones, calculados con <code>calc/fundamentos_TM.py</code>.
+</figcaption>
+<div aria-describedby="tbl-TM2-ritz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td></td>
+<td style="text-align: right;"><strong>Funciones</strong></td>
+<td style="text-align: center;"><span class="math inline">\(u(L)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\varepsilon(0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\varepsilon(L)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Pi\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;"><span class="math inline">\([b_0L^2/EA]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\([b_0L/EA]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\([b_0L/EA]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([b_0^2L^3/EA]\)</span></td>
+</tr>
+<tr class="odd">
+<td>1 término</td>
+<td style="text-align: right;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1/18=-0{,}0556\)</span></td>
+</tr>
+<tr class="even">
+<td>2 términos</td>
+<td style="text-align: right;"><span class="math inline">\(x,\ x^2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7/12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-19/288=-0{,}0660\)</span></td>
+</tr>
+<tr class="odd">
+<td>3 términos</td>
+<td style="text-align: right;"><span class="math inline">\(x,\ x^2,\ x^3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1/15=-0{,}0667\)</span></td>
+</tr>
+<tr class="even">
+<td>Exacta</td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;"><span class="math inline">\(1/3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1/15=-0{,}0667\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-TM2-ritz" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-TM2-ritz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/TM2-ritz.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-TM2-ritz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Rayleigh-Ritz con uno, dos y tres términos polinómicos frente a la solución exacta. Arriba, el desplazamiento; abajo, la deformación unitaria. Con tres términos la aproximación coincide con la exacta.
+</figcaption>
+</figure>
+</div>
+<p>El inconveniente salta a la vista en cuanto se piensa en una pieza de verdad: ¿qué funciones <span class="math inline">\(\varphi_i\)</span>, definidas en toda la pieza, se anulan exactamente en una sujeción con forma de agujero y siguen bien un redondeo? No hay manera general de elegirlas, y además cada <span class="math inline">\(K_{ij}\)</span> es una integral sobre toda la pieza, así que la matriz sale llena. Los elementos finitos resuelven las dos cosas a la vez (<a href="#sec-TM2-trozos" class="quarto-xref">apartado&nbsp;3</a>).</p>
+<p><strong>Pruébalo.</strong> Aproxima la barra con 1, 2, 3… polinomios, senos o tiendas (estas son el MEF de primer orden). Mira cómo baja la energía hacia la exacta, siempre desde arriba, y cómo la deformación tarda más que el desplazamiento en acercarse.</p>
+<div class="mef-int" data-widget="ritz"></div>
+<script src="../interactivos/fundamentos.js" defer=""></script>
+</section>
+</section>
+<section id="sec-TM2-galerkin" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Residuos ponderados y el método de Galerkin</h1>
+<p>Hay otra manera de llegar al mismo sistema que no necesita la energía. Si se mete la aproximación <span class="math inline">\(\tilde u\)</span> en la forma fuerte <a href="../fichas/TM1.html">ficha TM1</a>, no da cero: sobra un <strong>residuo</strong>,</p>
+<p><span id="eq-TM2-residuo"><span class="math display">\[
+R(x)=\frac{\mathrm{d}}{\mathrm{d}x}\!\left(EA\,\frac{\mathrm{d}\tilde u}{\mathrm{d}x}\right)+b(x)\neq0 .
+\tag{4}\]</span></span></p>
+<p>Con <span class="math inline">\(n\)</span> coeficientes no se puede conseguir que <span class="math inline">\(R\)</span> sea cero en todas partes, pero sí que sea cero «en promedio» de <span class="math inline">\(n\)</span> maneras distintas: se eligen <span class="math inline">\(n\)</span> funciones de peso <span class="math inline">\(w_j\)</span> y se pide</p>
+<p><span id="eq-TM2-ponderados"><span class="math display">\[
+\int_0^L w_j(x)\,R(x)\,\mathrm{d}x=0,\qquad j=1,\dots,n .
+\tag{5}\]</span></span></p>
+<p>Son los <strong>métodos de residuos ponderados</strong> <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdos.&nbsp;3.1–3.2)</span>, y se distinguen por los pesos: si son deltas en <span class="math inline">\(n\)</span> puntos, el residuo se anula en esos puntos (colocación); si son las derivadas del residuo, se minimiza su cuadrado (mínimos cuadrados). El más usado con diferencia es el de <strong>Galerkin</strong>: los pesos son las mismas funciones de la aproximación, <span class="math inline">\(w_j=\varphi_j\)</span>.</p>
+<p>Si en <a href="#eq-TM2-ponderados" class="quarto-xref">ecuación&nbsp;5</a> con <span class="math inline">\(w_j=\varphi_j\)</span> se integra por partes como en la <a href="../fichas/TM1.html">TM1</a>, sale exactamente la forma débil <a href="../fichas/TM1.html">ficha TM1</a> con <span class="math inline">\(\delta u=\varphi_j\)</span>. Es decir: Galerkin pide los trabajos virtuales, no para todo desplazamiento virtual, sino solo para los <span class="math inline">\(n\)</span> de la familia. Y el sistema que resulta es <em>el mismo</em> <span class="math inline">\(\mathbf{K}\,\mathbf{c}=\mathbf{F}\)</span> de Ritz, con la misma matriz <a href="#eq-TM2-Pic" class="quarto-xref">ecuación&nbsp;2</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Entonces, ¿para qué dos métodos?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En elasticidad lineal hay una energía potencial y los dos métodos coinciden: da igual pensar en mínimos o en residuos. Pero hay problemas sin energía que minimizar (conducción de calor con transporte, fluidos, algunas formulaciones no lineales), y en ellos Galerkin sigue funcionando. Por eso los manuales de los programas hablan de «formulación de Galerkin» incluso en estática, y por eso hemos usado la palabra «función de prueba» para las dos cosas: la función con la que se aproxima y el desplazamiento virtual.</p>
+</div>
+</div>
+</section>
+<section id="sec-TM2-trozos" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> El MEF es un Ritz por trozos</h1>
+<p>El método de los elementos finitos es un método de Ritz (o de Galerkin) con una elección muy concreta de las funciones de prueba <span class="citation" data-cites="kim2009introduction">(<a href="#ref-kim2009introduction" role="doc-biblioref">Kim y Sankar 2009</a> apdo.&nbsp;3.4)</span>: se divide la barra en elementos y a cada nodo <span class="math inline">\(i\)</span> se le asocia una función «tienda», <span class="math inline">\(N_i(x)\)</span>, que vale 1 en su nodo, 0 en todos los demás, y varía linealmente en los dos elementos que tocan el nodo (<a href="#fig-TM2-tiendas" class="quarto-xref">figura&nbsp;2</a>). Son las funciones de forma de la <a href="../fichas/T2.html">T2</a>, vistas desde toda la barra. La aproximación</p>
+<p><span id="eq-TM2-mef"><span class="math display">\[
+\tilde u(x)=\sum_i N_i(x)\,u_i
+\tag{6}\]</span></span></p>
+<p>es una línea quebrada que pasa por los desplazamientos de los nodos, y los coeficientes de Ritz ya no son números abstractos: <strong>son los desplazamientos de los nodos</strong>, <span class="math inline">\(c_i=u_i\)</span>. Las ventajas son las que le faltaban a Ritz:</p>
+<ul>
+<li><p><strong>Las sujeciones son triviales.</strong> Imponer <span class="math inline">\(u=0\)</span> en un nodo es quitar su coeficiente; no hay que buscar funciones que se anulen en una superficie complicada.</p></li>
+<li><p><strong>La geometría da igual.</strong> Las funciones son sencillas dentro de cada elemento y los elementos se adaptan a cualquier forma.</p></li>
+<li><p><strong>La matriz sale dispersa.</strong> <span class="math inline">\(K_{ij}\)</span> es la integral de <span class="math inline">\(EA\,N_i'N_j'\)</span>, y solo es distinta de cero si las dos tiendas se solapan, es decir, si los nodos <span class="math inline">\(i\)</span> y <span class="math inline">\(j\)</span> comparten un elemento. Es la matriz llena de ceros de la <a href="../fichas/T1.html">T1</a>, y es lo que permite resolver millones de ecuaciones.</p></li>
+<li><p><strong>Las integrales se hacen elemento a elemento.</strong> Cada elemento aporta una matriz pequeña, que solo depende de él; luego se ensamblan (<a href="#sec-TM2-ensamblar" class="quarto-xref">apartado&nbsp;6</a>).</p></li>
+</ul>
+<p>Refinar la malla es enriquecer la familia: si la malla nueva contiene a la vieja (cada elemento dividido en dos, por ejemplo), la energía potencial baja o se queda igual, nunca sube. Ese es el fundamento de la convergencia de malla (<em>ficha F4 · Convergencia de malla</em>).</p>
+<div id="fig-TM2-tiendas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-TM2-tiendas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/TM2-tiendas.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-TM2-tiendas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Las funciones de forma de cuatro elementos de primer orden, vistas desde toda la barra: una «tienda» por nodo. Abajo, cada tienda escalada con el desplazamiento de su nodo; la suma es la aproximación del MEF, una línea quebrada.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-TM2-lineal" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> El elemento de barra de primer orden</h1>
+<p>Dentro de un elemento de nodos 1 y 2, en <span class="math inline">\(x_1\)</span> y <span class="math inline">\(x_2=x_1+L_e\)</span>, todo se escribe con la coordenada natural de la <a href="../fichas/T2.html">T2</a>,</p>
+<p><span id="eq-TM2-xi"><span class="math display">\[
+\xi=\frac{2\,(x-x_1)}{x_2-x_1}-1\in[-1,1],
+\qquad
+\frac{\mathrm{d}\xi}{\mathrm{d}x}=\frac{2}{L_e},
+\tag{7}\]</span></span></p>
+<p>con las funciones de forma <span class="math inline">\(N_1=(1-\xi)/2\)</span> y <span class="math inline">\(N_2=(1+\xi)/2\)</span> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.3.1)</span>. En forma matricial, el desplazamiento dentro del elemento y la deformación, derivando con la regla de la cadena, son</p>
+<p><span id="eq-TM2-NB-lineal"><span class="math display">\[
+u=\underbrace{\begin{bmatrix}N_1 &amp; N_2\end{bmatrix}}_{\mathbf{N}}\begin{bmatrix}u_1\\u_2\end{bmatrix},
+\qquad
+\varepsilon=\frac{\mathrm{d}u}{\mathrm{d}\xi}\,\frac{\mathrm{d}\xi}{\mathrm{d}x}
+=\underbrace{\frac{1}{L_e}\begin{bmatrix}-1 &amp; 1\end{bmatrix}}_{\mathbf{B}}\begin{bmatrix}u_1\\u_2\end{bmatrix}.
+\tag{8}\]</span></span></p>
+<p>La matriz <span class="math inline">\(\mathbf{B}\)</span> no depende de <span class="math inline">\(\xi\)</span>: <strong>la deformación es constante en el elemento</strong>, y la tensión, <span class="math inline">\(\sigma=E\,\mathbf{B}\,\mathbf{u}_e\)</span>, también. La energía de deformación del elemento es <span class="math inline">\(U_e=\tfrac12\int EA\,\varepsilon^2\,\mathrm{d}x=\tfrac12\,\mathbf{u}_e^{\mathsf
+T}\big(\int\mathbf{B}^{\mathsf T}EA\,\mathbf{B}\,\mathrm{d}x\big)\,\mathbf{u}_e\)</span>, y lo que está entre paréntesis es la matriz de rigidez del elemento:</p>
+<p><span id="eq-TM2-k-lineal"><span class="math display">\[
+\mathbf{k}_e=\int_{x_1}^{x_2}\mathbf{B}^{\mathsf T}EA\,\mathbf{B}\,\mathrm{d}x
+=\frac{EA}{L_e}\begin{bmatrix}1 &amp; -1\\ -1 &amp; 1\end{bmatrix}.
+\tag{9}\]</span></span></p>
+<p>Es la matriz del muelle de la <a href="../fichas/T1.html">T1</a>, con <span class="math inline">\(k=EA/L_e\)</span>: ahora se ve de dónde sale. Del término de la carga repartida sale el <strong>vector de cargas del elemento</strong>, <span class="math inline">\(\mathbf{f}_e=\int\mathbf{N}^{\mathsf T}b\,\mathrm{d}x\)</span>. Si <span class="math inline">\(b\)</span> es uniforme, cada nodo se lleva la mitad; si varía linealmente entre <span class="math inline">\(b_1\)</span> y <span class="math inline">\(b_2\)</span>, se lleva más el nodo del lado más cargado:</p>
+<p><span id="eq-TM2-f-lineal"><span class="math display">\[
+\mathbf{f}_e=\frac{b\,L_e}{2}\begin{bmatrix}1\\1\end{bmatrix}
+\quad\text{(uniforme)},
+\qquad
+\mathbf{f}_e=\frac{L_e}{6}\begin{bmatrix}2b_1+b_2\\ b_1+2b_2\end{bmatrix}
+\quad\text{(lineal)}.
+\tag{10}\]</span></span></p>
+</section>
+<section id="sec-TM2-cuadratico" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> El elemento de barra cuadrático</h1>
+<p>El elemento de segundo orden añade un nodo en el centro. Con la numeración de la <a href="../fichas/T2.html">T2</a> (nodos 1, 2 y 3 de izquierda a derecha, el 2 en el centro), las funciones de forma son <span class="math inline">\(N_1=\xi(\xi-1)/2\)</span>, <span class="math inline">\(N_2=1-\xi^2\)</span> y <span class="math inline">\(N_3=\xi(\xi+1)/2\)</span>, y al derivar,</p>
+<p><span id="eq-TM2-B-cuad"><span class="math display">\[
+\mathbf{B}=\frac{2}{L_e}\,\frac{\mathrm{d}\mathbf{N}}{\mathrm{d}\xi}
+=\frac{1}{L_e}\begin{bmatrix}2\xi-1 &amp; -4\xi &amp; 2\xi+1\end{bmatrix}.
+\tag{11}\]</span></span></p>
+<p>Ahora <span class="math inline">\(\mathbf{B}\)</span> depende de <span class="math inline">\(\xi\)</span> (linealmente): <strong>la deformación varía linealmente dentro del elemento</strong>. La integral de <span class="math inline">\(\mathbf{B}^{\mathsf T}EA\,\mathbf{B}\)</span>, con <span class="math inline">\(\mathrm{d}x=(L_e/2)\,\mathrm{d}\xi\)</span>, da</p>
+<p><span id="eq-TM2-k-cuad"><span class="math display">\[
+\mathbf{k}_e=\frac{EA}{3L_e}
+\begin{bmatrix}7 &amp; -8 &amp; 1\\ -8 &amp; 16 &amp; -8\\ 1 &amp; -8 &amp; 7\end{bmatrix},
+\qquad
+\mathbf{f}_e=b\,L_e\begin{bmatrix}1/6\\ 2/3\\ 1/6\end{bmatrix}
+\quad\text{(carga uniforme)}.
+\tag{12}\]</span></span></p>
+<p>Dos detalles que se repiten en todos los elementos de segundo orden. Las filas de <span class="math inline">\(\mathbf{k}_e\)</span> suman cero (si los tres nodos se mueven lo mismo, no aparece ninguna fuerza: el movimiento de sólido rígido no cuesta energía). Y la carga uniforme <em>no</em> se reparte a partes iguales entre los tres nodos: el del centro se lleva dos tercios. Repartirla a tercios sería otra carga (<a href="../fichas/TM3.html">ficha TM3 · Elementos planos y sólidos: funciones de forma, matriz B y rigidez</a>).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>La misma matriz con otra numeración
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Muchos libros, y la presentación con la que se empieza la asignatura en el grado, numeran primero los nodos de los extremos y dejan el 3 para el del centro. Con esa numeración la matriz es la misma, con filas y columnas reordenadas: <span class="math display">\[\mathbf{k}_e=\frac{EA}{3L_e}
+\begin{bmatrix}7 &amp; 1 &amp; -8\\ 1 &amp; 7 &amp; -8\\ -8 &amp; -8 &amp; 16\end{bmatrix},
+\qquad
+\mathbf{f}_e=b\,L_e\begin{bmatrix}1/6\\ 1/6\\ 2/3\end{bmatrix}.\]</span> El orden de los nodos dentro del elemento es una convención: lo que importa es que la tabla de conectividad del ensamblaje use la misma.</p>
+</div>
+</div>
+</section>
+<section id="sec-TM2-ensamblar" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Ensamblar, sujetar y resolver la barra</h1>
+<p>Con la matriz de cada elemento, la de la barra entera se construye como en la <a href="../fichas/T1.html">T1</a>: cada <span class="math inline">\(\mathbf{k}_e\)</span> se <strong>expande</strong> al tamaño de la matriz global, colocando sus términos en las filas y columnas de los grados de libertad de sus nodos y ceros en el resto, y las matrices expandidas se <strong>suman</strong> <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.4)</span>:</p>
+<p><span id="eq-TM2-ensamblaje"><span class="math display">\[
+\mathbf{K}=\sum_e\mathbf{k}_e^{\text{exp}},
+\qquad
+\mathbf{F}=\sum_e\mathbf{f}_e^{\text{exp}}+\mathbf{P}.
+\tag{13}\]</span></span></p>
+<p>Los programas no expanden nada (sería desperdiciar memoria en ceros): suman cada término directamente en su casilla, con la tabla de conectividad que dice qué nodos tiene cada elemento. El resultado es el mismo.</p>
+<p>Después se separan los grados de libertad <strong>libres</strong> (subíndice <span class="math inline">\(l\)</span>) de los <strong>sujetos</strong> (<span class="math inline">\(s\)</span>), donde el desplazamiento es dato y la fuerza es la reacción <span class="math inline">\(\mathbf{R}\)</span>, desconocida <span class="citation" data-cites="abasolo2017guia">(<a href="#ref-abasolo2017guia" role="doc-biblioref">Abasolo et&nbsp;al. 2017</a> apdo.&nbsp;3.5)</span>:</p>
+<p><span id="eq-TM2-particion"><span class="math display">\[
+\begin{bmatrix}\mathbf{K}_{ll} &amp; \mathbf{K}_{ls}\\ \mathbf{K}_{sl} &amp; \mathbf{K}_{ss}\end{bmatrix}
+\begin{bmatrix}\mathbf{u}_l\\ \mathbf{u}_s\end{bmatrix}
+=\begin{bmatrix}\mathbf{F}_l\\ \mathbf{F}_s+\mathbf{R}\end{bmatrix}
+\quad\Longrightarrow\quad
+\begin{cases}
+\mathbf{K}_{ll}\,\mathbf{u}_l=\mathbf{F}_l-\mathbf{K}_{ls}\,\mathbf{u}_s,\\[2pt]
+\mathbf{R}=\mathbf{K}_{sl}\,\mathbf{u}_l+\mathbf{K}_{ss}\,\mathbf{u}_s-\mathbf{F}_s .
+\end{cases}
+\tag{14}\]</span></span></p>
+<p>La primera ecuación da los desplazamientos; la segunda, con ellos ya conocidos, las reacciones. Si las sujeciones son nulas (<span class="math inline">\(\mathbf{u}_s=0\)</span>), basta con borrar las filas y columnas sujetas, que es lo que se hizo con los muelles de la <a href="../fichas/T1.html">T1</a>.</p>
+<section id="la-barra-con-dos-elementos-de-primer-orden." class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="la-barra-con-dos-elementos-de-primer-orden.">La barra, con dos elementos de primer orden.</h4>
+<p>Nodos en <span class="math inline">\(0\)</span>, <span class="math inline">\(L/2\)</span> y <span class="math inline">\(L\)</span>; con <span class="math inline">\(EA=L=b_0=1\)</span>, cada elemento tiene <span class="math inline">\(\mathbf{k}_e=2\,[1\ -1;\ -1\
+1]\)</span> y la carga triangular da, con <a href="#eq-TM2-f-lineal" class="quarto-xref">ecuación&nbsp;10</a>, <span class="math inline">\(\mathbf{f}^{(1)}=[1/24\ \ 1/12]^{\mathsf T}\)</span> y <span class="math inline">\(\mathbf{f}^{(2)}=[1/6\ \ 5/24]^{\mathsf T}\)</span>. Ensamblando y quitando el nodo del empotramiento,</p>
+<p><span class="math display">\[
+\mathbf{K}=\begin{bmatrix}2 &amp; -2 &amp; 0\\ -2 &amp; 4 &amp; -2\\ 0 &amp; -2 &amp; 2\end{bmatrix},
+\qquad
+\mathbf{F}=\begin{bmatrix}1/24\\ 1/4\\ 5/24\end{bmatrix}
+\]</span></p>
+<p><span class="math display">\[
+\Longrightarrow\quad
+\begin{bmatrix}4 &amp; -2\\ -2 &amp; 2\end{bmatrix}
+\begin{bmatrix}u_2\\ u_3\end{bmatrix}
+=\begin{bmatrix}1/4\\ 5/24\end{bmatrix},
+\quad
+u_2=\tfrac{11}{48},\ u_3=\tfrac13 .
+\]</span></p>
+<p>La reacción sale <span class="math inline">\(R=-1/2\)</span>, igual (y opuesta) a la carga total <span class="math inline">\(b_0L/2\)</span>. Y los dos desplazamientos coinciden <em>exactamente</em> con los de la solución <a href="../fichas/TM1.html">ficha TM1</a> en esos puntos (<a href="#fig-TM2-barra" class="quarto-xref">figura&nbsp;3</a>). Las deformaciones, en cambio, son dos escalones, <span class="math inline">\(11/24\)</span> y <span class="math inline">\(5/24\)</span>, frente a una exacta que baja de <span class="math inline">\(1/2\)</span> a <span class="math inline">\(0\)</span>.</p>
+<div id="fig-TM2-barra" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-TM2-barra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/TM2-barra.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-TM2-barra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: La barra con carga triangular calculada con dos elementos de primer orden y con uno cuadrático (los mismos tres nodos). Los desplazamientos de los nodos caen sobre la solución exacta en los dos casos; las deformaciones, no: a escalones con los de primer orden, a tramos rectos con el cuadrático.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="con-un-elemento-cuadrático." class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="con-un-elemento-cuadrático.">Con un elemento cuadrático.</h4>
+<p>Los mismos tres nodos, ahora en un solo elemento: la carga triangular da <span class="math inline">\(\mathbf{f}_e=[0\ \ 1/3\ \ 1/6]^{\mathsf
+T}\)</span> y salen los mismos desplazamientos nodales, <span class="math inline">\(11/48\)</span> y <span class="math inline">\(1/3\)</span>. El elemento cuadrático con el nodo 1 empotrado es una parábola que se anula en <span class="math inline">\(x=0\)</span>: la familia <span class="math inline">\(\{x,\ x^2\}\)</span> del Ritz de dos términos. Por eso su solución es, punto por punto, la de la segunda fila de la <a href="#tbl-TM2-ritz" class="quarto-xref">tabla&nbsp;1</a>: el MEF con un elemento cuadrático <em>es</em> ese Ritz.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Nodos exactos: una propiedad de la barra, no del método
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En una barra con elementos de primer o segundo orden y cargas consistentes, los desplazamientos de los nodos salen exactos, sea cual sea la malla. Es una propiedad especial de los problemas en 1D, y por eso la punta salía exacta con un solo término en la <a href="#tbl-TM2-ritz" class="quarto-xref">tabla&nbsp;1</a>. En 2D y 3D no se cumple. Lo que sí se generaliza es la jerarquía: los desplazamientos son lo mejor de la solución y las deformaciones y tensiones, que se obtienen derivando, lo peor (<a href="../fichas/T3.html">ficha T3 · De los desplazamientos a las tensiones</a>).</p>
+</div>
+</div>
+<p><strong>Pruébalo.</strong> Elige el número de elementos, su orden y la carga, y mira cómo se ensambla la matriz (cada color es un elemento; las casillas compartidas se suman). Pasa el ratón por un elemento de la barra para ver sus casillas. Los nodos caen siempre sobre la exacta; las tensiones, no.</p>
+<div class="mef-int" data-widget="barra"></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Puntos clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Rayleigh-Ritz busca el mínimo de la energía entre las combinaciones de unas funciones de prueba; el resultado es un sistema <span class="math inline">\(\mathbf{K}\,\mathbf{c}=\mathbf{F}\)</span> con matriz simétrica.</p>
+<p>Galerkin pide que el residuo de la ecuación sea nulo «en promedio», pesado con las mismas funciones; en elasticidad da el mismo sistema que Ritz, y sirve también donde no hay energía.</p>
+<p>El MEF es un Ritz por trozos: las funciones de prueba son las funciones de forma (una «tienda» por nodo) y los coeficientes, los desplazamientos de los nodos. Por eso las sujeciones son fáciles y la matriz sale dispersa.</p>
+<p>Barra de primer orden: <span class="math inline">\(\mathbf{B}\)</span> constante y <span class="math inline">\(\mathbf{k}_e=(EA/L_e)[1\ -1;\ -1\ 1]\)</span>. Cuadrática: <span class="math inline">\(\mathbf{B}\)</span> lineal y <span class="math inline">\(\mathbf{k}_e=EA/(3L_e)\,[7\ -8\ 1;\ -8\ 16\ -8;\ 1\ -8\ 7]\)</span>, con dos tercios de una carga uniforme en el nodo central.</p>
+<p>Ensamblar es sumar cada matriz de elemento en las casillas de sus nodos; las reacciones se calculan después, con los desplazamientos ya resueltos.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="citation" data-cites="kim2009introduction">Kim y Sankar (<a href="#ref-kim2009introduction" role="doc-biblioref">2009</a>, apdos.&nbsp;3.2, 3.4 y&nbsp;3.6)</span>, Galerkin, aproximación por elementos y Rayleigh-Ritz con la barra; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, apdos.&nbsp;3.2 y&nbsp;3.3)</span>.</p>
+<p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-TM2">bibliografía comentada</a>.</p>
+</div>
+</div>
+
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
+Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Guía pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
+</div>
+<div id="ref-kim2009introduction" class="csl-entry" role="listitem">
+Kim, Nam-Ho, y Bhavani V. Sankar. 2009. <em>Introduction to Finite Element Analysis and Design</em>. John Wiley &amp; Sons.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../fichas/TM1.html" class="pagination-link" aria-label="Ficha TM1 · Las ecuaciones del sólido elástico y sus dos formas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ficha TM1 · Las ecuaciones del sólido elástico y sus dos formas</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fichas/TM3.html" class="pagination-link" aria-label="Ficha TM3 · Elementos planos y sólidos: funciones de forma, matriz B y rigidez">
+        <span class="nav-page-text">Ficha TM3 · Elementos planos y sólidos: funciones de forma, matriz B y rigidez</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
