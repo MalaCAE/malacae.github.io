@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ficha T1 · Del sólido continuo al sistema K\,u=F – Elementos finitos · apuntes (piloto)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fichas/T2.html" rel="next">
+<link href="../fichas/T0.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ffa16ba0cb904e3662b2592ff22ef2c6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Elementos finitos · apuntes (piloto)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elementos finitos · apuntes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Fichas · El método</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T2 · Elementos, funciones de forma y orden del elemento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T3 · De los desplazamientos a las tensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fichas/T4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T4 · Tipos de análisis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Vídeos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../videos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vídeos del curso</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo · Bibliografía comentada</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#sec-T1-problema" id="toc-sec-T1-problema" class="nav-link active" data-scroll-target="#sec-T1-problema"><span class="header-section-number">1</span> El problema: un sólido tiene infinitos puntos</a></li>
+  <li><a href="#sec-T1-discretizar" id="toc-sec-T1-discretizar" class="nav-link" data-scroll-target="#sec-T1-discretizar"><span class="header-section-number">2</span> Discretizar: nodos y elementos</a></li>
+  <li><a href="#sec-T1-gdl" id="toc-sec-T1-gdl" class="nav-link" data-scroll-target="#sec-T1-gdl"><span class="header-section-number">3</span> Grados de libertad</a></li>
+  <li><a href="#sec-T1-muelles" id="toc-sec-T1-muelles" class="nav-link" data-scroll-target="#sec-T1-muelles"><span class="header-section-number">4</span> La idea, con dos muelles</a>
+  <ul class="collapse">
+  <li><a href="#paso-1-la-matriz-de-cada-elemento" id="toc-paso-1-la-matriz-de-cada-elemento" class="nav-link" data-scroll-target="#paso-1-la-matriz-de-cada-elemento"><span class="header-section-number">4.1</span> Paso 1: la matriz de cada elemento</a></li>
+  <li><a href="#paso-2-ensamblar" id="toc-paso-2-ensamblar" class="nav-link" data-scroll-target="#paso-2-ensamblar"><span class="header-section-number">4.2</span> Paso 2: ensamblar</a></li>
+  <li><a href="#paso-3-imponer-la-sujeción-y-resolver" id="toc-paso-3-imponer-la-sujeción-y-resolver" class="nav-link" data-scroll-target="#paso-3-imponer-la-sujeción-y-resolver"><span class="header-section-number">4.3</span> Paso 3: imponer la sujeción y resolver</a></li>
+  <li><a href="#paso-4-lo-mismo-a-lo-grande" id="toc-paso-4-lo-mismo-a-lo-grande" class="nav-link" data-scroll-target="#paso-4-lo-mismo-a-lo-grande"><span class="header-section-number">4.4</span> Paso 4: lo mismo, a lo grande</a></li>
+  </ul></li>
+  <li><a href="#sec-T1-K" id="toc-sec-T1-K" class="nav-link" data-scroll-target="#sec-T1-K"><span class="header-section-number">5</span> La matriz de rigidez y el coste de cálculo</a></li>
+  <li><a href="#sec-T1-sujeciones" id="toc-sec-T1-sujeciones" class="nav-link" data-scroll-target="#sec-T1-sujeciones"><span class="header-section-number">6</span> Por qué hacen falta sujeciones</a></li>
+  <li><a href="#sec-T1-derivados" id="toc-sec-T1-derivados" class="nav-link" data-scroll-target="#sec-T1-derivados"><span class="header-section-number">7</span> Los desplazamientos primero; todo lo demás, después</a></li>
+  <li><a href="#sec-T1-fea" id="toc-sec-T1-fea" class="nav-link" data-scroll-target="#sec-T1-fea"><span class="header-section-number">8</span> MEF y FEA: el método y el oficio</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></h1>
+<p class="subtitle lead">¿Qué hace el programa con mi pieza para poder calcularla?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Vídeos de esta ficha
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="../videos/de-la-pieza-a-ku-f.html">¿Qué calcula de verdad el programa?</a> · 3:44</li>
+<li><a href="../videos/grados-de-libertad.html">Un nodo de un sólido no sabe girar</a> · 3:49</li>
+<li><a href="../videos/de-desplazamientos-a-tensiones.html">¿Por qué las tensiones salen peor que los desplazamientos?</a> · 3:48</li>
+<li><a href="../videos/solido-rigido.html">Cargas en equilibrio, y la pieza se va</a></li>
+<li><a href="../videos/coste-de-calculo.html">¿Cuánto cuesta dividir el tamaño entre dos?</a> · 3:20</li>
+</ul>
+</div>
+</div>
+<section id="sec-T1-problema" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> El problema: un sólido tiene infinitos puntos</h1>
+<p>Cuando cargamos una pieza, cada uno de sus puntos se desplaza un poco. Lo que queremos saber es cuánto se mueve cada punto (<strong>desplazamientos</strong>), cuánto se estira el material (<strong>deformaciones unitarias</strong>) y qué <strong>tensiones</strong> soporta. En Resistencia de Materiales lo hemos resuelto para formas sencillas —barras, vigas, ejes— gracias a hipótesis que simplifican mucho: secciones que se mantienen planas, puntos alejados de cargas y apoyos, geometría ideal.</p>
+<p>Para una pieza real, con agujeros, redondeos y nervios, esas hipótesis no se cumplen. Las ecuaciones de la elasticidad (equilibrio, compatibilidad y ley de Hooke en cada punto, más las condiciones de contorno) siguen siendo válidas, pero no hay forma de resolverlas a mano. La dificultad de fondo es que el sólido es un <strong>medio continuo</strong>: tiene infinitos puntos y, por tanto, infinitas incógnitas.</p>
+<p>La idea del método de los elementos finitos (MEF) es cambiar ese problema por otro que sí se puede resolver. En vez de buscar el desplazamiento de todos los puntos, se busca solo el de unos pocos miles (los <strong>nodos</strong>) y se supone una forma sencilla de interpolar entre ellos. Las infinitas incógnitas se convierten en un número finito, y las ecuaciones diferenciales en un <strong>sistema de ecuaciones algebraicas</strong>,</p>
+<p><span id="eq-T1-sistema"><span class="math display">\[
+[K]\{u\}=\{F\},
+\tag{1}\]</span></span></p>
+<p>que el ordenador resuelve. Esta ficha cuenta, con la menor cantidad posible de matemáticas, de dónde sale ese sistema y qué consecuencias prácticas tiene.</p>
+</section>
+<section id="sec-T1-discretizar" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Discretizar: nodos y elementos</h1>
+<p><strong>Discretizar</strong> es dividir el sólido en trozos de forma sencilla, los <strong>elementos</strong>, unidos entre sí por puntos compartidos, los <strong>nodos</strong>. El conjunto de elementos y nodos es la <strong>malla</strong> (<a href="#fig-T1-malla" class="quarto-xref">figura&nbsp;1</a>). Al hacerlo se aproximan dos cosas a la vez:</p>
+<ul>
+<li><p><strong>La geometría</strong>: la pieza que se calcula es la malla, no el modelo CAD. En la <a href="#fig-T1-malla" class="quarto-xref">figura&nbsp;1</a> el agujero se ha convertido en un polígono. Con elementos de lados curvos la aproximación mejora (práctica 2, <a href="../fichas/T2.html">ficha T2 · Elementos, funciones de forma y orden del elemento</a>).</p></li>
+<li><p><strong>El campo de desplazamientos</strong>: dentro de cada elemento el desplazamiento se obtiene interpolando el de sus nodos con unas funciones sencillas, las <em>funciones de forma</em> (<a href="../fichas/T2.html">T2</a>). Si la solución real varía de forma más complicada, la malla solo puede imitarla a trozos.</p></li>
+</ul>
+<div id="fig-T1-malla" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-T1-malla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/T1-malla.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-T1-malla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Del sólido continuo al modelo discretizado. La malla (de juguete: una real tiene muchos más elementos) sustituye la pieza por elementos que comparten nodos. En naranja, un nodo y los elementos que lo contienen: son los únicos con los que «se habla» en las ecuaciones.
+</figcaption>
+</figure>
+</div>
+<p>Como los elementos vecinos comparten nodos, la malla no se rompe al deformarse: los desplazamientos son continuos de un elemento al siguiente. Lo que <em>no</em> será continuo, como veremos en la <a href="../fichas/T3.html">ficha T3 · De los desplazamientos a las tensiones</a>, son las tensiones.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En SolidWorks, el material, las sujeciones y las cargas se definen sobre la <strong>geometría</strong> (caras, aristas, vértices), no sobre la malla. Al mallar, el programa las traslada a los nodos que caen sobre esas entidades. Por eso se pueden definir antes de mallar y por eso, si queremos un nodo en un punto concreto, hay que crear antes una entidad geométrica que lo contenga (una línea de partición, <em>ficha S2 · Preproceso: material, sujeciones y cargas</em>).</p>
+</div>
+</div>
+</section>
+<section id="sec-T1-gdl" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Grados de libertad</h1>
+<p>Cada movimiento independiente de un nodo es un <strong>grado de libertad</strong> (gdl). Son las incógnitas del sistema <a href="#eq-T1-sistema" class="quarto-xref">ecuación&nbsp;1</a>. Cuántos tiene cada nodo depende del tipo de elemento:</p>
+<ul>
+<li><p><strong>Elementos sólidos</strong> (los tetraedros que usamos casi siempre): 3 traslaciones por nodo, <span class="math inline">\(u_x\)</span>, <span class="math inline">\(u_y\)</span> y <span class="math inline">\(u_z\)</span>. <strong>No hay giros.</strong></p></li>
+<li><p><strong>Elementos planos</strong> (simplificación 2D, práctica 12): 2 traslaciones en el plano.</p></li>
+<li><p><strong>Vigas y láminas</strong>: 6 por nodo, 3 traslaciones y 3 giros.</p></li>
+</ul>
+<p>El número de ecuaciones del modelo es el número de gdl, que en un modelo sólido es del orden del triple del número de nodos. En la célula de carga de la práctica 12, la malla de 2,5&nbsp;mm tiene 19 613 nodos y 57 948 gdl.</p>
+<p>Que los nodos de un sólido no tengan giros tiene tres consecuencias que aparecen en las prácticas y que conviene entender desde el principio.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Un nodo de un sólido es una rótula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><p><strong>Un momento no se puede aplicar en un nodo</strong>: no hay ningún gdl de giro al que asociarlo. El comando <strong>Torsión</strong> lo reparte como un conjunto de fuerzas sobre una cara cuya resultante es nula y cuyo momento es el pedido (prácticas 3 y 4, <em>ficha S2 · Preproceso: material, sujeciones y cargas</em>).</p></li>
+<li><p><strong>Las reacciones son solo fuerzas</strong>. El momento de reacción de un empotramiento hay que calcularlo como el momento de esas fuerzas respecto a un punto, con la opción <strong>Fuerza de cuerpo libre</strong> (práctica 3, <em>ficha S4 · Resultados: trazados y herramientas de postproceso</em>).</p></li>
+<li><p><strong>Sujetar un vértice o una arista no impide el giro</strong> alrededor de ellos, y concentra la reacción en muy pocos nodos: aparecen tensiones enormes que no son reales (<em>ficha F5 · Tensiones: concentradores, singularidades y error estimado</em>).</p></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-T1-muelles" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> La idea, con dos muelles</h1>
+<p>Cada elemento se comporta como un muelle: relaciona las fuerzas en sus nodos con los desplazamientos de sus nodos. El caso más sencillo es literalmente un muelle. Una barra a tracción de longitud <span class="math inline">\(L\)</span>, sección <span class="math inline">\(A\)</span> y módulo <span class="math inline">\(E\)</span> se alarga <span class="math inline">\(\delta=FL/(EA)\)</span>, así que es un muelle de rigidez <span class="math inline">\(k=EA/L\)</span>. Pongamos dos en serie, sujetos por la izquierda y con una fuerza <span class="math inline">\(F\)</span> en el extremo derecho (<a href="#fig-T1-muelles" class="quarto-xref">figura&nbsp;2</a>): 3 nodos, 2 elementos y 3 gdl.</p>
+<div id="fig-T1-muelles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-T1-muelles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/T1-muelles.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-T1-muelles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Dos muelles en serie, el modelo de EF más sencillo posible. Abajo, la matriz de cada elemento y cómo se «suman» en la matriz del conjunto.
+</figcaption>
+</figure>
+</div>
+<section id="paso-1-la-matriz-de-cada-elemento" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="paso-1-la-matriz-de-cada-elemento"><span class="header-section-number">4.1</span> Paso 1: la matriz de cada elemento</h2>
+<p>Para el elemento 1, la fuerza que hay que hacer en cada uno de sus nodos para imponerle unos desplazamientos <span class="math inline">\(u_1\)</span> y <span class="math inline">\(u_2\)</span> es <span class="math inline">\(k_1(u_1-u_2)\)</span> en el nodo 1 y <span class="math inline">\(k_1(u_2-u_1)\)</span> en el nodo 2. En forma matricial:</p>
+<p><span id="eq-T1-elemento"><span class="math display">\[
+\begin{Bmatrix} f_1\\ f_2\end{Bmatrix}=
+  \begin{bmatrix} k_1 &amp; -k_1\\ -k_1 &amp; k_1\end{bmatrix}
+  \begin{Bmatrix} u_1\\ u_2\end{Bmatrix}.
+\tag{2}\]</span></span></p>
+<p>Esa matriz de <span class="math inline">\(2\times2\)</span> es la <strong>matriz de rigidez del elemento</strong>. El elemento 2 tiene una idéntica con <span class="math inline">\(k_2\)</span>, que actúa sobre <span class="math inline">\(u_2\)</span> y <span class="math inline">\(u_3\)</span>.</p>
+</section>
+<section id="paso-2-ensamblar" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="paso-2-ensamblar"><span class="header-section-number">4.2</span> Paso 2: ensamblar</h2>
+<p>En cada nodo, la fuerza exterior debe equilibrar la suma de las fuerzas de los elementos que llegan a él. El nodo 2 pertenece a los dos elementos, así que sus términos se suman; los nodos 1 y 3 no comparten ningún elemento y su término cruzado es cero:</p>
+<p><span id="eq-T1-ensamblada"><span class="math display">\[
+\begin{bmatrix} k_1 &amp; -k_1 &amp; 0\\ -k_1 &amp; k_1+k_2 &amp; -k_2\\ 0 &amp; -k_2 &amp; k_2\end{bmatrix}
+  \begin{Bmatrix} u_1\\ u_2\\ u_3\end{Bmatrix}=
+  \begin{Bmatrix} R_1\\ 0\\ F\end{Bmatrix}.
+\tag{3}\]</span></span></p>
+<p>En el nodo 1 la fuerza es la reacción <span class="math inline">\(R_1\)</span>, que no conocemos; en el nodo 2 no hay carga exterior.</p>
+<p><strong>Pruébalo.</strong> Elige cuántos muelles hay y ensámblalos uno a uno. Pasa el ratón por un muelle para ver a qué casillas de la matriz va su matriz de 2×2.</p>
+<div class="mef-int" data-widget="ensamble"></div>
+<script src="../interactivos/muelles.js" defer=""></script>
+</section>
+<section id="paso-3-imponer-la-sujeción-y-resolver" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="paso-3-imponer-la-sujeción-y-resolver"><span class="header-section-number">4.3</span> Paso 3: imponer la sujeción y resolver</h2>
+<p>Sabemos que <span class="math inline">\(u_1=0\)</span>, pero no conocemos <span class="math inline">\(R_1\)</span>. Se aparta la primera ecuación y, en las otras dos, <span class="math inline">\(u_1\)</span> se sustituye por cero:</p>
+<p><span class="math display">\[
+\begin{bmatrix} k_1+k_2 &amp; -k_2\\ -k_2 &amp; k_2\end{bmatrix}
+  \begin{Bmatrix} u_2\\ u_3\end{Bmatrix}=
+  \begin{Bmatrix} 0\\ F\end{Bmatrix}
+  \quad\Longrightarrow\quad
+  u_2=\frac{F}{k_1},\qquad u_3=\frac{F}{k_1}+\frac{F}{k_2}.
+\]</span></p>
+<p>Es el resultado de dos muelles en serie de toda la vida. Con los desplazamientos ya conocidos, la ecuación que habíamos apartado da la reacción: <span class="math inline">\(R_1=k_1u_1-k_1u_2=-F\)</span>. El conjunto está en equilibrio.</p>
+<p><strong>Pruébalo.</strong> Cambia las rigideces y la fuerza y mira cómo se reparte el alargamiento. Después pulsa <em>u1</em>, <em>u2</em> o <em>u3</em>: verás qué significa cada columna de la matriz (es lo que se explica en el paso 4).</p>
+<div class="mef-int" data-widget="resuelve"></div>
+</section>
+<section id="paso-4-lo-mismo-a-lo-grande" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="paso-4-lo-mismo-a-lo-grande"><span class="header-section-number">4.4</span> Paso 4: lo mismo, a lo grande</h2>
+<p>El programa hace exactamente esto con una malla de verdad: calcula la matriz de cada elemento, las ensambla, impone las sujeciones, resuelve y, con las ecuaciones apartadas, obtiene las reacciones. La única diferencia es la escala: en lugar de 3 ecuaciones resuelve cientos de miles.</p>
+<p>En un tetraedro la matriz del elemento ya no es de <span class="math inline">\(2\times2\)</span>, sino de <span class="math inline">\(12\times12\)</span> (4 nodos por 3 gdl) o de <span class="math inline">\(30\times30\)</span> (10 nodos), y el programa la calcula a partir de <span class="math inline">\(E\)</span>, <span class="math inline">\(\nu\)</span> y la forma del elemento integrando sobre su volumen. Esa parte, la que llena los libros de MEF, no hace falta saber hacerla. Lo que sí conviene tener claro es su significado, que es el mismo que en el muelle: la columna <span class="math inline">\(j\)</span> de <span class="math inline">\([K]\)</span> son las fuerzas que hay que aplicar en todos los nodos para dar un desplazamiento unidad al gdl <span class="math inline">\(j\)</span> con todos los demás bloqueados.</p>
+</section>
+</section>
+<section id="sec-T1-K" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> La matriz de rigidez y el coste de cálculo</h1>
+<p>La matriz de rigidez de un estático lineal tiene cuatro propiedades que explican buena parte de lo que pasa en las prácticas:</p>
+<ul>
+<li><p>Es <strong>cuadrada</strong>, de tamaño (n.º de gdl) <span class="math inline">\(\times\)</span> (n.º de gdl).</p></li>
+<li><p>Es <strong>simétrica</strong>, como se ve en <a href="#eq-T1-ensamblada" class="quarto-xref">ecuación&nbsp;3</a>.</p></li>
+<li><p>Es <strong>dispersa</strong> (<em>sparse</em>): un nodo solo «ve» a los nodos de los elementos a los que pertenece, unas decenas como mucho. Cada fila tiene unas decenas de términos no nulos entre cientos de miles (<a href="#fig-T1-dispersa" class="quarto-xref">figura&nbsp;3</a>). Los solvers aprovechan esto: no guardan ni operan los ceros.</p></li>
+<li><p>Es <strong>constante</strong>: depende de la geometría, la malla y el material, pero no de las cargas. Por eso, con la misma <span class="math inline">\([K]\)</span>, se pueden resolver muchos casos de carga y sumar sus efectos (<a href="../fichas/T4.html">ficha T4 · Tipos de análisis</a>).</p></li>
+</ul>
+<div id="fig-T1-dispersa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-T1-dispersa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/T1-dispersa.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-T1-dispersa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Patrón de la matriz de rigidez de la malla de la <a href="#fig:T1-malla" data-reference-type="ref+label" data-reference="fig:T1-malla">[fig:T1-malla]</a>. En una malla real de 100 000 nodos los términos no nulos no llegan al 0,1&nbsp;%.
+</figcaption>
+</figure>
+</div>
+<p>El <strong>coste de cálculo</strong> (tiempo, memoria y disco) crece con el número de gdl. En 3D, dividir por dos el tamaño de elemento multiplica el número de nodos por algo menos de <span class="math inline">\(2^3=8\)</span>: entre 6 y 7. La <a href="#tbl-T1-coste" class="quarto-xref">tabla&nbsp;1</a> lo muestra con los datos de la práctica 12. En modelos pequeños domina un tiempo fijo (mallar, escribir resultados); en los de este tamaño, con el solver iterativo (FFEPlus), el tiempo crece más o menos como los gdl; con el solver directo, o en modelos mucho mayores, crece bastante más deprisa.</p>
+<div id="tbl-T1-coste" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-T1-coste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Coste de cálculo de la célula de carga de la práctica 12. Cada vez que el tamaño se divide por dos, los nodos se multiplican por entre 6 y 7 en 3D y por 4 en 2D; los gdl son algo menos de 3 por nodo porque se restan los sujetos. <span class="math inline">\(^{*}\)</span>Tiempos medidos en un ordenador del aula: dependen mucho del ordenador (en uno actual de sobremesa, los tres modelos 3D tardan entre 0,6 y 5 s); la tendencia, no.
+</figcaption>
+<div aria-describedby="tbl-T1-coste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">delo</th>
+<th style="text-align: left;">Tamaño [mm]</th>
+<th style="text-align: center;">Nodos</th>
+<th style="text-align: center;">gdl</th>
+<th style="text-align: left;">Tiempo<span class="math inline">\(^{*}\)</span> [s]</th>
+<th style="text-align: left;">gdl/nodo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">3D (tetraedros)</td>
+<td style="text-align: left;">5,00</td>
+<td style="text-align: center;">3046</td>
+<td style="text-align: center;">8895</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">2,9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3D (tetraedros)</td>
+<td style="text-align: left;">2,50</td>
+<td style="text-align: center;">19 613</td>
+<td style="text-align: center;">57 948</td>
+<td style="text-align: left;">34</td>
+<td style="text-align: left;">3,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3D (tetraedros)</td>
+<td style="text-align: left;">1,25</td>
+<td style="text-align: center;">133 377</td>
+<td style="text-align: center;">396 444</td>
+<td style="text-align: left;">142</td>
+<td style="text-align: left;">3,0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2D (tensión plana)</td>
+<td style="text-align: left;">2,50</td>
+<td style="text-align: center;">1916</td>
+<td style="text-align: center;">3766</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">2,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2D (tensión plana)</td>
+<td style="text-align: left;">1,25</td>
+<td style="text-align: center;">7210</td>
+<td style="text-align: center;">14 290</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">2,0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La conclusión práctica es que no se puede refinar «por si acaso» toda la pieza. Se refina donde hace falta (mallas de transición, <em>ficha F5 · Tensiones: concentradores, singularidades y error estimado</em>) y se simplifica el modelo cuando está justificado: 2D, simetría, quitar detalles que no influyen (<em>ficha F9 · Simplificar el modelo: 2D, simetría y coste de cálculo</em>). El coste importa sobre todo cuando el modelo se calcula muchas veces: estudios de diseño, optimización, no lineales.</p>
+</section>
+<section id="sec-T1-sujeciones" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Por qué hacen falta sujeciones</h1>
+<p>Volvamos a los muelles. Si no imponemos <span class="math inline">\(u_1=0\)</span> e intentamos resolver <a href="#eq-T1-ensamblada" class="quarto-xref">ecuación&nbsp;3</a> tal cual, no hay forma: cada fila de la matriz suma cero y su determinante es nulo. La matriz es <strong>singular</strong>. La razón física es clara: si los tres nodos se desplazan lo mismo, <span class="math inline">\(u_1=u_2=u_3=c\)</span>, los muelles no se estiran y no hace falta ninguna fuerza. El conjunto puede trasladarse <em>como sólido rígido</em> una cantidad cualquiera, y el sistema tiene infinitas soluciones.</p>
+<p>En 3D, una pieza libre tiene <strong>seis movimientos de sólido rígido</strong>: tres traslaciones y tres giros. Las sujeciones deben impedir los seis. Y aquí está la trampa: no basta con que las cargas estén en equilibrio. Aunque la suma de fuerzas y momentos sea cero, si queda libre algún movimiento de sólido rígido, la matriz es singular y el problema no tiene solución única.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>«Se calcularon demasiados desplazamientos»
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si queda algún movimiento libre, el solver se encuentra con una matriz singular o casi. A veces se detiene con un error; otras, como en el eje de la práctica 4 (apoyado en rodamientos, con el giro alrededor de su eje libre), llega a un resultado con desplazamientos absurdos y lanza este aviso. Los pequeños errores de redondeo hacen de «carga» sobre el movimiento libre y la pieza gira o se traslada sin control. La escala de deformación automática, del orden de e-7, es la pista. Cómo resolverlo: <em>ficha S3 · Malla y cálculo</em>.</p>
+</div>
+</div>
+<p>El problema contrario también existe: sujetar <em>de más</em>. Cada sujeción impone que unos nodos no se muevan, lo que añade a la pieza una rigidez que en la realidad casi nunca es infinita. Un modelo sobresujeto es más rígido que la pieza real y concentra tensiones en los apoyos. Elegir bien las sujeciones es una de las decisiones de ingeniería más importantes del modelo (<em>ficha F3 · Condiciones de contorno y cargas</em>).</p>
+<p><strong>Pruébalo.</strong> Una armadura plana que se resuelve con [K]{u} = {F} en tu navegador. Quita apoyos hasta que la matriz sea singular y mira el movimiento que queda libre; quita una barra para ver un mecanismo; añade apoyos de más y mira cómo cambian las reacciones y la rigidez.</p>
+<div class="mef-int" data-widget="armadura"></div>
+<script src="../interactivos/armadura.js" defer=""></script>
+</section>
+<section id="sec-T1-derivados" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Los desplazamientos primero; todo lo demás, después</h1>
+<p>Lo único que el solver calcula son los <strong>desplazamientos de los nodos</strong>: son la <strong>incógnita primaria</strong>. Todo lo demás se obtiene a partir de ellos (<a href="#fig-T1-flujo" class="quarto-xref">figura&nbsp;4</a>): las deformaciones unitarias derivando, las tensiones con la ley de Hooke, la tensión de von Mises y el coeficiente de seguridad combinando tensiones, y las reacciones con las filas de <span class="math inline">\([K]\)</span> que se apartaron.</p>
+<div id="fig-T1-flujo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-T1-flujo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/T1-flujo.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-T1-flujo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Lo que hace el programa en un estático lineal. Los desplazamientos son la incógnita primaria; las deformaciones unitarias y las tensiones se derivan de ellos.
+</figcaption>
+</figure>
+</div>
+<p>Derivar empeora la precisión: una curva puede aproximarse bastante bien con trozos de recta y, sin embargo, su pendiente tener saltos considerables (lo veremos en la <a href="../fichas/T3.html">ficha T3 · De los desplazamientos a las tensiones</a>). De ahí una regla que se repite en todas las prácticas:</p>
+<ul>
+<li><p>Los <strong>desplazamientos</strong> convergen con mallas relativamente gruesas. Ya en la práctica 1, al cambiar el tamaño de elemento, el desplazamiento máximo apenas varía y la tensión máxima cambia mucho más.</p></li>
+<li><p>Las <strong>tensiones</strong> necesitan mallas más finas, sobre todo donde varían deprisa (concentradores), y su error es local: no se propaga a otras zonas.</p></li>
+</ul>
+<p>Por eso, en la asignatura, el tamaño global de la malla se fija con la convergencia de desplazamientos y después se refina localmente la zona donde interesan las tensiones (<em>ficha F4 · Convergencia de malla</em>, <em>ficha F5 · Tensiones: concentradores, singularidades y error estimado</em>).</p>
+</section>
+<section id="sec-T1-fea" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> MEF y FEA: el método y el oficio</h1>
+<p>Conviene distinguir dos cosas que a menudo se mezclan (<a href="#fig-T1-mef-fea" class="quarto-xref">figura&nbsp;5</a>):</p>
+<ul>
+<li><p>El <strong>método de los elementos finitos</strong> (MEF, en inglés FEM) es la técnica numérica: cómo se formula un elemento, cómo se integra, cómo se resuelve el sistema. Es el terreno de matemáticos y programadores, y el programa lo hace muy bien.</p></li>
+<li><p>El <strong>análisis por elementos finitos</strong> (AEF, en inglés FEA) es su uso en ingeniería: fijar qué se quiere calcular, idealizar la geometría, elegir el material, decidir sujeciones y cargas, mallar, comprobar que la solución numérica es fiable (verificación), comprobar que el modelo representa la realidad (validación) e interpretar los resultados para tomar una decisión de diseño.</p></li>
+</ul>
+<p>Tampoco hay que confundir el MEF con un <strong>modelo de EF</strong>: el modelo es el caso concreto (la malla, el material y las condiciones de contorno de <em>tu</em> pieza). En SolidWorks, cada modelo de EF es un <em>estudio</em>.</p>
+<div id="fig-T1-mef-fea" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-T1-mef-fea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fig/T1-mef-fea.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-T1-mef-fea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Diferencias entre el MEF (la teoría matemática) y el AEF (su aplicación en ingeniería). Figura G-1 del glosario.
+</figcaption>
+</figure>
+</div>
+<p>Esta asignatura tiene poco de MEF y mucho de FEA. El programa resuelve con gran precisión el modelo que le damos; lo que no puede decirnos es si ese modelo representa la pieza real. Los errores graves casi nunca vienen del método, sino de las decisiones del analista: una sujeción que no existe, una carga mal estimada o un resultado leído donde no es fiable (<em>ficha F1 · El proceso FEA: planificar el modelo y conocer sus errores</em>).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Puntos clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El MEF sustituye un sólido con infinitos puntos por una malla de nodos y elementos, y las ecuaciones diferenciales por un sistema <span class="math inline">\([K]\{u\}=\{F\}\)</span>.</p>
+<p>Las incógnitas son los gdl: en tetraedros, 3 traslaciones por nodo y ningún giro. Por eso los momentos se aplican como fuerzas y las reacciones son solo fuerzas.</p>
+<p>Cada elemento es un «muelle» con su matriz de rigidez; el programa las ensambla, impone las sujeciones y resuelve. <span class="math inline">\([K]\)</span> es simétrica, dispersa y, en lineal, constante.</p>
+<p>Sin sujeciones suficientes <span class="math inline">\([K]\)</span> es singular: hay que impedir los seis movimientos de sólido rígido aunque las cargas estén en equilibrio.</p>
+<p>Los desplazamientos son la incógnita primaria; las tensiones se derivan y son menos precisas. Malla global por desplazamientos, refinado local por tensiones.</p>
+<p>El coste crece con los gdl, que en 3D se multiplican por entre 6 y 7 al dividir el tamaño entre dos: se refina donde hace falta, no en toda la pieza.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="citation" data-cites="madier2020practical">Madier (<a href="#ref-madier2020practical" role="doc-biblioref">2020, cap. 5</a>)</span>, de la ecuación de equilibrio al ensamblado; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, caps.&nbsp;1 y&nbsp;3)</span>, en español; <span class="citation" data-cites="rao2018finite">Rao (<a href="#ref-rao2018finite" role="doc-biblioref">2018</a>, caps.&nbsp;1 y&nbsp;2)</span>, para quien quiera la teoría completa.</p>
+<p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-T1">bibliografía comentada</a>.</p>
+</div>
+</div>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
+Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Guía pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
+</div>
+<div id="ref-madier2020practical" class="csl-entry" role="listitem">
+Madier, Dominique. 2020. <em>Practical Finite Element Analysis for Mechanical Engineers</em>. FEA Academy.
+</div>
+<div id="ref-rao2018finite" class="csl-entry" role="listitem">
+Rao, Singiresu S. 2018. <em>The Finite Element Method in Engineering</em>. 6.ª ed. Butterworth-Heinemann.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../fichas/T0.html" class="pagination-link" aria-label="Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fichas/T2.html" class="pagination-link" aria-label="Ficha T2 · Elementos, funciones de forma y orden del elemento">
+        <span class="nav-page-text">Ficha T2 · Elementos, funciones de forma y orden del elemento</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
