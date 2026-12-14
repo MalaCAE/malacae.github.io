@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -293,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T1.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T3.html">Ficha T3 · De los desplazamientos a las tensiones</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T3.html">Ficha T3 · De los desplazamientos a las tensiones</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -335,6 +354,12 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../fichas/T0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../fichas/T1.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></span></a>
   </div>
@@ -373,6 +398,12 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo · Bibliografía comentada</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -397,7 +428,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T1.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T3.html">Ficha T3 · De los desplazamientos a las tensiones</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T3.html">Ficha T3 · De los desplazamientos a las tensiones</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Ficha T3 · De los desplazamientos a las tensiones</h1>
 <p class="subtitle lead">¿De dónde salen las tensiones que dibuja el programa y cuánto me puedo fiar de ellas?</p>
@@ -734,11 +765,36 @@ Tabla&nbsp;2: Componentes de tensión más usadas en los trazados de SolidWorks.
 <p>Von Mises resume el estado tensional para dúctiles, pero no tiene signo: para comparar con la teoría, usa la componente adecuada.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="citation" data-cites="madier2020practical">Madier (<a href="#ref-madier2020practical" role="doc-biblioref">2020, cap. 17</a>)</span>, cómo leer las salidas del programa; <span class="citation" data-cites="lee2023finite">Lee (<a href="#ref-lee2023finite" role="doc-biblioref">2023</a>, apdo.&nbsp;3.5)</span>, error estructural y singularidad; <span class="citation" data-cites="zienkiewicz1987simple">Zienkiewicz y Zhu (<a href="#ref-zienkiewicz1987simple" role="doc-biblioref">1987</a>)</span>, el estimador de error que usan SolidWorks y Ansys.</p>
+<p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-T3">bibliografía comentada</a>.</p>
+</div>
+</div>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-lee2023finite" class="csl-entry" role="listitem">
+Lee, Huei-Huang. 2023. <em>Finite Element Simulations with <span>ANSYS</span> Workbench 2023: Theory, Applications, Case Studies</em>. SDC Publications.
+</div>
+<div id="ref-madier2020practical" class="csl-entry" role="listitem">
+Madier, Dominique. 2020. <em>Practical Finite Element Analysis for Mechanical Engineers</em>. FEA Academy.
+</div>
+<div id="ref-zienkiewicz1987simple" class="csl-entry" role="listitem">
+Zienkiewicz, O. C., y J. Z. Zhu. 1987. <span>«A simple error estimator and adaptive procedure for practical engineering analysis»</span>. <em>International Journal for Numerical Methods in Engineering</em> 24 (2): 337-57. <a href="https://doi.org/10.1002/nme.1620240206">https://doi.org/10.1002/nme.1620240206</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

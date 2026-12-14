@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,7 +56,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../fichas/T2.html" rel="next">
-<link href="../index.html" rel="prev">
+<link href="../fichas/T0.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -293,7 +312,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T1.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -335,6 +354,12 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../fichas/T0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../fichas/T1.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></span></a>
   </div>
@@ -373,6 +398,12 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo · Bibliografía comentada</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -404,7 +435,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T1.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fichas/T0.html">Fichas · El método</a></li><li class="breadcrumb-item"><a href="../fichas/T1.html">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></h1>
 <p class="subtitle lead">¿Qué hace el programa con mi pieza para poder calcularla?</p>
@@ -733,11 +764,36 @@ Figura&nbsp;5: Diferencias entre el MEF (la teoría matemática) y el AEF (su ap
 <p>El coste crece con los gdl, que en 3D se multiplican por entre 6 y 7 al dividir el tamaño entre dos: se refina donde hace falta, no en toda la pieza.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Para saber más
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="citation" data-cites="madier2020practical">Madier (<a href="#ref-madier2020practical" role="doc-biblioref">2020, cap. 5</a>)</span>, de la ecuación de equilibrio al ensamblado; <span class="citation" data-cites="abasolo2017guia">Abasolo et&nbsp;al. (<a href="#ref-abasolo2017guia" role="doc-biblioref">2017</a>, caps.&nbsp;1 y&nbsp;3)</span>, en español; <span class="citation" data-cites="rao2018finite">Rao (<a href="#ref-rao2018finite" role="doc-biblioref">2018</a>, caps.&nbsp;1 y&nbsp;2)</span>, para quien quiera la teoría completa.</p>
+<p>Más libros, capítulos y páginas de la ayuda en la <a href="../bibliografia.html#bib-T1">bibliografía comentada</a>.</p>
+</div>
+</div>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abasolo2017guia" class="csl-entry" role="listitem">
+Abasolo, Mikel, Josu Aguirrebeitia, Ibai Coria, y Iker Heras. 2017. <em>Gu<span>ı́</span>a pr<span>á</span>ctica de Elementos Finitos en Est<span>á</span>tica</em>. Ediciones Paraninfo.
+</div>
+<div id="ref-madier2020practical" class="csl-entry" role="listitem">
+Madier, Dominique. 2020. <em>Practical Finite Element Analysis for Mechanical Engineers</em>. FEA Academy.
+</div>
+<div id="ref-rao2018finite" class="csl-entry" role="listitem">
+Rao, Singiresu S. 2018. <em>The Finite Element Method in Engineering</em>. 6.ª ed. Butterworth-Heinemann.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1264,8 +1320,8 @@ Figura&nbsp;5: Diferencias entre el MEF (la teoría matemática) y el AEF (su ap
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Elementos finitos · apuntes">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Elementos finitos · apuntes</span>
+      <a href="../fichas/T0.html" class="pagination-link" aria-label="Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
