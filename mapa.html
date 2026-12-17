@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Del grado al máster – Elementos finitos · apuntes (piloto)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./fichas/T0.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ffa16ba0cb904e3662b2592ff22ef2c6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow"><style>.math.display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mapa.html">Del grado al máster</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Elementos finitos · apuntes (piloto)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elementos finitos · apuntes</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mapa.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Del grado al máster</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Fichas · El método</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/T0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/T1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T1 · Del sólido continuo al sistema <span class="math inline">\(K\,u=F\)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/T2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T2 · Elementos, funciones de forma y orden del elemento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/T3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T3 · De los desplazamientos a las tensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/T4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha T4 · Tipos de análisis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Fundamentos matemáticos · para ampliar</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/TM1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM1 · Las ecuaciones del sólido elástico y sus dos formas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/TM2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM2 · De las ecuaciones a <span class="math inline">\(K\,u=F\)</span>: Ritz, Galerkin y la barra</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/TM3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM3 · Elementos planos y sólidos: funciones de forma, matriz B y rigidez</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fichas/TM4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ficha TM4 · Isoparamétrico, jacobiano e integración de Gauss</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Vídeos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./videos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vídeos del curso</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo · Bibliografía comentada</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Del grado al máster</h1>
+<p class="subtitle lead">Mapa de conceptos: qué se ve en cada asignatura y qué necesita cada cosa</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En el grado se aprende a hacer, y a creerse, el modelo de <strong>una pieza</strong>, con las sujeciones y las cargas casi siempre dadas. En el máster se parte de <strong>un sistema</strong>: varias piezas que se tocan y se pasan cargas, y nadie da las sujeciones. Lo difícil ya no es la malla: es la idealización.</p>
+<p>El mapa reúne los 76 conceptos del curso en vídeo. Cada columna es una estación del mapa del ciclo, con su pregunta; cada franja, un nivel: 16 solo de grado, 27 de grado que el máster da por sabidos (la <strong>nivelación</strong>), 24 de máster y 9 de ampliación. Las flechas dicen qué conviene ver antes.</p>
+<div class="mef-int" data-widget="mapa"></div>
+<script type="application/json" id="mef-mapa-datos">{"estaciones": [{"nombre": "Planificar", "pregunta": "¿Responde el modelo a la pregunta?", "color": "#6CCBB4"}, {"nombre": "Preproceso", "pregunta": "¿Están acotados el material, las sujeciones, las cargas y las uniones?", "color": "#9F7BDB"}, {"nombre": "Discretizar", "pregunta": "¿Converge, con el elemento adecuado y buena forma donde miro?", "color": "#C98B66"}, {"nombre": "Calcular", "pregunta": "¿Valen las hipótesis del cálculo?", "color": "#6F96C6"}, {"nombre": "Postproceso crítico", "pregunta": "¿Es fiable el resultado donde lo leo? ¿Hay equilibrio y una cuenta a mano?", "color": "#D17C9F"}], "conceptos": [{"id": "de-la-pieza-a-ku-f", "titulo": "¿Qué calcula de verdad el programa?", "idea": "En un cálculo de tensiones, cambia la pieza por muelles unidos en nodos y resuelve K u = F: lo que sale son desplazamientos; todo lo demás se deriva", "bloque": "El método", "estacion": "Calcular", "nivel": "G→M", "antes": [], "web": true, "fichas": ["T1"], "interactivo": false, "practica": "se estrena en la práctica 1 (soporte)"}, {"id": "grados-de-libertad", "titulo": "Un nodo de un sólido no sabe girar", "idea": "En un elemento sólido cada nodo tiene tres traslaciones y ningún giro: un momento solo entra como un par de fuerzas. La bisagra que eso deja al coser una lámina o una viga se nombra, y se cuenta en `union-solido-lamina`", "bloque": "El método", "estacion": "Calcular", "nivel": "G→M", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": ["T1"], "interactivo": false, "practica": "se estrena en la práctica 3 (barra a flexión)"}, {"id": "de-desplazamientos-a-tensiones", "titulo": "¿Por qué las tensiones salen peor que los desplazamientos?", "idea": "Las tensiones se obtienen derivando los desplazamientos, y derivar pierde precisión: piden más malla, pero solo donde se miran", "bloque": "El método", "estacion": "Calcular", "nivel": "G→M", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": ["T1", "T3"], "interactivo": true, "practica": "se estrena en la práctica 3 (barra a flexión)"}, {"id": "cuando-vale-el-lineal", "titulo": "Lo que el programa da por cierto", "idea": "El estático lineal da por ciertas cuatro cosas y no comprueba ninguna: carga lenta, material elástico, equilibrio planteado en la forma inicial (desplazamientos pequeños) y apoyos y contactos que no cambian", "bloque": "El método", "estacion": "Calcular", "nivel": "G→M", "antes": [], "web": true, "fichas": ["T4"], "interactivo": false, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "superposicion", "titulo": "Una matriz, muchos casos de carga", "idea": "En un cálculo lineal la respuesta se escala y se suma; se suman componentes, nunca von Mises ni coeficientes de seguridad", "bloque": "El método", "estacion": "Calcular", "nivel": "G", "antes": ["cuando-vale-el-lineal"], "web": true, "fichas": ["T4"], "interactivo": true, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "cadena-del-analisis", "titulo": "De la pieza real al resultado: qué se pierde en cada salto", "idea": "Entre la pieza y el número hay una cadena (real → CAD → modelo → malla → lectura) y refinar solo arregla un eslabón: converger no es acertar", "bloque": "Planificar", "estacion": "Planificar", "nivel": "G→M", "antes": [], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "planificar-el-modelo", "titulo": "¿Qué pregunta responde este modelo?", "idea": "El objetivo manda: la misma pieza pide un modelo para la rigidez y otro para la resistencia", "bloque": "Planificar", "estacion": "Planificar", "nivel": "G→M", "antes": ["cadena-del-analisis"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 1 (soporte)"}, {"id": "simplificar-la-geometria", "titulo": "¿Qué detalles del CAD quito?", "idea": "Quitar un detalle es una hipótesis: se quita lo que no cambia la respuesta a la pregunta, y nunca el redondeo donde se va a leer la tensión", "bloque": "Planificar", "estacion": "Planificar", "nivel": "G→M", "antes": ["cadena-del-analisis", "planificar-el-modelo"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "presupuesto-de-error", "titulo": "¿Para qué afinar la malla si la carga baila mucho más?", "idea": "El resultado es tan bueno como su peor eslabón: la malla se refina hasta que su error es pequeño frente a los demás, y no más", "bloque": "Planificar", "estacion": "Planificar", "nivel": "G", "antes": ["cadena-del-analisis", "convergencia-de-malla"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 8 (eje)"}, {"id": "material-e-y-nu", "titulo": "¿Qué usa el cálculo del material?", "idea": "En un estático lineal de un material isótropo, sin peso propio ni temperatura, solo cuentan E y ν; un error en E va a los desplazamientos si impongo fuerzas y a las tensiones si impongo desplazamientos", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G", "antes": [], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 1 (soporte)"}, {"id": "toda-sujecion-rigidiza", "titulo": "Toda sujeción rigidiza", "idea": "Una sujeción sustituye a lo que no se modela y siempre es más rígida que la realidad: se restringe lo justo", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G→M", "antes": [], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "solido-rigido", "titulo": "Cargas en equilibrio, y la pieza se va", "idea": "Sin sujeciones que impidan los movimientos de sólido rígido (seis en el espacio) el problema no tiene una solución única, aunque las cargas se equilibren: el programa se para, o calcula con un apaño que hay que ver", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": ["T1"], "interactivo": true, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "saint-venant", "titulo": "La forma de meter la carga solo importa cerca", "idea": "A una distancia del orden de la sección, la tensión ya no sabe cómo se aplicó la carga; la pregunta es si esa zona alcanza la de interés", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G→M", "antes": [], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 8 (eje)"}, {"id": "rigida-o-distribuida", "titulo": "Carga remota: ¿rígida o distribuida?", "idea": "Llevar una fuerza a una cara obliga a elegir: la cara se mueve como un bloque (acoplamiento rígido: rigidiza) o la carga se reparte (distribuido: no rigidiza). Cambian las tensiones cercanas, no la resultante", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G→M", "antes": ["saint-venant"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 8 (eje)"}, {"id": "acotar-con-dos-extremos", "titulo": "Si no sé cómo es el apoyo, calculo los dos extremos", "idea": "Cuando una rigidez no se conoce, el caso más rígido y el más flexible encierran la realidad", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "G→M", "antes": ["toda-sujecion-rigidiza"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 8 (eje)"}, {"id": "cargas-de-inercia", "titulo": "El peso también es una carga", "idea": "Las cargas de inercia (peso, aceleración, giro) salen de la masa: piden la densidad, y lo que no se modela entra como una masa en su centro de gravedad", "bloque": "El modelo", "estacion": "Preproceso", "nivel": "M", "antes": ["material-e-y-nu", "rigida-o-distribuida"], "web": true, "fichas": ["T4"], "interactivo": false, "practica": "se estrena en la práctica M3 del máster (ala)"}, {"id": "la-malla-no-es-la-pieza", "titulo": "La pieza que se calcula es la malla", "idea": "El elemento aproxima la geometría: con aristas rectas un círculo es un polígono, y cambian el área y la tensión", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": ["T2"], "interactivo": false, "practica": "se estrena en la práctica 2 (barra a tracción)"}, {"id": "lineal-o-cuadratico", "titulo": "Si la malla copia la pieza, ¿por qué no da la solución exacta?", "idea": "El elemento también aproxima el desplazamiento: el tetraedro de primer orden es demasiado rígido en flexión (bloqueo por cortante) y el de segundo orden la reproduce", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G→M", "antes": ["la-malla-no-es-la-pieza"], "web": true, "fichas": ["T2"], "interactivo": true, "practica": "se estrena en la práctica 3 (barra a flexión)"}, {"id": "convergencia-de-malla", "titulo": "¿Cuántas mallas necesito para creérmelo?", "idea": "Un resultado vale cuando deja de cambiar al refinar; nuestro criterio: tres mallas, un error menor del 3 % y que baja", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G→M", "antes": [], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "malla-en-dos-fases", "titulo": "Primero la rigidez, después las tensiones", "idea": "Tamaño global por desplazamientos y refinado local, con transición gradual, solo donde interesa la tensión", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G→M", "antes": ["convergencia-de-malla", "de-desplazamientos-a-tensiones"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "coste-de-calculo", "titulo": "¿Cuánto cuesta dividir el tamaño entre dos?", "idea": "En un estático lineal el coste lo mandan los grados de libertad, que en estas mallas 3D de tetraedros se multiplican por 6 o 7 en cada división (medido; el valor teórico es 8): se refina donde hace falta y se quita lo que no influye", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G", "antes": ["convergencia-de-malla"], "web": true, "fichas": ["T1"], "interactivo": false, "practica": "se estrena en la práctica 4 (eje)"}, {"id": "jacobiano-y-aspecto", "titulo": "¿Cómo se mide la forma de un elemento?", "idea": "Cada elemento es uno ideal deformado: el cociente de aspecto mide lo estirado y el cociente jacobiano cuánto se aparta del ideal (en un tetraedro de segundo orden, por la curvatura de sus aristas). No dicen lo mismo, y son las dos medidas del programa de estos ejemplos: otros dan más", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G→M", "antes": [], "web": true, "fichas": ["T2"], "interactivo": true, "practica": "se estrena en la práctica 7 (eje)"}, {"id": "la-distorsion-es-local", "titulo": "Un elemento malo, ¿estropea toda la malla?", "idea": "En un estático lineal, el error por mala forma se queda en el elemento y sus vecinos: la calidad se exige donde se mira, y no sustituye a la convergencia", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G", "antes": ["jacobiano-y-aspecto"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 7 (eje)"}, {"id": "mallado-adaptativo", "titulo": "¿Puede el programa decidir solo dónde refinar?", "idea": "El adaptativo refina donde el error estimado es mayor, que suele ser una singularidad y no tu zona de interés; la precisión que controla es la de la energía global, no la de tu tensión", "bloque": "La malla", "estacion": "Discretizar", "nivel": "G", "antes": ["error-estimado", "concentrador-o-singularidad"], "web": true, "fichas": ["T2"], "interactivo": false, "practica": "se estrena en la práctica 6 (eje)"}, {"id": "nodal-o-elemental", "titulo": "Un mapa suave no es un mapa fiable", "idea": "La tensión del MEF salta de un elemento al vecino; el trazado promediado en los nodos tapa el salto", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G", "antes": ["de-desplazamientos-a-tensiones"], "web": true, "fichas": ["T3"], "interactivo": true, "practica": "se estrena en la práctica 3 (barra a flexión)"}, {"id": "error-estimado", "titulo": "¿Puede el programa decirme cuánto se equivoca?", "idea": "El salto que tapa el promedio mide el error de malla, elemento a elemento; del error del modelo no dice nada", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["nodal-o-elemental"], "web": true, "fichas": ["T3"], "interactivo": true, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "concentrador-o-singularidad", "titulo": "La tensión que no converge", "idea": "Un concentrador es real y converge; una singularidad nace de la idealización (arista viva, carga o apoyo sin área, borde de una unión) y crece sin límite al refinar", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["convergencia-de-malla"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "zona-de-interes", "titulo": "El máximo de la leyenda casi nunca es tu resultado", "idea": "Se lee siempre en el mismo punto, el que responde a la pregunta, con nodos puestos ahí a propósito", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G", "antes": ["concentrador-o-singularidad"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 2 (barra a tracción)"}, {"id": "que-tension-leo", "titulo": "¿Qué tensión leo: una componente, una principal o von Mises?", "idea": "La tensión tiene seis componentes y cada pregunta pide un resumen distinto: una componente en sus ejes para comparar con una fórmula o una galga, la principal con su signo para un material frágil, von Mises para la fluencia de uno dúctil", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["de-desplazamientos-a-tensiones"], "web": true, "fichas": ["T3"], "interactivo": false, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "von-mises", "titulo": "Von Mises no es «la tensión»", "idea": "Es un resumen sin signo de la fluencia de un material dúctil e isótropo, y nada más. Con qué se compara una fórmula y qué se usa en un frágil lo cuenta `que-tension-leo`; que no se suma, `superposicion`", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["que-tension-leo"], "web": true, "fichas": ["T3"], "interactivo": true, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "coeficiente-de-seguridad", "titulo": "Un coeficiente de seguridad solo vale donde la tensión vale", "idea": "El programa da tensiones; el criterio, la resistencia y el margen los pone el ingeniero, y nunca en una singularidad", "bloque": "Tensiones", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["von-mises", "concentrador-o-singularidad"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 5 (eje)"}, {"id": "la-deformada", "titulo": "Lo primero, la deformada", "idea": "Exagerada sirve para ver si el modelo se mueve como debe, no para medir; y desplazarse no es deformarse", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "G", "antes": [], "web": true, "fichas": ["T3"], "interactivo": false, "practica": "se estrena en la práctica 1 (soporte)"}, {"id": "equilibrio-y-reacciones", "titulo": "Antes que los colores, las reacciones", "idea": "En un estático, si las reacciones no suman la carga que creías haber puesto, el modelo no es el que creías", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": [], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 1 (soporte)"}, {"id": "cuenta-a-mano", "titulo": "Un número a mano, lejos de los detalles", "idea": "Lejos de apoyos y concentradores el MEF debe coincidir con la teoría de vigas; si no coincide, se busca el error antes de seguir", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "G", "antes": ["saint-venant"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 2 (barra a tracción)"}, {"id": "analisis-de-sensibilidad", "titulo": "¿Cuánto depende el resultado de lo que no sé?", "idea": "Se cambia una sola decisión cada vez y se mide cuánto cambia lo que interesa: unas decisiones importan y otras no, según la pregunta", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "G→M", "antes": ["cadena-del-analisis"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 8 (eje)"}, {"id": "validar-con-un-ensayo", "titulo": "Validar es medir", "idea": "Verificar es resolver bien el modelo; validar es compararlo con una medida, tomada donde el gradiente es suave", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "G", "antes": ["cadena-del-analisis"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 12 (célula de carga)"}, {"id": "simetria", "titulo": "Calcular la mitad", "idea": "En un estático, si geometría, material, apoyos y cargas son simétricos basta medio modelo, con el plano de corte sin desplazamiento normal; las fuerzas son las de la mitad", "bloque": "Simplificar", "estacion": "Planificar", "nivel": "G", "antes": ["toda-sujecion-rigidiza"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 11 (placas atornilladas)"}, {"id": "tension-plana", "titulo": "¿Hace falta un modelo 3D?", "idea": "Una pieza que trabaja en su plano, con las caras libres, se calcula en 2D con un coste mucho menor", "bloque": "Simplificar", "estacion": "Planificar", "nivel": "G→M", "antes": ["coste-de-calculo"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica 12 (célula de carga)"}, {"id": "deformacion-plana", "titulo": "La otra hipótesis 2D: lo que la tensión no delata", "idea": "Un cuerpo largo no puede deformarse a lo ancho y es más rígido (cuánto, depende de su ν); confundirlo con tensión plana cambia la fuerza y apenas cambia von Mises", "bloque": "Simplificar", "estacion": "Planificar", "nivel": "M", "antes": ["tension-plana"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica M2 del máster (pinza y fuelle)"}, {"id": "axisimetria", "titulo": "Una pieza de revolución cabe en un plano", "idea": "Si todo es de revolución, también cargas y apoyos, basta la sección; aparece la tensión circunferencial y hay que saber a qué corresponde la reacción que da el programa (cada uno la da para un ángulo distinto)", "bloque": "Simplificar", "estacion": "Planificar", "nivel": "M", "antes": ["tension-plana"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M2 del máster (pinza y fuelle)"}, {"id": "conexion-entre-piezas", "titulo": "Las relaciones de posición no transmiten fuerzas", "idea": "En un conjunto hay que decir cómo se tocan las piezas: pegadas o en contacto es una decisión de modelado que cambia el camino de la carga; cada programa trae una opción por defecto y ninguna es la buena", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "G→M", "antes": ["toda-sujecion-rigidiza"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 11 (placas atornilladas)"}, {"id": "contacto", "titulo": "El contacto empuja, pero nunca tira", "idea": "El contacto empuja y nunca tira (con rozamiento, además arrastra): puede despegar y deslizar; por eso es no lineal, se calcula iterando y cuesta mucho más que una unión pegada", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "G→M", "antes": ["conexion-entre-piezas"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 11 (placas atornilladas)"}, {"id": "perno-con-precarga", "titulo": "Un perno sin mallarlo", "idea": "Un perno idealizado (una viga con su precarga) sustituye al perno por su rigidez y devuelve sus fuerzas, no las tensiones locales; mientras la unión no se abra, un perno precargado apenas nota la carga exterior", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "G→M", "antes": ["contacto"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 11 (placas atornilladas)"}, {"id": "cortante-por-rozamiento", "titulo": "¿Por dónde pasa el cortante en una unión atornillada?", "idea": "Una unión precargada lleva el cortante por rozamiento; sin rozamiento en el modelo, las piezas deslizan y el cortante se va al perno a flexión. Como el coeficiente es incierto, se calculan los dos extremos", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "G→M", "antes": ["contacto", "perno-con-precarga", "acotar-con-dos-extremos"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 11 (placas atornilladas)"}, {"id": "contar-incognitas", "titulo": "¿Dependen las fuerzas del modelo?", "idea": "En un conjunto isostático las fuerzas salen de la estática; en uno hiperestático dependen de las rigideces, y sustituir una pieza por una sujeción las cambia", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "M", "antes": ["equilibrio-y-reacciones"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M7 del máster (pasador y conjunto)"}, {"id": "conector-de-pasador", "titulo": "Qué te da un conector de pasador, y qué no", "idea": "Da la fuerza que pasa por la articulación y un flector con una hipótesis de reparto, la pesimista; no da la tensión del pasador ni la del orificio", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "M", "antes": ["contar-incognitas"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M7 del máster (pasador y conjunto)"}, {"id": "presion-en-un-orificio", "titulo": "Un pasador empuja medio agujero", "idea": "Con contacto, la carga entra por media circunferencia y no se reparte por igual: para la tensión junto a la unión hace falta ese modelo", "bloque": "Conjuntos y uniones", "estacion": "Preproceso", "nivel": "M", "antes": ["contacto"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M7 del máster (pasador y conjunto)"}, {"id": "estudio-de-diseno", "titulo": "Variables, restricciones y objetivo", "idea": "Un diseño se plantea como un problema: qué se mueve, qué no se puede pasar y qué se busca; primero se explora y después se optimiza", "bloque": "Diseño", "estacion": "Planificar", "nivel": "G", "antes": ["coeficiente-de-seguridad"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 10 (escuadra)"}, {"id": "superficie-de-respuesta", "titulo": "¿Qué optimiza de verdad el optimizador?", "idea": "Este tipo de optimizador optimiza una superficie ajustada a pocos cálculos y acaba en el límite de una restricción: el óptimo se redondea al lado seguro y se comprueba con una malla fiable", "bloque": "Diseño", "estacion": "Planificar", "nivel": "G", "antes": ["estudio-de-diseno", "error-estimado"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 10 (escuadra)"}, {"id": "una-dimension-menos", "titulo": "Cada dimensión que quito es una hipótesis que añado", "idea": "Sólido, superficie y línea son la misma pieza con una dimensión menos cada vez, y hay dos maneras de quedarse en dos dimensiones: en su plano (2D) o por su superficie media (lámina); cada paso ahorra cálculo y deja de ver algo", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["tension-plana"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M3 del máster (ala)"}, {"id": "laminas", "titulo": "Una pieza delgada, por su superficie media", "idea": "Una lámina supone normales rectas y tensión normal a la lámina nula: ahorra los elementos del espesor, pero hay que decirle dónde está ese espesor", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["una-dimension-menos"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M3 del máster (ala)"}, {"id": "membrana-y-flexion", "titulo": "Dos caras, dos tensiones", "idea": "En una lámina de un solo material la tensión es membrana más flexión y el máximo está en una de las caras: primero se comprueba la orientación", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["laminas"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M3 del máster (ala)"}, {"id": "union-solido-lamina", "titulo": "La bisagra que no ves", "idea": "Si una lámina o una viga se unen a un sólido cosiendo solo los nodos de la línea, queda una bisagra: el momento solo pasa si la unión abarca una zona de la cara; y se coloca lejos de donde se lee", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["grados-de-libertad", "saint-venant"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M4 del máster (fleje)"}, {"id": "viga", "titulo": "Una línea con sección", "idea": "Una viga da esfuerzos y tensiones nominales con una sección que no se deforma y una orientación que es un dato; no ve nudos ni concentradores", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["una-dimension-menos"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M5 del máster (ménsula)"}, {"id": "viga-o-armadura", "titulo": "Nudos rígidos o articulados", "idea": "Una armadura solo lleva axil y solo admite cargas en los nudos; los nudos reales están entre los dos extremos, que acotan", "bloque": "Idealizar", "estacion": "Planificar", "nivel": "M", "antes": ["viga", "acotar-con-dos-extremos"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica M5 del máster (ménsula)"}, {"id": "rigidez-geometrica", "titulo": "La barra que se convierte en cuerda", "idea": "Al deformarse, la pieza cambia de forma de trabajar (de flexión a tracción) y su rigidez cambia: a tracción rigidiza y a compresión ablanda; el lineal no lo ve", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["cuando-vale-el-lineal"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "cargas-seguidoras", "titulo": "Una fuerza que gira con la pieza", "idea": "Con giros grandes hay que saber qué hace el programa con cada tipo de carga: mantiene su dirección o sigue a la superficie", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["rigidez-geometrica"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "newton-raphson", "titulo": "Qué hace el solver no lineal por dentro", "idea": "Aplica la carga por incrementos y en cada uno itera hasta que el desequilibrio es menor que una tolerancia", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "punto-limite", "titulo": "Punto límite y chasquido", "idea": "Cuando la curva se da la vuelta, imponer la fuerza no pasa del máximo; imponer el desplazamiento o seguir la curva con la longitud de arco, sí", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["newton-raphson"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "plasticidad", "titulo": "La pieza que no vuelve", "idea": "Pasado el límite elástico, al descargar quedan deformación permanente y tensiones residuales; al programa se le dan tensión y deformación verdaderas, en el formato que pida", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["cuando-vale-el-lineal"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "historia-de-carga", "titulo": "En un no lineal, el orden importa", "idea": "El «tiempo» de un estático no lineal es solo un orden: cada tramo parte del estado que dejó el anterior, así que las cargas ya no se suman ni se cambian de orden", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["newton-raphson", "superposicion", "plasticidad"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "hiperelasticidad", "titulo": "La goma no tiene un módulo", "idea": "Una goma se describe con una curva ajustada a ensayos y es casi incompresible; el ajuste solo vale en los tipos de deformación y en el rango ensayados", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["cuando-vale-el-lineal", "rigidez-geometrica"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "verificar-un-no-lineal", "titulo": "Que termine sin errores no lo verifica", "idea": "Pendiente inicial igual a la del lineal, equilibrio, curva lisa y un caso con solución conocida", "bloque": "No lineal", "estacion": "Calcular", "nivel": "M", "antes": ["equilibrio-y-reacciones"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M6 del máster (fleje, brida y botón)"}, {"id": "esfuerzos-en-un-corte", "titulo": "Lo que pasa por un corte", "idea": "De un modelo a otro pasan los esfuerzos de la sección, con su signo, sus ejes, su punto y sus unidades; se comprueba con el equilibrio", "bloque": "Global y detalle", "estacion": "Planificar", "nivel": "M", "antes": ["equilibrio-y-reacciones"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M8 del máster (nudo soldado)"}, {"id": "sujetar-sin-apoyos", "titulo": "Sujetar una pieza que solo recibe fuerzas", "idea": "Una pieza aislada y en equilibrio también necesita sujeción: tres-dos-uno o desahogo inercial, que no deben dar reacción", "bloque": "Global y detalle", "estacion": "Planificar", "nivel": "M", "antes": ["solido-rigido"], "web": true, "fichas": [], "interactivo": true, "practica": "se estrena en la práctica M7 del máster (pasador y conjunto)"}, {"id": "fuerzas-o-desplazamientos", "titulo": "¿Fuerzas o desplazamientos?", "idea": "Fuerzas si el detalle tiene otra rigidez que el global; desplazamientos si tiene la misma", "bloque": "Global y detalle", "estacion": "Planificar", "nivel": "M", "antes": ["esfuerzos-en-un-corte"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M8 del máster (nudo soldado)"}, {"id": "submodelado", "titulo": "Del modelo global al de detalle", "idea": "Un modelo barato reparte las cargas y uno pequeño y fino da la tensión local; el submodelo hereda desplazamientos de un modelo global convergido y se comprueba en la frontera de corte", "bloque": "Global y detalle", "estacion": "Planificar", "nivel": "M", "antes": ["saint-venant", "fuerzas-o-desplazamientos"], "web": true, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica M8 del máster (nudo soldado)"}, {"id": "fatiga-con-un-estatico", "titulo": "El eje gira: fatiga con un modelo estático", "idea": "El modelo estático da la tensión alternante con la concentración ya incluida: no se cuenta dos veces", "bloque": "Fallo y vida", "estacion": "Postproceso crítico", "nivel": "A", "antes": ["concentrador-o-singularidad", "que-tension-leo"], "web": false, "fichas": [], "interactivo": false, "practica": "se estrena en la práctica 9 (ampliación) (eje)"}, {"id": "pandeo", "titulo": "No rompe: se va de lado", "idea": "El pandeo es pérdida de rigidez, no de resistencia; el factor de carga lineal es un techo optimista, y multiplica la carga que tú le has dicho", "bloque": "Estabilidad", "estacion": "Calcular", "nivel": "A", "antes": ["cuando-vale-el-lineal", "rigidez-geometrica"], "web": false, "fichas": ["T4"], "interactivo": false, "practica": ""}, {"id": "mismo-modelo-otro-programa", "titulo": "¿Da lo mismo en otro programa?", "idea": "El criterio se transfiere y los menús no: el mismo modelo en dos programas da lo mismo si las opciones por defecto se deciden", "bloque": "Comprobar", "estacion": "Postproceso crítico", "nivel": "A", "antes": ["cadena-del-analisis"], "web": false, "fichas": [], "interactivo": false, "practica": ""}, {"id": "forma-debil", "titulo": "¿Por qué el programa no resuelve la ecuación diferencial?", "idea": "En un cálculo estático lineal, el programa no impone el equilibrio en cada punto (forma fuerte) sino en promedio, con los trabajos virtuales (forma débil): pide menos derivadas y por eso admite desplazamientos hechos a trozos.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f"], "web": true, "fichas": ["TM1"], "interactivo": true, "practica": ""}, {"id": "minima-energia-potencial", "titulo": "¿Por qué el modelo es más rígido que la pieza?", "idea": "En un cálculo estático lineal, la solución real hace mínima la energía potencial total; el programa busca ese mínimo entre menos formas, así que su mínimo queda por encima y el modelo sale más rígido en conjunto.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f", "forma-debil"], "web": true, "fichas": ["TM1", "TM2"], "interactivo": true, "practica": ""}, {"id": "rayleigh-ritz", "titulo": "¿Por qué el programa parte la pieza en elementos?", "idea": "Aproximar el desplazamiento con unas pocas funciones (Rayleigh-Ritz) convierte el problema en un sistema de ecuaciones; el método de los elementos finitos hace lo mismo con una función por nodo que solo vive en sus elementos, y así sirve para cualquier forma.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f", "minima-energia-potencial"], "web": true, "fichas": ["TM2"], "interactivo": true, "practica": ""}, {"id": "matriz-de-un-elemento", "titulo": "¿De dónde sale la rigidez de un elemento?", "idea": "En un cálculo estático lineal, la rigidez de un elemento es su energía de deformación escrita con los desplazamientos de los nodos: la integral de B transpuesta por D por B, con B las derivadas de las funciones de forma y D el material.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f", "rayleigh-ritz"], "web": true, "fichas": ["TM3"], "interactivo": false, "practica": ""}, {"id": "cargas-consistentes", "titulo": "¿Por qué una presión no se reparte a partes iguales entre los nodos?", "idea": "En un cálculo estático lineal, las cargas repartidas pasan a los nodos con las funciones de forma, de modo que hagan el mismo trabajo; en los elementos de segundo orden las esquinas reciben poco, nada o incluso una fuerza negativa.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f", "matriz-de-un-elemento"], "web": true, "fichas": ["TM3"], "interactivo": false, "practica": ""}, {"id": "integracion-de-gauss", "titulo": "¿Cómo hace el programa las integrales de cada elemento?", "idea": "El programa no integra: suma el integrando en unos pocos puntos de Gauss, con sus pesos; con más puntos acierta polinomios de más orden, y con pocos el elemento se ablanda y puede deformarse sin coste.", "bloque": "Fundamentos matemáticos", "estacion": "Calcular", "nivel": "A", "antes": ["de-la-pieza-a-ku-f", "cargas-consistentes"], "web": true, "fichas": ["TM4"], "interactivo": true, "practica": ""}], "listas": {"grado": ["bienvenida-grado", {"practica": "soporte", "video_de_practica": "soporte-primer-modelo", "conceptos": ["de-la-pieza-a-ku-f", "planificar-el-modelo", "material-e-y-nu", "la-deformada", "equilibrio-y-reacciones"]}, {"practica": "barra-T", "video_de_practica": "barra-traccion", "conceptos": ["la-malla-no-es-la-pieza", "zona-de-interes", "cuenta-a-mano"]}, {"practica": "barra-F", "video_de_practica": "barra-flexion", "conceptos": ["lineal-o-cuadratico", "grados-de-libertad", "de-desplazamientos-a-tensiones", "nodal-o-elemental"]}, {"practica": "eje-rig", "video_de_practica": "eje-rigidez", "conceptos": ["cadena-del-analisis", "simplificar-la-geometria", "toda-sujecion-rigidiza", "solido-rigido", "superposicion", "convergencia-de-malla", "coste-de-calculo"]}, {"practica": "eje-conc", "video_de_practica": "eje-concentradores", "conceptos": ["malla-en-dos-fases", "error-estimado", "concentrador-o-singularidad", "que-tension-leo", "von-mises", "coeficiente-de-seguridad", "cuando-vale-el-lineal"]}, {"practica": "eje-adap", "video_de_practica": "eje-adaptativo", "conceptos": ["mallado-adaptativo"]}, {"practica": "eje-dist", "video_de_practica": "eje-distorsion", "conceptos": ["jacobiano-y-aspecto", "la-distorsion-es-local"]}, {"practica": "eje-sens", "video_de_practica": "eje-sensibilidad", "conceptos": ["analisis-de-sensibilidad", "saint-venant", "rigida-o-distribuida", "acotar-con-dos-extremos", "presupuesto-de-error"]}, {"practica": "eje-fat", "video_de_practica": "eje-fatiga", "conceptos": ["fatiga-con-un-estatico"]}, {"practica": "escuadra", "video_de_practica": "escuadra-optimizacion", "conceptos": ["estudio-de-diseno", "superficie-de-respuesta"]}, {"practica": "placas", "video_de_practica": "placas-conjunto", "conceptos": ["conexion-entre-piezas", "contacto", "perno-con-precarga", "cortante-por-rozamiento", "simetria"]}, {"practica": "célula", "video_de_practica": "celula-tension-plana", "conceptos": ["tension-plana", "validar-con-un-ensayo"]}, "cierre-grado"], "master": ["del-grado-al-master", "bienvenida-master", {"practica": "brazo", "video_de_practica": "brazo-sistema-a-pieza", "conceptos": []}, {"practica": "pinza-fuelle", "video_de_practica": "pinza-fuelle-2d", "conceptos": ["deformacion-plana", "axisimetria"]}, {"practica": "ala", "video_de_practica": "ala-laminas", "conceptos": ["una-dimension-menos", "laminas", "membrana-y-flexion", "cargas-de-inercia"]}, {"practica": "fleje", "video_de_practica": "fleje-mallas-mixtas", "conceptos": ["union-solido-lamina"]}, {"practica": "ménsula", "video_de_practica": "mensula-vigas", "conceptos": ["viga", "viga-o-armadura"]}, {"practica": "no-lineal", "video_de_practica": "fleje-brida-boton-no-lineal", "conceptos": ["rigidez-geometrica", "cargas-seguidoras", "newton-raphson", "punto-limite", "plasticidad", "historia-de-carga", "hiperelasticidad", "verificar-un-no-lineal"]}, {"practica": "conectores", "video_de_practica": "pasador-conjunto-conectores", "conceptos": ["contar-incognitas", "conector-de-pasador", "presion-en-un-orificio", "sujetar-sin-apoyos"]}, {"practica": "nudo", "video_de_practica": "nudo-submodelado", "conceptos": ["esfuerzos-en-un-corte", "fuerzas-o-desplazamientos", "submodelado"]}, "cierre-master"], "nivelacion": ["de-la-pieza-a-ku-f", "grados-de-libertad", "de-desplazamientos-a-tensiones", "cuando-vale-el-lineal", "cadena-del-analisis", "planificar-el-modelo", "simplificar-la-geometria", "toda-sujecion-rigidiza", "saint-venant", "rigida-o-distribuida", "acotar-con-dos-extremos", "lineal-o-cuadratico", "convergencia-de-malla", "malla-en-dos-fases", "jacobiano-y-aspecto", "error-estimado", "concentrador-o-singularidad", "que-tension-leo", "von-mises", "coeficiente-de-seguridad", "equilibrio-y-reacciones", "analisis-de-sensibilidad", "tension-plana", "conexion-entre-piezas", "contacto", "perno-con-precarga", "cortante-por-rozamiento"]}, "practicas": {"soporte": "práctica 1 (soporte)", "barra-T": "práctica 2 (barra a tracción)", "barra-F": "práctica 3 (barra a flexión)", "eje-rig": "práctica 4 (eje)", "eje-conc": "práctica 5 (eje)", "eje-adap": "práctica 6 (eje)", "eje-dist": "práctica 7 (eje)", "eje-sens": "práctica 8 (eje)", "eje-fat": "práctica 9 (ampliación) (eje)", "escuadra": "práctica 10 (escuadra)", "placas": "práctica 11 (placas atornilladas)", "célula": "práctica 12 (célula de carga)", "brazo": "práctica M1 del máster (brazo)", "pinza-fuelle": "práctica M2 del máster (pinza y fuelle)", "ala": "práctica M3 del máster (ala)", "fleje": "práctica M4 del máster (fleje)", "ménsula": "práctica M5 del máster (ménsula)", "no-lineal": "práctica M6 del máster (fleje, brida y botón)", "conectores": "práctica M7 del máster (pasador y conjunto)", "nudo": "práctica M8 del máster (nudo soldado)"}}</script>
+<script src="interactivos/mapa.js" defer=""></script>
+<section id="cuatro-ideas-que-recorren-el-máster" class="level2">
+<h2 class="anchored" data-anchor-id="cuatro-ideas-que-recorren-el-máster">Cuatro ideas que recorren el máster</h2>
+<ol type="1">
+<li>Un modelo responde a una pregunta de diseño, y se decide antes de abrir el programa.</li>
+<li>Las condiciones de contorno son una hipótesis, no un dato.</li>
+<li>Las cargas se conocen peor que la malla: no tiene sentido afinar la malla si la carga baila mucho más.</li>
+<li>Todo resultado se comprueba.</li>
+</ol>
+</section>
+<section id="cómo-ponerse-al-día" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-ponerse-al-día">Cómo ponerse al día</h2>
+<ul>
+<li><strong>Si te suena todo:</strong> repasa la regla del 3 y adelante.</li>
+<li><strong>Si vienes de otro programa:</strong> el criterio es el mismo; solo faltan los menús.</li>
+<li><strong>Si no has calculado nunca con elementos finitos:</strong> sigue el recorrido «Nivelación para el máster» del mapa: los vídeos de esas ideas, en orden, y las prácticas que las estrenan. Primero, el programa, la malla y las tensiones; lo demás, antes de la práctica que lo usa. Y como siempre: predecir, calcular y comparar.</li>
+</ul>
+<p>La pregunta no cambia: ¿me puedo creer este resultado? Solo que ahora, antes de contestarla, hay que decidir qué es el modelo.</p>
+</section>
+<section id="el-vídeo" class="level2">
+<h2 class="anchored" data-anchor-id="el-vídeo">El vídeo</h2>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/BTrnk-1X3vo" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Elementos finitos · apuntes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Elementos finitos · apuntes</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./fichas/T0.html" class="pagination-link" aria-label="Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador">
+        <span class="nav-page-text">Ficha T0 · Historia: de las ecuaciones de la elasticidad al ordenador</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
